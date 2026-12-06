@@ -1,0 +1,48 @@
+name: Verify signed APK
+
+# Проверяет подписанный APK официальными инструментами Android SDK и установкой на эмулятор.
+on:
+  push:
+    branches: [signed-release]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: apksigner verify + zipalign check
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          mkdir -p results
+          "$BT/apksigner" verify -v --print-certs --min-sdk-version 29 LIFE-OS.apk | tee results/apksigner.txt
+          "$BT/zipalign" -c -P 16 4 LIFE-OS.apk && echo "zipalign: OK" | tee -a results/apksigner.txt
+          "$BT/aapt2" dump badging LIFE-OS.apk | grep -E "package:|sdkVersion|targetSdk|native-code" | tee results/badging.txt
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install, launch and update on emulator (API 34)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci/verify-signed.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signed-verification
+          path: results/
