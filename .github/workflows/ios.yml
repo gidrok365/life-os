@@ -170,11 +170,28 @@ jobs:
           xcodebuild build -project LifeOS.xcodeproj -scheme LifeOS -configuration Release \
             -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath build/Release \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             -skipPackagePluginValidation -skipMacroValidation 2>&1 | tee release.log | grep -E "error:|\*\*" || true
           grep -q "BUILD SUCCEEDED" release.log || exit 1
           APP="build/Release/Build/Products/Release-iphoneos/LIFE OS.app"
           ls "$APP" "$APP/PlugIns"
           ci/package_ipa.sh "$APP" build/ipa
+
+      - name: Релиз ios-latest (прямые ссылки для iPhone и источник SideStore/AltStore)
+        if: github.event_name != 'pull_request'
+        working-directory: ios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp LifeOS/Resources/Assets.xcassets/AppIcon.appiconset/icon-light.png build/ipa/icon.png
+          python3 ci/make_source.py build/ipa build/ipa/source.json "${{ github.run_number }}"
+          NOTES="Сборка ${{ github.run_number }} из ${GITHUB_SHA::7}. Установка: ios/README.md. LIFE-OS-ios.ipa — основное приложение, LIFE-OS-ios-full.ipa — с виджетами и «Поделиться». Источник для SideStore/AltStore: source.json."
+          if gh release view ios-latest >/dev/null 2>&1; then
+            gh release edit ios-latest --target "$GITHUB_SHA" --notes "$NOTES" --prerelease
+          else
+            gh release create ios-latest --target "$GITHUB_SHA" --title "LIFE OS для iPhone" --notes "$NOTES" --prerelease
+          fi
+          gh release upload ios-latest build/ipa/LIFE-OS-ios.ipa build/ipa/LIFE-OS-ios-full.ipa build/ipa/source.json build/ipa/icon.png --clobber
 
       - uses: actions/upload-artifact@v4
         with:
