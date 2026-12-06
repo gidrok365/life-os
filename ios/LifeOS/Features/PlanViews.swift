@@ -118,7 +118,17 @@ struct TasksListView: View {
         case .done: list = all.filter(\.done).sorted { ($0.completedAt ?? 0) > ($1.completedAt ?? 0) }
         }
         if filter == .done { return list }
-        return list.sorted { ($0.done ? 1 : 0, $0.date ?? "9999", $0.startMin ?? 9999, -$0.priority, $0.id) < ($1.done ? 1 : 0, $1.date ?? "9999", $1.startMin ?? 9999, -$1.priority, $1.id) }
+        return list.sorted(by: Self.order)
+    }
+
+    private static func order(_ a: TaskItem, _ b: TaskItem) -> Bool {
+        if a.done != b.done { return !a.done }
+        let da: String = a.date ?? "9999", db: String = b.date ?? "9999"
+        if da != db { return da < db }
+        let sa: Int = a.startMin ?? 9999, sb: Int = b.startMin ?? 9999
+        if sa != sb { return sa < sb }
+        if a.priority != b.priority { return a.priority > b.priority }
+        return a.id < b.id
     }
 
     var body: some View {

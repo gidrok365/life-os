@@ -8,12 +8,20 @@ struct LifeOSApp: App {
     @State private var lock = LockManager()
     @Environment(\.scenePhase) private var phase
 
+    private var colorScheme: ColorScheme? {
+        switch model.settings.theme {
+        case .dark: .dark
+        case .light: .light
+        default: nil
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(model)
                 .environment(lock)
-                .preferredColorScheme(model.settings.theme == .dark ? .dark : model.settings.theme == .light ? .light : nil)
+                .preferredColorScheme(colorScheme)
                 .tint(Palette.focus)
                 .onAppear {
                     model.start()

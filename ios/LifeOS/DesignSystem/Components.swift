@@ -163,30 +163,46 @@ struct ScaleSlider: View {
     var identifier: String = ""
     @Environment(\.accessibilityReduceMotion) private var reduce
 
-    var body: some View {
+    private var valueText: String {
+        if let value { return String(value) }
+        return "нет данных"
+    }
+
+    private func isFilled(_ v: Int) -> Bool {
+        guard let value else { return false }
+        return v <= value
+    }
+
+    private func segment(_ v: Int) -> some View {
+        Button {
+            withAnimation(Motion.quick(reduce)) { value = (value == v ? nil : v) }
+        } label: {
+            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                .fill(isFilled(v) ? color : Palette.surface2)
+                .frame(height: 28)
+                .frame(maxWidth: .infinity, minHeight: Space.touch)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHidden(true)
+    }
+
+    private var header: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(title).font(Typo.headline).foregroundStyle(Palette.text)
+            Spacer(minLength: Space.xs)
+            Text(valueText)
+                .font(value == nil ? Typo.caption : Typo.metric)
+                .foregroundStyle(value == nil ? Palette.text2 : color)
+                .contentTransition(.numericText())
+        }
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(title).font(Typo.headline).foregroundStyle(Palette.text)
-                Spacer(minLength: Space.xs)
-                Text(value.map(String.init) ?? "нет данных")
-                    .font(value == nil ? Typo.caption : Typo.metric)
-                    .foregroundStyle(value == nil ? Palette.text2 : color)
-                    .contentTransition(.numericText())
-            }
+            header
             HStack(spacing: Space.xxs) {
-                ForEach(Array(range), id: \.self) { v in
-                    Button {
-                        withAnimation(Motion.quick(reduce)) { value = (value == v ? nil : v) }
-                    } label: {
-                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .fill(value.map { v <= $0 } == true ? color : Palette.surface2)
-                            .frame(height: 28)
-                            .frame(maxWidth: .infinity, minHeight: Space.touch)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHidden(true)
-                }
+                ForEach(Array(range), id: \.self) { v in segment(v) }
             }
             HStack {
                 Text(low)
@@ -196,17 +212,28 @@ struct ScaleSlider: View {
             .font(Typo.caption).foregroundStyle(Palette.text2)
             .accessibilityHidden(true)
         }
+    }
+
+    private var accessibilityValueText: String {
+        if let value { return "\(value) из \(range.upperBound)" }
+        return "нет данных"
+    }
+
+    private func adjust(_ dir: AccessibilityAdjustmentDirection) {
+        switch dir {
+        case .increment: value = Swift.min((value ?? range.lowerBound - 1) + 1, range.upperBound)
+        case .decrement: value = value.flatMap { $0 <= range.lowerBound ? nil : $0 - 1 }
+        @unknown default: break
+        }
+    }
+
+    var body: some View {
+        content
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
-        .accessibilityValue(value.map { "\($0) из \(range.upperBound)" } ?? "нет данных")
+        .accessibilityValue(accessibilityValueText)
         .accessibilityIdentifier(identifier)
-        .accessibilityAdjustableAction { dir in
-            switch dir {
-            case .increment: value = min((value ?? range.lowerBound - 1) + 1, range.upperBound)
-            case .decrement: value = value.map { $0 <= range.lowerBound ? nil : $0 - 1 }
-            @unknown default: break
-            }
-        }
+        .accessibilityAdjustableAction { adjust($0) }
     }
 }
 

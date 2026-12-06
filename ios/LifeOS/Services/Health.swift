@@ -33,7 +33,7 @@ enum HealthService {
         let type = HKQuantityType(id)
         let pred = HKQuery.predicateForSamples(withStart: from, end: to)
         let d = HKStatisticsQueryDescriptor(predicate: .quantitySample(type: type, predicate: pred), options: .cumulativeSum)
-        guard let r = try? await d.result(for: store), let q = r?.sumQuantity() else { return nil }
+        guard let r = try? await d.result(for: store), let q = r.sumQuantity() else { return nil }
         return q.doubleValue(for: unit)
     }
 
@@ -41,7 +41,7 @@ enum HealthService {
         let type = HKQuantityType(id)
         let pred = HKQuery.predicateForSamples(withStart: from, end: to)
         let d = HKStatisticsQueryDescriptor(predicate: .quantitySample(type: type, predicate: pred), options: .discreteAverage)
-        guard let r = try? await d.result(for: store), let q = r?.averageQuantity() else { return nil }
+        guard let r = try? await d.result(for: store), let q = r.averageQuantity() else { return nil }
         return q.doubleValue(for: unit)
     }
 
