@@ -9,6 +9,7 @@ APP="$1"      # путь к «LIFE OS.app» из Release-iphoneos
 OUT="$2"      # папка для .ipa
 CFG="$(cd "$(dirname "$0")/../Config" && pwd)"
 mkdir -p "$OUT"
+OUT="$(cd "$OUT" && pwd)"
 WORK="$(mktemp -d)"
 
 sign() { codesign --force --sign - --timestamp=none --generate-entitlement-der "$@"; }
