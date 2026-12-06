@@ -1,0 +1,465 @@
+--------- beginning of system
+12-06 03:25:00.703   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.gm/com.google.android.gm.widget.GoogleMailWidgetProvider} won't be persisted.
+12-06 03:25:00.703   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchWidgetProvider} won't be persisted.
+12-06 03:25:00.703   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.searchwidget.GoogleSearchWidgetProvider} won't be persisted.
+12-06 03:25:00.703   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.smartspace.widget.SmartspaceWidgetProvider} won't be persisted.
+12-06 03:25:00.703   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.youtube/com.google.android.apps.youtube.app.widget.YtQuickActionsWidgetProvider} won't be persisted.
+12-06 03:25:00.703   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.youtube/com.google.android.apps.youtube.app.widget.YtSearchWidgetProvider} won't be persisted.
+12-06 03:25:00.703   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.lifeos.personal/com.lifeos.personal.widget.PlanWidget} won't be persisted.
+12-06 03:25:00.703   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.lifeos.personal/com.lifeos.personal.widget.NextTaskWidget} won't be persisted.
+--------- beginning of main
+12-06 03:25:00.708   876   949 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-06 03:25:00.712   876   949 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-06 03:25:00.719   881  1055 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-06 03:25:00.725   527  1132 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10149; state: DISABLED
+12-06 03:25:00.725   527  1132 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 1000; state: DISABLED
+12-06 03:25:00.729  3373  3373 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10093; state: ENABLED
+12-06 03:25:00.729  3373  3373 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10093; state: ENABLED
+12-06 03:25:00.735   527   551 W Looper  : Slow dispatch took 148ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@4258cc7 m=0
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.widget.screentime.ScreenTimeWidgetProviderReceiver_Receiver} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.player.widget.MusicWidgetProvider} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.player.widget.gm3.FreeformMusicWidgetProvider} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.gm/com.google.android.gm.widget.GmailWidgetProvider} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.gm/com.google.android.gm.widget.GoogleMailWidgetProvider} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchWidgetProvider} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.searchwidget.GoogleSearchWidgetProvider} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.smartspace.widget.SmartspaceWidgetProvider} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.youtube/com.google.android.apps.youtube.app.widget.YtQuickActionsWidgetProvider} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.youtube/com.google.android.apps.youtube.app.widget.YtSearchWidgetProvider} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.lifeos.personal/com.lifeos.personal.widget.PlanWidget} won't be persisted.
+12-06 03:25:00.736   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.lifeos.personal/com.lifeos.personal.widget.NextTaskWidget} won't be persisted.
+12-06 03:25:00.745   527   859 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10152; state: DISABLED
+12-06 03:25:00.745   527  2061 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10093; state: ENABLED
+12-06 03:25:00.749   527   527 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-06 03:25:00.750  3373  3373 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10093; state: ENABLED
+12-06 03:25:00.758  3421  3421 I com.android.nfc: Using CollectorTypeCC GC.
+12-06 03:25:00.760  3421  3421 W com.android.nfc: Unexpected CPU variant for x86: x86_64.
+12-06 03:25:00.760  3421  3421 W com.android.nfc: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-06 03:25:00.769  1435  2094 W SystemServiceRegistry: No service published for: contexthub
+12-06 03:25:00.782  3373  3373 D nativeloader: Configuring clns-shared-6 for other apk /system/priv-app/IntentResolver/IntentResolver.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/IntentResolver/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.intentresolver:/system/priv-app/IntentResolver:/system/lib64:/system_ext/lib64
+12-06 03:25:00.787  1678  2084 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-06 03:25:00.787  1678  2084 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-06 03:25:00.811  2754  3188 D WM-SystemJobScheduler: Scheduling work ID 8f57e83a-c270-4ca8-98df-beec70469fcdJob ID 3
+12-06 03:25:00.811   527  1870 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 10089; state: ENABLED
+12-06 03:25:00.811   527  1870 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10089; state: ENABLED
+12-06 03:25:00.812   527  2411 E JobScheduler.JobStatus: App com.lifeos.personal became active but still in NEVER bucket
+12-06 03:25:00.840   881  1055 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-06 03:25:00.840   881  1055 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-06 03:25:00.845  2754  3188 D WM-SystemJobScheduler: Scheduling work ID 406af5e8-4c7e-46fb-a978-799ec5fa9dc5Job ID 4
+12-06 03:25:00.847   527  1834 E JobScheduler.JobStatus: App com.lifeos.personal became active but still in NEVER bucket
+12-06 03:25:00.849  1678  2052 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.google.android.as/shared_prefs/gms_icing_mdd_groups.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 0, <1024: 1, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-06 03:25:00.851  1087  1087 D BootBroadcastReceiver: refresh periodic job from action=android.intent.action.BOOT_COMPLETED
+12-06 03:25:00.853  1087  1087 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 1000; state: ENABLED
+12-06 03:25:00.855  1678  1866 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=b0373cf8-006c-4d70-b9d8-213fb40a4a47, tags={ com.google.android.apps.miphone.aiai.chronicle.data.storage.simplestorage.impl.SimpleStorageMaintenanceWorker } ]
+12-06 03:25:00.860   527  1246 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10130; state: DISABLED
+12-06 03:25:00.884   527  1246 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 1000; state: ENABLED
+12-06 03:25:00.885   527  1246 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 1000; state: ENABLED
+12-06 03:25:00.887  3421  3421 E com.android.nfc: Not starting debugger since process cannot load the jdwp agent.
+12-06 03:25:00.888  3373  3373 V GraphicsEnvironment: Currently set values for:
+12-06 03:25:00.888  3373  3373 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-06 03:25:00.888  3373  3373 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-06 03:25:00.898  3373  3373 V GraphicsEnvironment: ANGLE GameManagerService for com.android.intentresolver: false
+12-06 03:25:00.899  3373  3373 V GraphicsEnvironment: com.android.intentresolver is not listed in per-application setting
+12-06 03:25:00.899  3373  3373 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-06 03:25:00.903  1678  2739 I AiAiFedAss: EkhoWriter initialized.
+12-06 03:25:00.907   881  1055 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-06 03:25:00.921  1678  2739 I AiAiFedAss: Loading library dps_soda_pixel_s_jni
+12-06 03:25:00.927  2754  3188 D WM-SystemJobScheduler: Scheduling work ID 3f35053f-9cc2-4bf0-861d-524c9b0a9db6Job ID 5
+12-06 03:25:00.927   527  2175 E JobScheduler.JobStatus: App com.lifeos.personal became active but still in NEVER bucket
+12-06 03:25:00.929   527  2305 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 1027; state: DISABLED
+12-06 03:25:00.929   527  2305 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 1027; state: DISABLED
+12-06 03:25:00.939   527   616 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 1027; state: ENABLED
+12-06 03:25:00.942  2754  3188 D WM-SystemJobScheduler: Scheduling work ID f7293448-00e0-44d5-b3a9-6ea0a22b05d0Job ID 6
+12-06 03:25:00.951   527  1870 E JobScheduler.JobStatus: App com.lifeos.personal became active but still in NEVER bucket
+12-06 03:25:00.963   527  1676 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10093. pid: 3373
+12-06 03:25:00.964  1087  1087 D PeriodicJobManager: schedule next alarm job at Dec 06, 2026, 04:00:00
+12-06 03:25:00.965  3070  3109 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.libraries.performance.primes#com.google.android.tts, using defaults.
+12-06 03:25:00.968   527  1246 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:00.968   527  1246 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:00.970  2754  3188 D WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+12-06 03:25:00.972  1435  2094 W ctxmgr  : [UpdateFenceRegistrationOperation] Gesture nano app is not available. [CONTEXT service_id=47 ]
+12-06 03:25:00.972   527   551 W Looper  : Slow dispatch took 153ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@5d3a173 m=0
+12-06 03:25:00.974  1087  1087 D BatterySettingsMigrateChecker: invoke verifySaverConfiguration()
+12-06 03:25:00.976  1087  1087 D BatterySettingsMigrateChecker: invoke verifyOptimizationModes()
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.widget.screentime.ScreenTimeWidgetProviderReceiver_Receiver} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.player.widget.MusicWidgetProvider} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.player.widget.gm3.FreeformMusicWidgetProvider} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.gm/com.google.android.gm.widget.GmailWidgetProvider} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.gm/com.google.android.gm.widget.GoogleMailWidgetProvider} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchWidgetProvider} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.searchwidget.GoogleSearchWidgetProvider} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.smartspace.widget.SmartspaceWidgetProvider} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.youtube/com.google.android.apps.youtube.app.widget.YtQuickActionsWidgetProvider} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.youtube/com.google.android.apps.youtube.app.widget.YtSearchWidgetProvider} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.lifeos.personal/com.lifeos.personal.widget.PlanWidget} won't be persisted.
+12-06 03:25:00.985   527   560 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.lifeos.personal/com.lifeos.personal.widget.NextTaskWidget} won't be persisted.
+12-06 03:25:00.997   527  1246 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:00.997   527  1246 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:01.010   527   552 D DisplayManagerService: Drop pending events for gone uid 10093
+12-06 03:25:01.015   527   585 I ActivityManager: Killing 3373:com.android.intentresolver/u0a93 (adj 0): change com.android.intentresolver
+12-06 03:25:01.017  3421  3421 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 1027; state: ENABLED
+12-06 03:25:01.018  3421  3421 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 1027; state: ENABLED
+12-06 03:25:01.023   527  1676 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10143; state: DISABLED
+12-06 03:25:01.027   527  2305 W ActivityManager: finishReceiver: no app for android.os.BinderProxy@cb9bb8d
+12-06 03:25:01.030   338   338 I Zygote  : Process 3373 exited due to signal 9 (Killed)
+12-06 03:25:01.034   527   936 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10138; state: DISABLED
+12-06 03:25:01.036   527   857 V ActivityManager: Got obituary of 3373:com.android.intentresolver
+12-06 03:25:01.046   527  1870 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 1001; state: DISABLED
+12-06 03:25:01.053  3421  3421 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 1027; state: ENABLED
+12-06 03:25:01.085   527  1834 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10098; state: DISABLED
+12-06 03:25:01.143   876   949 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-06 03:25:01.150  3421  3421 D nativeloader: Configuring clns-shared-6 for other apk /system/app/NfcNci/NfcNci.apk. target_sdk_version=34, uses_libraries=, library_path=/system/app/NfcNci/lib/x86_64:/system/app/NfcNci/NfcNci.apk!/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.nfc:/system/app/NfcNci:/system/lib64:/system_ext/lib64
+12-06 03:25:01.151   527   552 W Looper  : Slow dispatch took 142ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@e6ef583 m=0
+12-06 03:25:01.154  3259  3346 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+12-06 03:25:01.154  3259  3346 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+12-06 03:25:01.168  3259  3346 I DynamiteModule: Considering local module com.google.android.gms.googlecertificates:0 and remote module com.google.android.gms.googlecertificates:7
+12-06 03:25:01.169  3259  3346 I DynamiteModule: Selected remote version of com.google.android.gms.googlecertificates, version >= 7
+12-06 03:25:01.214  3421  3421 V GraphicsEnvironment: Currently set values for:
+12-06 03:25:01.214  3421  3421 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-06 03:25:01.214  3421  3421 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-06 03:25:01.215  3421  3421 V GraphicsEnvironment: ANGLE GameManagerService for com.android.nfc: false
+12-06 03:25:01.216  3421  3421 V GraphicsEnvironment: com.android.nfc is not listed in per-application setting
+12-06 03:25:01.216  3421  3421 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-06 03:25:01.219  1087  1087 D BatteryOptimizeUtils: refresh com.google.android.deskclock state, allowlisted = false, mode = 0
+12-06 03:25:01.227   527   551 W Looper  : Slow dispatch took 256ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@33002d8 m=0
+12-06 03:25:01.232   527   623 D ActivityManager: freezing 1802 com.android.carrierdefaultapp
+12-06 03:25:01.234  1087  1087 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 1000; state: ENABLED
+12-06 03:25:01.234  1087  1087 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 1000; state: ENABLED
+12-06 03:25:01.235  1877  2450 E GoogleTagManager: Invalid macro: _gtm.loadEventEnabled
+12-06 03:25:01.237   527  1834 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 1000; state: ENABLED
+12-06 03:25:01.237   527  1834 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 1000; state: ENABLED
+12-06 03:25:01.266  1435  1637 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.search.audio.device#com.google.android.tts) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-06 03:25:01.270  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:01.270  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:01.270  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:01.270  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:01.270  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:01.270  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:01.270  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:01.270  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:01.271  2754  3238 I SQLiteConnection: Database keying operation returned:0
+12-06 03:25:01.348   527  1246 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10132; state: DISABLED
+12-06 03:25:01.349  2754  3464 D ProfileInstaller: Installing profile for com.lifeos.personal
+12-06 03:25:01.356   876   876 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-06 03:25:01.367   876   949 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-06 03:25:01.373   876   949 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-06 03:25:01.388   527   936 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:01.388   527   936 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:01.414   876   949 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-06 03:25:01.427   527   623 D ActivityManager: freezing 2907 com.android.externalstorage
+12-06 03:25:01.430   527  2420 W system_server: Long monitor contention with owner CachedAppOptimizerThread (623) at void com.android.server.am.CachedAppOptimizer$FreezeHandler.handleMessage(android.os.Message)(CachedAppOptimizer.java:2144) waiters=6 in void com.android.server.am.ContentProviderHelper.publishContentProviders(android.app.IApplicationThread, java.util.List) for 192ms
+12-06 03:25:01.431   527  2420 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 1027. pid: 3421
+12-06 03:25:01.431   527  2420 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:01.431   527  2420 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:01.453   527   585 I ActivityManager: Killing 3421:com.android.nfc/1027 (adj 0): change com.android.nfc
+12-06 03:25:01.453   527   552 D DisplayManagerService: Drop pending events for gone uid 1027
+12-06 03:25:01.455   527   585 D ActivityManager: sync unfroze 2907 com.android.externalstorage for 12
+12-06 03:25:01.457   527   563 I libprocessgroup: Successfully killed process cgroup uid 1027 pid 3421 in 0ms
+12-06 03:25:01.458   527  2420 W ActivityManager: finishReceiver: no app for android.os.BinderProxy@6ade880
+12-06 03:25:01.464   527   560 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-06 03:25:01.470   338   338 I Zygote  : Process 3421 exited due to signal 9 (Killed)
+12-06 03:25:01.482  1086  1086 D CarrierSvcBindHelper: onPackageModified: com.android.intentresolver
+12-06 03:25:01.483  1086  1086 D CarrierSvcBindHelper: No carrier app for: 0
+12-06 03:25:01.493  3259  3346 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.dm': No such file or directory
+12-06 03:25:01.493  3259  3346 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.dm': No such file or directory
+12-06 03:25:01.499  1086  1086 D CarrierSvcBindHelper: onPackageModified: com.android.nfc
+12-06 03:25:01.499  1086  1334 D ImsResolver: maybeAddedImsService, packageName: com.android.intentresolver
+12-06 03:25:01.499  1086  1086 D CarrierSvcBindHelper: No carrier app for: 0
+12-06 03:25:01.504  1086  1334 D ImsResolver: maybeAddedImsService, packageName: com.android.nfc
+12-06 03:25:01.509   527   561 I ActivityManager: com.android.shell is exempt from freezer
+12-06 03:25:01.510   527   561 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 2000; state: DISABLED
+12-06 03:25:01.512   527   561 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 2000; state: DISABLED
+12-06 03:25:01.512   527   561 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 2000; state: DISABLED
+12-06 03:25:01.513   527   561 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 2000; state: ENABLED
+12-06 03:25:01.520   338   338 D Zygote  : Forked child process 3467
+12-06 03:25:01.522   527   527 W system_server: Long monitor contention with owner binder:527_10 (1870) at void com.android.server.alarm.AlarmManagerService.setImpl(int, long, long, long, android.app.PendingIntent, android.app.IAlarmListener, java.lang.String, int, android.os.WorkSource, android.app.AlarmManager$AlarmClockInfo, int, java.lang.String, android.os.Bundle, int)(AlarmManagerService.java:2373) waiters=0 in void com.android.server.alarm.AlarmManagerService$AlarmHandler.handleMessage(android.os.Message) for 311ms
+12-06 03:25:01.522   527   527 W Looper  : Slow dispatch took 311ms main h=com.android.server.alarm.AlarmManagerService$AlarmHandler c=null m=15
+12-06 03:25:01.522   527   527 W Looper  : Slow delivery took 296ms main h=android.app.PropertyInvalidatedCache$AutoCorker$1 c=null m=0
+12-06 03:25:01.523   527   562 I ActivityManager: Start proc 3467:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+12-06 03:25:01.523   527  2420 V ActivityManager: Got obituary of 3421:com.android.nfc
+12-06 03:25:01.546   527   551 W Looper  : Slow dispatch took 315ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@d1e3921 m=0
+12-06 03:25:01.554   527   551 D OomAdjuster: Not killing cached processes
+12-06 03:25:01.557  3467  3467 I m.android.shell: Using CollectorTypeCC GC.
+12-06 03:25:01.558  3467  3467 W m.android.shell: Unexpected CPU variant for x86: x86_64.
+12-06 03:25:01.558  3467  3467 W m.android.shell: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-06 03:25:01.566   527   616 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 2000; state: ENABLED
+12-06 03:25:01.574   527   527 W Looper  : Drained
+12-06 03:25:01.576   527   541 D SafetySourceDataValidator: No cert check requested for package com.android.settings
+12-06 03:25:01.590  3467  3467 E m.android.shell: Not starting debugger since process cannot load the jdwp agent.
+12-06 03:25:01.667   527  2420 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 2000; state: DISABLED
+12-06 03:25:01.668   527  2420 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 2000; state: DISABLED
+12-06 03:25:01.668   527   541 W system_server: Core platform API violation: Llibcore/io/Memory;->pokeByte(JB)V from Lcom/android/permission/jarjar/com/google/protobuf/UnsafeUtil; using reflection
+12-06 03:25:01.668   527   541 W system_server: Core platform API violation: Llibcore/io/Memory;->peekByte(J)B from Lcom/android/permission/jarjar/com/google/protobuf/UnsafeUtil; using reflection
+12-06 03:25:01.730  1087  1087 I ActiveUnlockStatusUtils: authority not set
+12-06 03:25:01.736   527  2061 D SafetySourceDataValidator: No cert check requested for package com.android.settings
+12-06 03:25:01.744  3467  3467 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 2000; state: ENABLED
+12-06 03:25:01.744  3467  3467 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 2000; state: ENABLED
+12-06 03:25:01.746  3467  3467 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 2000; state: ENABLED
+12-06 03:25:01.768   876   949 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-06 03:25:01.772  1591  1602 I .apps.wellbeing: Background young concurrent copying GC freed 72098(3619KB) AllocSpace objects, 0(0B) LOS objects, 37% free, 6034KB/9705KB, paused 184.489ms,25us total 1.078s
+12-06 03:25:01.777  3467  3467 D nativeloader: Configuring clns-shared-6 for other apk /system/priv-app/Shell/Shell.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/Shell/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.android.shell:/system/priv-app/Shell:/system/lib64:/system_ext/lib64
+12-06 03:25:01.793   527  2061 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:01.793   527  2061 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:01.796   527  2061 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:01.796   527  2061 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:01.801  3467  3467 V GraphicsEnvironment: Currently set values for:
+12-06 03:25:01.801  3467  3467 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-06 03:25:01.801  3467  3467 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-06 03:25:01.802  3467  3467 V GraphicsEnvironment: ANGLE GameManagerService for com.android.shell: false
+12-06 03:25:01.802  3467  3467 V GraphicsEnvironment: com.android.shell is not listed in per-application setting
+12-06 03:25:01.802  3467  3467 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-06 03:25:01.816  2567  2567 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10161; state: ENABLED
+12-06 03:25:01.817   527  1246 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 2000. pid: 3467
+12-06 03:25:01.818  3467  3467 D HeapDumpReceiver: onReceive(): Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=com.android.shell/.HeapDumpReceiver (has extras) }
+12-06 03:25:01.818  3467  3484 D HeapDumpReceiver: Deleting from /data/user_de/0/com.android.shell/files/heapdumps
+12-06 03:25:01.859   527   552 W Looper  : Slow dispatch took 186ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@e6ef583 m=0
+12-06 03:25:01.860   527   561 W system_server: Long monitor contention with owner bgres-controller (569) at android.os.Message android.os.MessageQueue.next()(MessageQueue.java:364) waiters=1 in boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long) for 163ms
+12-06 03:25:01.861   876   949 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-06 03:25:01.870   527   561 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10129; state: DISABLED
+12-06 03:25:01.870   527   561 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10129; state: DISABLED
+12-06 03:25:01.870   527   561 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10129; state: DISABLED
+12-06 03:25:01.871   527   561 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10129; state: ENABLED
+12-06 03:25:01.871   527   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10129; state: ENABLED
+12-06 03:25:01.878   338   338 D Zygote  : Forked child process 3486
+12-06 03:25:01.881  2313  2313 I CheckInBootCompletedReceiver: Received boot completed intent
+12-06 03:25:01.883   527   562 I ActivityManager: Start proc 3486:com.google.android.configupdater/u0a129 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+12-06 03:25:01.885  2313  2313 D GlobalParametersService: onCreate
+12-06 03:25:01.886  2313  3487 I DlcClient: Binding com.google.android.devicelockcontroller/com.android.devicelockcontroller.storage.GlobalParametersService
+12-06 03:25:01.889  2567  2816 D ThemeSanitizerReceiver: No config existed, skipping theme sanitizer
+12-06 03:25:01.890  2313  3487 I DeviceCheckInHelper: enqueueDeviceCheckInWork with delay: PT0S
+12-06 03:25:01.915   527  2061 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:01.915   527  2061 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:01.917  2313  3487 D WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+12-06 03:25:01.917  2313  3487 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-06 03:25:01.927   527   616 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10129; state: ENABLED
+12-06 03:25:01.938   876   950 D EGL_emulation: app_time_stats: avg=634.69ms min=532.66ms max=736.71ms count=2
+12-06 03:25:01.944   876  1462 I OpenGLRenderer: Davey! duration=920ms; Flags=0, FrameTimelineVsyncId=3300, IntendedVsync=86052089936, Vsync=86418756588, InputEventId=0, HandleInputStart=86430237768, AnimationStart=86430238469, PerformTraversalsStart=86430433018, DrawStart=86430466788, FrameDeadline=86452089920, FrameInterval=86430114024, FrameStartTime=16666666, SyncQueued=86430591954, SyncStart=86430626645, IssueDrawCommandsStart=86430670280, SwapBuffers=86645004168, FrameCompleted=86972189024, DequeueBufferDuration=12198, QueueBufferDuration=3597664, GpuCompleted=86961591873, SwapBuffersCompleted=86972189024, DisplayPresentTime=0, CommandSubmissionCompleted=86645004168, 
+12-06 03:25:01.952   876   949 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-06 03:25:01.988  1550  1621 I LauncherIconVisibilityInitializerBase: LauncherIconVisibilityInitializerBase.lambda$doUpdate$1():69 doUpdate() : Visible = false
+12-06 03:25:01.999  1591  1720 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=21906f56-f3dd-4985-8c3c-512ca1be4285, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.google.android.apps.wellbeing.autodnd.SettingsInjectionWorker } ]
+12-06 03:25:02.006   876   876 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-06 03:25:02.009   527   561 D ActivityManager: sync unfroze 2080 com.google.android.partnersetup for 3
+12-06 03:25:02.013  3486  3486 I d.configupdater: Using CollectorTypeCC GC.
+12-06 03:25:02.014  3486  3486 W d.configupdater: Unexpected CPU variant for x86: x86_64.
+12-06 03:25:02.014  3486  3486 W d.configupdater: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-06 03:25:02.016  3486  3486 E d.configupdater: Not starting debugger since process cannot load the jdwp agent.
+12-06 03:25:02.020  2313  3489 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10178; state: ENABLED
+12-06 03:25:02.026   527   616 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10092; state: ENABLED
+12-06 03:25:02.030   527  2061 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:02.030   527  2061 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:02.034  2313  3503 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10178; state: ENABLED
+12-06 03:25:02.034  2313  3503 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10178; state: ENABLED
+12-06 03:25:02.035   527  2070 D CompatibilityChangeReporter: Compat change id reported: 271850009; UID 10178; state: ENABLED
+12-06 03:25:02.035   527  2070 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10178; state: ENABLED
+12-06 03:25:02.035   527  2070 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10178; state: ENABLED
+12-06 03:25:02.037   527  2070 D ConnectivityService: requestNetwork for uid/pid:1000/527 asUid: 10178 activeRequest: null callbackRequest: 89 [NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-06 03:25:02.038   527   806 D ConnectivityService: NetReassign [no changes] [c 1] [a 0] [i 0]
+12-06 03:25:02.038   527   799 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-06 03:25:02.038   527   799 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-06 03:25:02.038   527   799 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-06 03:25:02.038   527   799 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-06 03:25:02.042   527  2411 D ConnectivityService: requestNetwork for uid/pid:10178/2313 activeRequest: null callbackRequest: 91 [NetworkRequest [ REQUEST id=92, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 10178 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-06 03:25:02.044   527   806 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-06 03:25:02.044   527   799 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=92, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 10178 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
+12-06 03:25:02.044   527   799 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=92, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 10178 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
+12-06 03:25:02.044   527   799 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=92, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 10178 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
+12-06 03:25:02.044   527   799 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=92, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 10178 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
+12-06 03:25:02.047   527  2420 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10126; state: DISABLED
+12-06 03:25:02.049   527  2305 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:02.049   527  2305 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:02.050  2080  2080 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10126; state: ENABLED
+12-06 03:25:02.050  2080  2080 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10126; state: DISABLED
+12-06 03:25:02.050   527  2305 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10126; state: DISABLED
+12-06 03:25:02.050   527  2305 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10126; state: ENABLED
+12-06 03:25:02.057   876   876 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-06 03:25:02.063  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:02.063  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:02.063  2754  3238 D sqlcipher: ERROR MEMORY sqlcipher_mlock: mlock() returned -1 errno=12
+12-06 03:25:02.064  2754  3238 W lifeos.personal: JNI critical lock held for 374.096ms on Thread[20,tid=3238,Runnable,Thread*=0x7eda42058520,peer=0x12ef5ca8,"arch_disk_io_0"]
+12-06 03:25:02.070   876   949 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-06 03:25:02.070   876   949 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-06 03:25:02.070   876   949 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-06 03:25:02.073  1435  1619 D nativeloader: Configuring clns-10 for other apk . target_sdk_version=33, uses_libraries=ALL, library_path=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/x86_64:/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-06 03:25:02.075  1435  1637 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.search.device#com.google.android.tts) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-06 03:25:02.081  2754  3262 W lifeos.personal: Long monitor contention with owner arch_disk_io_0 (3238) at net.zetetic.database.sqlcipher.SQLiteDatabase net.zetetic.database.sqlcipher.SQLiteOpenHelper.getWritableDatabase()(SQLiteOpenHelper.java:278) waiters=0 in net.zetetic.database.sqlcipher.SQLiteDatabase net.zetetic.database.sqlcipher.SQLiteOpenHelper.getWritableDatabase() for 4.754s
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: Timeout on service connection
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: java.lang.Throwable
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at aqzs.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at abxw.H(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at abxw.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at cdbp.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at cdav.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at cdav.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at cdav.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at zcr.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-06 03:25:02.085  1527  2919 W GoogleHttpServiceClient: 	at java.lang.Thread.run(Thread.java:1012)
+12-06 03:25:02.089  1678  2052 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.google.android.as/shared_prefs/gms_icing_mdd_migrations.xml: [<1: 0, <2: 0, <4: 1, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-06 03:25:02.089  1678  2052 W MDD     : MDDManager Clearing MDD since FilesMetadata failed or needs migration.
+12-06 03:25:02.091   527  2061 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10192; state: DISABLED
+12-06 03:25:02.101  1435  2952 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-06 03:25:02.104   527  2036 D ConnectivityService: requestNetwork for uid/pid:10128/1435 activeRequest: null callbackRequest: 93 [NetworkRequest [ REQUEST id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-06 03:25:02.106   527   806 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 0]
+12-06 03:25:02.106   527   799 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-06 03:25:02.106   527   799 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-06 03:25:02.107   527   799 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-06 03:25:02.107   527   799 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-06 03:25:02.111   527   806 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-06 03:25:02.113  1502  1508 I d.process.acore: Background concurrent copying GC freed 71684(2847KB) AllocSpace objects, 10(520KB) LOS objects, 49% free, 2539KB/5079KB, paused 42us,12us total 438.117ms
+12-06 03:25:02.115  1435  1637 W bwft    : Succeeded but not registered: com.google.android.apps.search.transcription.device#com.google.android.tts [CONTEXT service_id=51 ]
+12-06 03:25:02.116  1435  1637 W bwft    : Succeeded but not registered: com.google.android.apps.search.transcription.uidevice#com.google.android.tts [CONTEXT service_id=51 ]
+12-06 03:25:02.117  1435  1637 W bwft    : Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.tts [CONTEXT service_id=51 ]
+12-06 03:25:02.131   876   949 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-06 03:25:02.179   527  2420 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:02.179   527  2420 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:02.185   527   610 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:02.185   527   610 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:02.186   527   610 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:02.186   527   610 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:02.187   527   610 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 03:25:02.187   527   610 D PackageManager: Clear ephemeral installer activity
+12-06 03:25:02.203  2754  3198 I TestRunner: finished: seedData(com.lifeos.personal.PersistenceTest)
+12-06 03:25:02.206  2754  3198 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-06 03:25:02.237  1591  1720 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=bbfe0781-1fc4-4115-b64b-64868cf3ac13, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.google.android.apps.wellbeing.widget.WidgetFlagCheckWorker } ]
+12-06 03:25:02.270   876   876 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-06 03:25:02.327   527   551 W ProcessStats: Tracking association SourceState{75a6963 com.google.android.googlequicksearchbox:search/10132 BTop #1923} whose proc state 2 is better than process ProcessState{28625f7 com.google.android.gms.persistent/10128 pkg=com.google.android.gms} proc state 4 (16683 skipped)
+12-06 03:25:02.327   527   551 W Looper  : Slow dispatch took 260ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@f5a5557 m=0
+12-06 03:25:02.328  1678  2079 I TrainerClient: Preparing to schedule training for population:aiai/sysimg/livetranslate session_name:livetranslate
+12-06 03:25:02.329  1678  2079 I TrainerClient: Preparing to schedule training for population:aiai/sysimg/contentcapture session_name:contentcapture
+12-06 03:25:02.330  1678  2079 I AiAiFedAss: Ekho TTL succeeded.
+12-06 03:25:02.331  1678  2700 W AiAiFed : [AiAi SimpleStorage Federated Collection] Cancelling training failed [mode=FEDERATION, population=aiai/sysimg/livetranslate, session=livetranslate]
+12-06 03:25:02.331  1678  2700 W AiAiFed : java.lang.IllegalArgumentException: Unsupported response code3
+12-06 03:25:02.331  1678  2700 W AiAiFed : 	at hci.run(PG:38)
+12-06 03:25:02.331  1678  2700 W AiAiFed : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-06 03:25:02.331  1678  2700 W AiAiFed : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-06 03:25:02.331  1678  2700 W AiAiFed : 	at java.lang.Thread.run(Thread.java:1012)
+12-06 03:25:02.331  1678  2701 W AiAiFed : [AiAi SimpleStorage Federated Collection] Cancelling training failed [mode=FEDERATION, population=aiai/sysimg/livetranslate, session=livetranslate]
+12-06 03:25:02.331  1678  2701 W AiAiFed : qhi: UNKNOWN
+12-06 03:25:02.331  1678  2701 W AiAiFed : 	at qhg.i(Unknown Source:2)
+12-06 03:25:02.331  1678  2701 W AiAiFed : 	at qur.Q(PG:2)
+12-06 03:25:02.331  1678  2701 W AiAiFed : 	at qkv.a(PG:3)
+12-06 03:25:02.331  1678  2701 W AiAiFed : 	at qlo.run(PG:2)
+12-06 03:25:02.331  1678  2701 W AiAiFed : 	at qqt.run(PG:2)
+12-06 03:25:02.331  1678  2701 W AiAiFed : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-06 03:25:02.331  1678  2701 W AiAiFed : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-06 03:25:02.331  1678  2701 W AiAiFed : 	at java.lang.Thread.run(Thread.java:1012)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: Failed to set whitelist for augmented autofill service.
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at android.view.autofill.AutofillManager.setAugmentedAutofillWhitelist(AutofillManager.java:2676)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at cjj.c(PG:7)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at cju.g(PG:8)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at cju.i(Unknown Source:3)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at cju.d(Unknown Source:2)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at cjk.d(PG:3)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at cfo.run(PG:45)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at dgq.run(PG:69)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at dgq.run(PG:67)
+12-06 03:25:02.333  1678  3387 W AiAiAutofill: 	at java.lang.Thread.run(Thread.java:1012)
+12-06 03:25:02.333  1678  3387 I AiAiAutofill: Connected AiAiAugmentedAutofillService.
+12-06 03:25:02.336  1678  2700 W AiAiFed : [AiAi SimpleStorage Federated Collection] Cancelling training failed [mode=FEDERATION, population=aiai/sysimg/contentcapture, session=contentcapture]
+12-06 03:25:02.336  1678  2700 W AiAiFed : qhi: UNKNOWN
+12-06 03:25:02.336  1678  2700 W AiAiFed : 	at qhg.i(Unknown Source:2)
+12-06 03:25:02.336  1678  2700 W AiAiFed : 	at qur.Q(PG:2)
+12-06 03:25:02.336  1678  2700 W AiAiFed : 	at qkv.a(PG:3)
+12-06 03:25:02.336  1678  2700 W AiAiFed : 	at qlo.run(PG:2)
+12-06 03:25:02.336  1678  2700 W AiAiFed : 	at qqt.run(PG:2)
+12-06 03:25:02.336  1678  2700 W AiAiFed : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-06 03:25:02.336  1678  2700 W AiAiFed : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-06 03:25:02.336  1678  2700 W AiAiFed : 	at java.lang.Thread.run(Thread.java:1012)
+12-06 03:25:02.336  1678  2701 W AiAiFed : [AiAi SimpleStorage Federated Collection] Cancelling training failed [mode=FEDERATION, population=aiai/sysimg/contentcapture, session=contentcapture]
+12-06 03:25:02.336  1678  2701 W AiAiFed : java.lang.IllegalArgumentException: Unsupported response code3
+12-06 03:25:02.336  1678  2701 W AiAiFed : 	at hci.run(PG:38)
+12-06 03:25:02.336  1678  2701 W AiAiFed : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-06 03:25:02.336  1678  2701 W AiAiFed : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-06 03:25:02.336  1678  2701 W AiAiFed : 	at java.lang.Thread.run(Thread.java:1012)
+12-06 03:25:02.345  1678  1841 I LanguagePackMaintenance: Background downloading 0 packs, for an ideal set of 0 total packs
+12-06 03:25:02.347  1678  1841 I LanguagePackMaintenance: Background downloading packs []
+12-06 03:25:02.347  1678  1841 I LanguagePackMaintenance: Ideal set: []
+12-06 03:25:02.401   527  2175 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10129; state: DISABLED
+12-06 03:25:02.401   527  2175 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10129; state: DISABLED
+12-06 03:25:02.405   527   527 W Looper  : Slow dispatch took 251ms main h=android.os.Handler c=android.app.AlarmManager$ListenerWrapper@e190a74 m=0
+12-06 03:25:02.408   876   888 W ndroid.systemui: Cleared Reference was only reachable from finalizer (only reported once)
+12-06 03:25:02.409   527   623 D ActivityManager: freezing 2846 com.google.android.webview:webview_service
+12-06 03:25:02.413   527  2175 W AlarmManager: Window length 1383505805528176128ms too long; limiting to 1 day
+12-06 03:25:02.415   527  2420 I ActivityManager: Force stopping com.lifeos.personal appid=10192 user=0: finished inst
+12-06 03:25:02.416  3486  3486 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10129; state: ENABLED
+12-06 03:25:02.416  3486  3486 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10129; state: DISABLED
+--------- beginning of kernel
+12-06 03:25:02.601     0     0 I binder  : 527:2420 ioctl 400c620e 7ed8339e4930 returned -11
+12-06 03:25:02.604     0     0 I binder  : 527:2420 ioctl 400c620e 7ed8339e4930 returned -11
+12-06 03:25:02.419   527  2420 E ActivityManager: Unable to freeze binder for 2754: -11
+12-06 03:25:02.421   527  2420 I ActivityManager: Killing 2754:com.lifeos.personal/u0a192 (adj 0): stop com.lifeos.personal due to finished inst
+12-06 03:25:02.434   527   552 D DisplayManagerService: Drop pending events for gone uid 10192
+12-06 03:25:02.448  1527  3159 W SQLiteLog: (28) double-quoted string literal: "1796354702448"
+12-06 03:25:02.449  1527  3159 W SQLiteLog: (28) double-quoted string literal: "1"
+12-06 03:25:02.459   527   551 W Looper  : Slow dispatch took 133ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@630d036 m=0
+12-06 03:25:02.465  1527  1527 I NearbySharing: SharingTileService destroyed [CONTEXT service_id=194 ]
+12-06 03:25:02.469   527   527 W Looper  : Slow delivery took 254ms main h=android.os.Handler c=android.app.AlarmManager$ListenerWrapper@e50f609 m=0
+12-06 03:25:02.470   527   527 W Looper  : Drained
+12-06 03:25:02.471  1527  2919 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-06 03:25:02.472   527  2174 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10129; state: ENABLED
+12-06 03:25:02.482   881  1055 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-06 03:25:02.485   881  1055 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-06 03:25:02.485   881  1055 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-06 03:25:02.486   881  1055 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-06 03:25:02.490  3486  3486 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-06 03:25:02.490  3486  3486 D nativeloader: Configuring product-clns-6 for unbundled product apk /product/priv-app/ConfigUpdater/ConfigUpdater.apk. target_sdk_version=33, uses_libraries=, library_path=/product/priv-app/ConfigUpdater/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.configupdater:/product/lib64:/system/product/lib64
+12-06 03:25:02.491  3486  3486 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-06 03:25:02.501  3486  3486 V GraphicsEnvironment: Currently set values for:
+12-06 03:25:02.501  3486  3486 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-06 03:25:02.501  3486  3486 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-06 03:25:02.501  3486  3486 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.configupdater: false
+12-06 03:25:02.501  3486  3486 V GraphicsEnvironment: com.google.android.configupdater is not listed in per-application setting
+12-06 03:25:02.501  3486  3486 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-06 03:25:02.534   527  2070 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10129. pid: 3486
+12-06 03:25:02.535  3486  3486 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10129; state: ENABLED
+12-06 03:25:02.535  3486  3486 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10129; state: DISABLED
+12-06 03:25:02.537   527  2176 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10129; state: DISABLED
+12-06 03:25:02.537   527  2176 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10129; state: ENABLED
+12-06 03:25:02.549  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.552  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.554  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.556  1527  1724 W IcingInternalCorpora: Failed to get global search sources
+12-06 03:25:02.557  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.560  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.561  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.564  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.566  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.572  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.573  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.575  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.576  3486  3486 E ConfigUpdater: ignoring update request
+12-06 03:25:02.577  3486  3486 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10129; state: ENABLED
+12-06 03:25:02.590  1527  1724 D ActivityThread: Loading provider com.google.android.gms.icing.proxy: com.google.android.gms.icing.proxy.InternalIcingCorporaProvider
+12-06 03:25:02.594   527  2036 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10126; state: DISABLED
+12-06 03:25:02.605   527   551 W Looper  : Slow dispatch took 118ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@4984b34 m=0
+12-06 03:25:02.605   527   551 I ServiceWatcher: [network] chose new implementation 10128/com.google.android.gms/com.google.android.location.network.NetworkLocationService@2
+12-06 03:25:02.605   527   551 I ServiceWatcher: [fused] chose new implementation 10128/com.google.android.gms/com.google.android.location.fused.FusedLocationService@1
+12-06 03:25:02.605   527   551 I ServiceWatcher: [GeocoderProxy] chose new implementation 10128/com.google.android.gms/.location.geocode.GeocodeService@2
+12-06 03:25:02.605   527   551 I ServiceWatcher: [HardwareActivityRecognitionProxy] chose new implementation 10128/com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService@1
+12-06 03:25:02.605   527   551 I ServiceWatcher: [RealLocationTimeZoneProviderProxy] chose new implementation 10128/com.google.android.gms/.geotimezone.GeoTimeZoneService@1
+12-06 03:25:02.611   876   888 I ndroid.systemui: Background concurrent copying GC freed 149904(8900KB) AllocSpace objects, 16(384KB) LOS objects, 49% free, 13MB/26MB, paused 59us,38us total 400.043ms
+12-06 03:25:02.616  1435  1619 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-06 03:25:02.635   881   881 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10186; state: ENABLED
+12-06 03:25:02.635   881   881 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10186; state: ENABLED
+12-06 03:25:02.636   527  1834 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10186; state: ENABLED
+12-06 03:25:02.637   527  1834 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10186; state: ENABLED
+12-06 03:25:02.650   881   881 I HibernationPolicy: scheduleHibernationJob with frequency 1296000000ms and threshold 7776000000ms
+12-06 03:25:02.651  2721  2721 I app_process: System.exit called, status: 0
+12-06 03:25:02.651  2721  2721 I AndroidRuntime: VM exiting with result code 0.
+12-06 03:25:02.700  1527  1724 I IcingInternalCorpora: Delta update with no prior full sync - doing full sync instead.
+12-06 03:25:02.703   527   561 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10124; state: DISABLED
+12-06 03:25:02.703   527   561 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10124; state: DISABLED
+12-06 03:25:02.704   527   561 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10124; state: ENABLED
+12-06 03:25:02.704   527   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10124; state: ENABLED
+12-06 03:25:02.712   338   338 D Zygote  : Forked child process 3553
+12-06 03:25:02.717   527   562 I ActivityManager: Start proc 3553:com.google.android.projection.gearhead:shared/u0a124 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.components.app.fzero.FzeroReceiver}

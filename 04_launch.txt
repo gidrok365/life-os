@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.lifeos.personal/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.lifeos.personal/.ui.MainActivity
+TotalTime: 1716
+WaitTime: 1746
+Complete

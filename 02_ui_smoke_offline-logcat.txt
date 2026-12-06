@@ -1,0 +1,448 @@
+--------- beginning of system
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{159e673 com.google.android.healthconnect.controller/10171} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{eca90aa com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f8bb038 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{b9c3fac com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{7f5b475 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{817ac0a com.android.bookmarkprovider/10113} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{23b7c7b com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{e04ebdc com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{1da4e5 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{2fb2bba com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{8207a6b com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{4e2e9c8 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{4507265 com.google.android.settings.intelligence/10118} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{2a04b13 com.google.android.projection.gearhead/10124} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{6204986 com.google.android.uwb.resources/10191} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{20bab29 com.android.cts.ctsshim/10184} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{5ca5247 com.google.android.wifi.resources/10174} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{620da74 com.google.android.wifi.dialog/10175} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{8448b9d com.google.android.apps.wallpaper/10161} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{277812 com.google.android.odad/10121} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{74fcbe3 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{1ab29e0 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{90ab3c7 com.google.android.apps.youtube.music/10156} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{fe34499 com.android.bluetoothmidiservice/10108} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{a01035e com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{a29433f com.google.android.cellbroadcastreceiver/10173} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{7c9040c com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{d1a9155 android.auto_generated_rro_product__/10069} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{955f76a com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{d75f2cb com.google.android.inputmethod.latin/10141} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f8d45b android.auto_generated_rro_vendor__/10075} BLOCKED
+12-06 03:25:37.043   527   610 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{40854f8 com.google.android.apps.restore/10119} BLOCKED
+--------- beginning of main
+12-06 03:25:37.044  4617  4617 V GraphicsEnvironment: Currently set values for:
+12-06 03:25:37.045  4617  4617 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-06 03:25:37.045  4617  4617 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{30abb0b com.android.cts.priv.ctsshim/10183} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{6112de8 com.google.android.youtube/10138} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{abd6c01 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{3557aa6 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f904c06 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{927fce7 com.google.android.onetimeinitializer/10125} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{6bf4094 com.google.android.ext.shared/10101} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{b93c73d com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{ace9b32 com.android.virtualmachine.res/10170} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{7ed8083 com.google.android.federatedcompute/10179} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{599d200 com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{c7a9a39 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{c47387e com.android.systemui.emulation.pixel_3_xl/10033} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{cfda1df com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{ca0e2c com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{861a0f5 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{31a5e8a com.android.htmlviewer/10114} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{3c47cfb com.google.android.health.connect.backuprestore/10172} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{ddfe118 com.android.systemui.auto_generated_rro_product__/10035} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{ba9284a com.google.android.apps.messaging/10131} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{347d956 com.google.android.soundpicker/10137} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{853edd7 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{97df6c4 com.google.android.configupdater/10129} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{b69f9ad com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f0034e2 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{bff9073 com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{5c5bb30 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{b5983a9 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{8f0bd2e com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{7b8c0cf com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{3835a5c com.android.internal.emulation.pixel_7a/10032} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{39db165 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f4f7e3a com.google.android.hotspot2.osulogin/10176} BLOCKED
+12-06 03:25:37.045   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{82a9aeb com.android.simappdialog/10111} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{219c048 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{d3cfee1 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{ba74406 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{26f4b8a com.android.camera2/10144} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{22e98f4 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{129a81d com.google.android.deskclock/10152} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{3639a92 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{96d7c63 com.google.android.as/10123} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{3abc36 com.google.android.gm/10143} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{b3da919 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{51ccdde com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{bb17bbf com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{300128c com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f6bdd5 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{ea3e9ea com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{20c14db com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{9e1cb78 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{7f26251 com.android.printspooler/10103} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{7cebab6 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{ead23b7 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{7242724 com.android.dreams.basic/10104} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{829d28d com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{e03cc42 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{ce64453 com.google.android.as.oss/10122} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{20e9190 com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{92365fb com.google.android.devicelockcontroller/10178} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{62d4a4 com.google.android.dialer/10130} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{c866a8e com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{186d2af com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{cf336bc com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{fa3c645 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{d82a19a com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{4f7eacb com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{b1b02a8 com.google.android.captiveportallogin/10116} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{b3f81c1 com.android.musicfx/10088} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{fd93d66 com.google.android.apps.docs/10154} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{c12ec05 com.google.android.apps.maps/10153} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{31868a7 com.google.android.modulemetadata/10146} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{971a154 com.google.android.markup/10135} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f8178fd com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{dabc9f2 com.google.android.webview/10134} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{8471618 com.google.android.rkpdapp/10188} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{33e8a6c com.google.android.contacts/10155} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{4f1a7f9 com.android.server.telecom.auto_generated_rro_product__/10031} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{fa8933e com.google.android.overlay.googleconfig/10055} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{797c59f com.android.chrome/10149} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{1cfc6ec com.android.bips.auto_generated_rro_product__/10034} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{a9bcab5 com.google.android.apps.customization.pixel/10145} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{916a54a com.google.android.tag/10082} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{63d1cbb com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f3866d7 com.google.android.partnersetup/10126} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{a6865d8 com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-06 03:25:37.046   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{a8b5d31 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{8a1cc16 com.google.android.nearby.halfsheet/10182} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{816c997 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{4ea0784 com.google.android.safetycenter.resources/10185} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{a079b6d com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{9e693a2 com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{9746833 com.google.android.connectivity.resources/10181} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{8c217f0 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{18f8169 com.google.android.feedback/10162} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{3be47ee com.google.android.printservice.recommendation/10109} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{203548f com.google.android.apps.photos/10140} BLOCKED
+12-06 03:25:37.047   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{6025449 com.google.android.calendar/10147} BLOCKED
+12-06 03:25:37.047  4617  4617 V GraphicsEnvironment: ANGLE GameManagerService for com.lifeos.personal.test: false
+12-06 03:25:37.047  4617  4617 V GraphicsEnvironment: com.lifeos.personal.test is not listed in per-application setting
+12-06 03:25:37.047  4617  4617 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-06 03:25:37.048   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{4c8c31c com.google.android.documentsui/10098} BLOCKED
+12-06 03:25:37.048   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{895cb25 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-06 03:25:37.048   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f4af4fa com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-06 03:25:37.048   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{ceaaaab com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-06 03:25:37.049   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{b2cf508 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-06 03:25:37.049   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{fcf4a1 com.google.mainline.telemetry/10151} BLOCKED
+12-06 03:25:37.049   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{3c366c6 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-06 03:25:37.049   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{6a74687 com.android.providers.partnerbookmarks/10100} BLOCKED
+12-06 03:25:37.050  4334  4397 I BugleRcsEngine: [64] bptx.run: SystemBindingService: Starting JibeService
+12-06 03:25:37.053  1678  2851 I AiAiEcho: AppIndexer Package:[com.google.android.apps.messaging] UserProfile:[0] Enabled:[true].
+12-06 03:25:37.053  1678  2851 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.apps.messaging], userId:[0], reason:[package is updated.].
+12-06 03:25:37.053   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{2059b4 com.android.wallpaper.livepicker/10090} BLOCKED
+12-06 03:25:37.053   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{e5339dd com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-06 03:25:37.053   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{2ff2952 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-06 03:25:37.053   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{ca7c423 com.google.mainline.adservices/10136} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{c08c795 com.android.imsserviceentitlement/10117} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{159e673 com.google.android.healthconnect.controller/10171} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{eca90aa com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f8bb038 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{b9c3fac com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{7f5b475 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{817ac0a com.android.bookmarkprovider/10113} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{23b7c7b com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{e04ebdc com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{1da4e5 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{2fb2bba com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{8207a6b com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{4e2e9c8 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{4507265 com.google.android.settings.intelligence/10118} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{2a04b13 com.google.android.projection.gearhead/10124} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{6204986 com.google.android.uwb.resources/10191} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{20bab29 com.android.cts.ctsshim/10184} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{5ca5247 com.google.android.wifi.resources/10174} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{620da74 com.google.android.wifi.dialog/10175} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{8448b9d com.google.android.apps.wallpaper/10161} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{277812 com.google.android.odad/10121} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{74fcbe3 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{1ab29e0 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{90ab3c7 com.google.android.apps.youtube.music/10156} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{fe34499 com.android.bluetoothmidiservice/10108} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{a01035e com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{a29433f com.google.android.cellbroadcastreceiver/10173} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{7c9040c com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{d1a9155 android.auto_generated_rro_product__/10069} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{955f76a com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{d75f2cb com.google.android.inputmethod.latin/10141} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{f8d45b android.auto_generated_rro_vendor__/10075} BLOCKED
+12-06 03:25:37.054   527  2418 I AppsFilter: interaction: PackageSetting{de21c41 com.lifeos.personal.test/10193} -> PackageSetting{40854f8 com.google.android.apps.restore/10119} BLOCKED
+12-06 03:25:37.056   527  1679 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10193. pid: 4617
+12-06 03:25:37.071  4617  4637 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-06 03:25:37.073  4617  4637 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-06 03:25:37.075  4617  4637 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-06 03:25:37.085  4334  4397 I BugleRcsEngine: [64] bsgz.b: EngineBroadcaster: Broadcasting provisioning intent rcs.intent.action.rcsSystemBinding to Bugle with extras redacted-pii:[null] from source SYSTEM_BINDING_SERVICE
+12-06 03:25:37.099   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-06 03:25:37.099   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-06 03:25:37.099   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 2 records below.
+12-06 03:25:37.099   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(5) IKeystoreSecurityLevel::generateKey Pending: 8.002344699s Overdue 3.002345621s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-06 03:25:37.099   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(5) Calling get_rkpd_attestation_key() Pending: 8.002144513s Overdue 7.502144823s
+12-06 03:25:37.099   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-06 03:25:37.110  3996  4186 I BugleRcsProvisioning: RcsProvisioningTrigger: Schedule provisioning on system binding.
+12-06 03:25:37.114  3996  4186 I BugleRcsProvisioning: scheduleProvisioning using legacy code path
+12-06 03:25:37.125  3996  4186 W BugleRcsEngine: [59] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: -1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+12-06 03:25:37.125  3996  4186 I BugleRcsProvisioning: RcsProvisioningTrigger: DR is active, initializing DR provisioning. DUAL_REG
+12-06 03:25:37.126  3996  4121 W BugleRcsEngine: [46] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: -1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+12-06 03:25:37.129  3996  4140 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.rcsprovisioning.RcsProvisioningBroadcastReceiver@e54cf04
+12-06 03:25:37.132  3996  4121 I BugleRcsEngine: [46] zzm.run: Skipping provisioning scheduling since RCS is disabled
+12-06 03:25:37.178  3905  3905 I GCoreUlr: Unbound from all signal providers.
+12-06 03:25:37.179  3905  3905 I GCoreUlr: Stopping handler for UlrDispSvcFast
+12-06 03:25:37.205   881  1055 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-06 03:25:37.229   881  1055 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-06 03:25:37.230   881  1055 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-06 03:25:37.235  3905  4145 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 03:25:37.235   881  1055 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-06 03:25:37.246   527  2306 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10193; state: ENABLED
+12-06 03:25:37.306  4617  4617 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10193; state: DISABLED
+12-06 03:25:37.310  4617  4617 W OpenGLRenderer: Unknown dataspace 0
+12-06 03:25:37.339  1527  2913 I Icing   : updateResources: need to parse arkh{com.google.android.gms}
+12-06 03:25:37.348   527  2306 D CoreBackPreview: Window{44123ef u0 com.lifeos.personal.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2a8194, mPriority=0, mIsAnimationCallback=false}
+12-06 03:25:37.372   401   415 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10193 pid=4617
+12-06 03:25:37.372   401   415 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10193 => denied (274 us)
+12-06 03:25:37.372   401   415 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10193 pid=4617
+12-06 03:25:37.372   401   415 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10193 => denied (174 us)
+12-06 03:25:37.373   401  1133 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10193 pid=0
+12-06 03:25:37.373   401  1133 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10193 => denied (1071 us)
+12-06 03:25:37.373   401  1133 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10193 pid=0
+12-06 03:25:37.373   401  1133 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10193 => denied (73 us)
+12-06 03:25:37.376   401   415 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10193 pid=4617
+12-06 03:25:37.376   401   415 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10193 => denied (3622 us)
+12-06 03:25:37.396  4617  4636 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-06 03:25:37.411  3905  4444 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 03:25:37.420   527   560 I CredManSysServiceImpl: CredentialManagerServiceImpl constructed for: com.google.android.gms/.auth.api.credentials.credman.service.PasswordAndPasskeyService
+12-06 03:25:37.420   527   560 I CredManSysServiceImpl: newServiceInfoLocked, mInfo null, com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService
+12-06 03:25:37.424  3905  4446 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 03:25:37.427  3594  3594 D LifecycleMonitor: Lifecycle status change: com.lifeos.personal.ui.MainActivity@be44a6 in: STOPPED
+12-06 03:25:37.428  3594  3594 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.lifeos.personal.ui.MainActivity@be44a6
+12-06 03:25:37.435  1678  1678 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.gms.
+12-06 03:25:37.437  3905  4444 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 03:25:37.439  1678  2850 I AiAiEcho: AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-06 03:25:37.439  1678  2850 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-06 03:25:37.440   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-06 03:25:37.440  4617  4636 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-06 03:25:37.622     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-06 03:25:37.537  3905  4446 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 03:25:37.574  3905  4574 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 03:25:37.754  3905  4590 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 03:25:37.769  3905  4590 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 03:25:37.771  3905  4574 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 03:25:37.819  3905  4444 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 03:25:37.833  3905  4444 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 03:25:37.880  3905  4429 W SemanticLocation: [Settings] Failed to getPlaceIndexCacheEncryptionKey [CONTEXT service_id=173 ]
+12-06 03:25:37.880  3905  4429 W SemanticLocation: java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 1 milliseconds, 915008 nanoseconds delay) for dlnx@5f6c3d9[status=PENDING, info=[function=[bzrs@c93b19e]]]
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):30)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at bzta.z(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at cadn.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at cadn.i(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):17)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at cacs.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):68)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-06 03:25:37.880  3905  4429 W SemanticLocation: 	at java.lang.Thread.run(Thread.java:1012)
+12-06 03:25:37.901   527  1679 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10193 pid=0
+12-06 03:25:37.901   527  1679 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10193 => denied (108 us)
+12-06 03:25:37.901   527  1679 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10193 pid=0
+12-06 03:25:37.901   527  1679 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10193 => denied (23 us)
+12-06 03:25:37.901   527  1679 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10193 pid=0
+12-06 03:25:37.901   527  1679 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10193 => denied (17 us)
+12-06 03:25:37.905   876   950 D EGL_emulation: app_time_stats: avg=1701.11ms min=1701.11ms max=1701.11ms count=1
+12-06 03:25:37.909   876   911 V WindowManagerShell: Transition requested: android.os.BinderProxy@96f971b TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.lifeos.personal.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.lifeos.personal.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} numActivities=0 lastActiveTime=121939 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e6fc0b8} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-06 03:25:37.931   527   551 W ziparchive: Unable to open '/data/app/~~btLs6fc1MOkx-tVbx_bV-g==/com.lifeos.personal.test-j6IOs1_RGeHH9mYo96x2MA==/base.dm': No such file or directory
+12-06 03:25:37.935  4617  4617 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-06 03:25:37.952   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-06 03:25:37.955  1912  1912 W A       : Failed RenderableStream callback; SubscriptionCallbacks#onError(Throwable) called.
+12-06 03:25:37.955  1912  1912 W A       : com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@a50f5cf)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.apps.search.googleapp.discover.v.ak.a(PG:1)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:17)
+12-06 03:25:37.955  1912  1912 W A       : 	at i.c.b.a.a.resumeWith(PG:4)
+12-06 03:25:37.955  1912  1912 W A       : 	at kotlinx.coroutines.bk.run(PG:14)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-06 03:25:37.955  1912  1912 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-06 03:25:37.955  1912  1912 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-06 03:25:37.955  1912  1912 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-06 03:25:37.955  1912  1912 W A       : Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@a50f5cf)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-06 03:25:37.955  1912  1912 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-06 03:25:37.955  1912  1912 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-06 03:25:37.955  1912  1912 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-06 03:25:37.955  1912  1912 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-06 03:25:37.955  1912  1912 W A       : 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-06 03:25:37.955  1912  1912 W A       : 	... 9 more
+12-06 03:25:37.973   527   551 I ActivityTaskManager: Displayed com.lifeos.personal.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +1s578ms
+12-06 03:25:38.005  1912  1912 W FontsContract: Platform version of downloadable fonts is deprecated. Please use androidx version instead.
+12-06 03:25:38.059   527  1726 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-06 03:25:38.066  1146  2216 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=5, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@302195d
+12-06 03:25:38.079  1678  1852 I AiAiEcho: Predicting[0]: 
+12-06 03:25:38.079  1678  1852 I AiAiEcho: EchoTargets: 
+12-06 03:25:38.079  1678  1852 I AiAiEcho: Filtered by AiAi flag check: 
+12-06 03:25:38.080  1678  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-06 03:25:38.081  1678  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-06 03:25:38.194   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-06 03:25:38.194   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-06 03:25:38.194   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 2 records below.
+12-06 03:25:38.197   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(5) IKeystoreSecurityLevel::generateKey Pending: 9.097064169s Overdue 4.097065111s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-06 03:25:38.197   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(5) Calling get_rkpd_attestation_key() Pending: 9.099355233s Overdue 8.599355553s
+12-06 03:25:38.197   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-06 03:25:38.200  3905  4166 W .gms.persistent: Long monitor contention with owner lowpool[8] (4429) at byte[] bzta.z()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11) waiters=0 in dlqt bzrs.a(java.lang.Object) for 5.215s
+12-06 03:25:38.205   876   911 V WindowManagerShell: onTransitionReady android.os.BinderProxy@96f971b: {id=8 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@d701782} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe10d1f6 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@6fce93} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0x76689f7 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ec1043 token=android.os.Binder@811bebc})/@0xbc3064 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-06 03:25:38.205   876   911 V WindowManagerShell: Playing animation for (#8)android.os.BinderProxy@96f971b@0
+12-06 03:25:38.206   876   911 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@218c657
+12-06 03:25:38.206   876   911 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@f452544
+12-06 03:25:38.206   876   911 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@863c62d
+12-06 03:25:38.206   876   911 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@cab4762
+12-06 03:25:38.206   876   911 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-06 03:25:38.206   876   911 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@c7970f3
+12-06 03:25:38.206   876   911 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@f1151b0
+12-06 03:25:38.206   876   911 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@f639829
+12-06 03:25:38.206   876   911 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=8 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@d701782} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe10d1f6 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@6fce93} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0x76689f7 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ec1043 token=android.os.Binder@811bebc})/@0xbc3064 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-06 03:25:38.206   876   911 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@e7a77ae, appThread = android.app.IApplicationThread$Stub$Proxy@930294f, debugName = LauncherToDream }}
+12-06 03:25:38.206   876   911 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@831d8dc, appThread = android.app.IApplicationThread$Stub$Proxy@3748de5, debugName = QuickstepLaunchHome }}
+12-06 03:25:38.206   876   911 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@831d8dc, appThread = android.app.IApplicationThread$Stub$Proxy@3748de5, debugName = QuickstepLaunchHome }}
+12-06 03:25:38.206   876   911 V WindowManagerShell:  Delegate animation for #8 to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@831d8dc, appThread = android.app.IApplicationThread$Stub$Proxy@3748de5, debugName = QuickstepLaunchHome }
+12-06 03:25:38.208  3905  4590 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 03:25:38.208  3905  4574 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 03:25:38.208  3905  3924 I FontLog : Received query Google Sans:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-06 03:25:38.208  3905  3924 I FontLog : Query [Google Sans:500] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-06 03:25:38.209   876   911 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@f639829
+12-06 03:25:38.211   527   551 V WindowManager: Sent Transition #8 createdAt=12-06 03:25:37.908 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.lifeos.personal.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.lifeos.personal.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} numActivities=0 lastActiveTime=121939 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{cda3a1 Task{78b3ab2 #9 type=standard A=10193:com.lifeos.personal.test}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-06 03:25:38.211   527   551 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-06 03:25:38.212   527   551 V WindowManager:     info={id=8 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{883781 Task{e478d65 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x42f56b0 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{cda3a1 Task{78b3ab2 #9 type=standard A=10193:com.lifeos.personal.test}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0x3ab3b8f sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ec1043 token=android.os.Binder@811bebc})/@0xfa67fd5 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-06 03:25:38.213  3905  4590 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 03:25:38.214  3905  3924 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-06 03:25:38.214  3905  3924 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-06 03:25:38.227  3905  4168 I FontLog : Pulling font file for id = 8, cache size = 8 [CONTEXT service_id=132 ]
+12-06 03:25:38.231  1502  1502 V ContactsProvider: Scheduled notifyChange started.
+12-06 03:25:38.255  2180  2236 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10155; state: ENABLED
+12-06 03:25:38.275   876   941 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@98a49ed
+12-06 03:25:38.275   527   540 W InputManager-JNI: Input channel object '3623c98 Splash Screen com.lifeos.personal.test (client)' was disposed without first being removed with the input manager!
+12-06 03:25:38.277   527  1676 W WindowManager: Failed looking up window session=Session{1ed1887 876:u0a10168} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-06 03:25:38.277   527  1676 I WindowManager: setOnBackInvokedCallback(): No window state for package:com.android.systemui
+12-06 03:25:38.421  1527  2913 I Icing   : updateResources: need to parse arkh{com.google.android.gms}
+12-06 03:25:38.489  1527  3714 W PeopleGmsPhenoRgstrIntentOp: Google Api connection failed
+12-06 03:25:38.561  3905  4590 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 03:25:38.583  1912  1912 W View    : requestLayout() improperly called by android.widget.FrameLayout{6a64c5a V.E...... ......ID 0,0-320,200 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+12-06 03:25:38.640  3594  3594 D LifecycleMonitor: Lifecycle status change: com.lifeos.personal.ui.MainActivity@be44a6 in: DESTROYED
+12-06 03:25:38.640  3594  3594 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-06 03:25:38.640  3594  3594 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6a0e80d
+12-06 03:25:38.642  1912  1912 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-06 03:25:38.650  1912  1912 I A       : Successfully updated last shown time for signed out error.
+12-06 03:25:38.653   527  1676 D CoreBackPreview: Window{44b0021 u0 com.lifeos.personal/com.lifeos.personal.ui.MainActivity}: Setting back callback null
+12-06 03:25:38.655  1912  1912 I A       : Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+12-06 03:25:38.656  3905  4328 W .gms.persistent: Long monitor contention with owner lowpool[1] (4143) at void bytb.n(byps, byps, int)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6) waiters=0 in int bytb.l(bysm, aphn) for 738ms
+12-06 03:25:38.712  1912  2361 I A       : Using proto config with mendel
+12-06 03:25:38.712  1912  2361 I A       : Proto config empty. Exit merge.
+12-06 03:25:38.740  1527  3714 I LocationHistory: [IntentOperation] Module is disabled [CONTEXT service_id=314 ]
+12-06 03:25:38.744  3905  4590 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 03:25:38.752  3905  4590 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 03:25:38.795  1146  1146 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-06 03:25:38.799   876   911 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#8)android.os.BinderProxy@96f971b@0
+12-06 03:25:38.801   527   551 V WindowManager: Finish Transition #8: created at 12-06 03:25:37.908 collect-started=0.125ms request-sent=0.359ms started=21.971ms ready=32.625ms sent=292.979ms finished=892.387ms
+12-06 03:25:38.804   876   911 V WindowManagerShell: Track 0 became idle
+12-06 03:25:38.804   876   911 V WindowManagerShell: All active transition animations finished
+12-06 03:25:38.842   527  1246 I ImeTracker: com.google.android.apps.nexuslauncher:db4aa77f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-06 03:25:38.845   527  1246 I ImeTracker: com.google.android.apps.nexuslauncher:db4aa77f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-06 03:25:38.854   527  2306 W InputManager-JNI: Input channel object '44b0021 com.lifeos.personal/com.lifeos.personal.ui.MainActivity (client)' was disposed without first being removed with the input manager!
+12-06 03:25:38.867  1146  1158 W System  : A resource failed to call release. 
+12-06 03:25:38.875  3905  4143 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:7 exec_start_elapsed_seconds: 118 [CONTEXT service_id=218 ]
+12-06 03:25:38.877   527   560 I CredManSysServiceImpl: CredentialManagerServiceImpl constructed for: com.google.android.gms/.auth.api.credentials.credman.service.PasswordAndPasskeyService
+12-06 03:25:38.877   527   560 I CredManSysServiceImpl: newServiceInfoLocked, mInfo null, com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService
+12-06 03:25:38.882  3905  4590 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 03:25:38.886  4617  4617 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@62708d1
+12-06 03:25:38.887  3905  4574 I SemanticLocation: ULR Settings changed. Updating LH/LR state. [CONTEXT service_id=173 ]
+12-06 03:25:38.894   527   610 D CoreBackPreview: Window{44123ef u0 com.lifeos.personal.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity}: Setting back callback null
+12-06 03:25:38.894   527   859 W InputManager-JNI: Input channel object '44123ef com.lifeos.personal.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-06 03:25:38.949  1912  2361 I MicroDetectionState: Should stop hotword detection immediately - false
+12-06 03:25:38.950  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-06 03:25:38.983  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-06 03:25:38.983  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-06 03:25:38.983  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-06 03:25:38.984  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-06 03:25:38.993  1678  1678 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.gms.
+12-06 03:25:38.996  1678  2723 I AiAiEcho: AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-06 03:25:39.015  1678  2723 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-06 03:25:39.034  1146  1146 W FrameTracker: Missed App frame:UNKNOWN: 88, 5830, 583747620, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-06 03:25:39.034  1146  1146 W FrameTracker: Missed SF frame:UNKNOWN: 88, 5830, 583747620, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-06 03:25:39.035  1146  2243 V PerfettoTrigger: Not triggering com.android.telemetry.interaction-jank-monitor-9 - not enough time since last trigger
+12-06 03:25:39.064  3594  3594 I Choreographer: Skipped 97 frames!  The application may be doing too much work on its main thread.
+12-06 03:25:39.079  3594  3908 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@c7016a3]
+12-06 03:25:39.083  3594  3908 I TestRunner: finished: mainFlowWorksOffline(com.lifeos.personal.UiSmokeTest)
+12-06 03:25:39.099  3594  3908 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-06 03:25:39.116   527  2418 I ActivityManager: Force stopping com.lifeos.personal appid=10192 user=0: finished inst
+12-06 03:25:39.302     0     0 I binder  : 527:2418 ioctl 400c620e 7ed833bde930 returned -11
+12-06 03:25:39.312     0     0 I binder  : 527:2418 ioctl 400c620e 7ed833bde930 returned -11
+12-06 03:25:39.132   527  2418 E ActivityManager: Unable to freeze binder for 3594: -11
+12-06 03:25:39.150   527  2418 I ActivityManager: Killing 3594:com.lifeos.personal/u0a192 (adj 0): stop com.lifeos.personal due to finished inst
+12-06 03:25:39.156  4105  4113 W System  : A resource failed to call AbstractCursor.close. 
+12-06 03:25:39.167   527   527 W system_server: Long monitor contention with owner binder:527_13 (2036) at void android.app.PropertyInvalidatedCache$AutoCorker.autoCork()(PropertyInvalidatedCache.java:1289) waiters=0 in void android.app.PropertyInvalidatedCache$AutoCorker.handleMessage(android.os.Message) for 192ms
+12-06 03:25:39.168   527   527 W Looper  : Slow dispatch took 193ms main h=android.app.PropertyInvalidatedCache$AutoCorker$1 c=null m=0
+12-06 03:25:39.169   527  2175 W system_server: Long monitor contention with owner binder:527_13 (2036) at void com.android.server.pm.permission.PermissionManagerServiceImpl.updatePermissionFlagsInternal(java.lang.String, java.lang.String, int, int, int, int, boolean, com.android.server.pm.permission.PermissionManagerServiceImpl$PermissionCallback)(PermissionManagerServiceImpl.java:879) waiters=0 in int com.android.server.pm.permission.PermissionManagerServiceImpl.checkPermissionInternal(com.android.server.pm.pkg.AndroidPackage, boolean, java.lang.String, int) for 182ms
+12-06 03:25:39.173   527   552 D DisplayManagerService: Drop pending events for gone uid 10192
+12-06 03:25:39.188  3905  4328 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10128; state: ENABLED
+12-06 03:25:39.197   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-06 03:25:39.197   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-06 03:25:39.197   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 2 records below.
+12-06 03:25:39.197   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(5) IKeystoreSecurityLevel::generateKey Pending: 10.099854438s Overdue 5.09985532s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-06 03:25:39.197   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(5) Calling get_rkpd_attestation_key() Pending: 10.099594312s Overdue 9.599594632s
+12-06 03:25:39.197   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-06 03:25:39.206  1912  2361 I MicroDetectionState: Should stop hotword detection immediately - false
+12-06 03:25:39.211  1527  2913 I Icing   : updateResources: need to parse arkh{com.google.android.gms}
+12-06 03:25:39.229  3567  3567 I app_process: System.exit called, status: 0
+12-06 03:25:39.229  3567  3567 I AndroidRuntime: VM exiting with result code 0.
+12-06 03:25:39.229  3905  4429 W SemanticLocation: Failed to load ttl file, clearing index [CONTEXT service_id=173 ]
+12-06 03:25:39.237  3905  3905 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.instantapps.START pkg=com.google.android.gms }
+12-06 03:25:39.253  1527  2796 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=null serviceId=36
+12-06 03:25:39.257   527  2036 I RemoteProvisionSysSvc: Requesting cancellation for client 190567924
+12-06 03:25:39.258   527  2036 I RegistrationProxy: Attempting to cancel getKeyAsync for 172317
+12-06 03:25:39.259  3578  4509 I RkpdRegistrationBinder: cancelGetKey(187645561)
+12-06 03:25:39.260   159   169 W keystore2: system/security/keystore2/src/remote_provisioning.rs:102 - Error occurred: system/security/keystore2/src/rkpd_client.rs:214: Waiting for RKPD key timed out: Elapsed(())
+12-06 03:25:39.260   159   169 W keystore2: 
+12-06 03:25:39.260   159   169 W keystore2: Caused by:
+12-06 03:25:39.260   159   169 W keystore2:     Error::Rc(r#OUT_OF_KEYS_TRANSIENT_ERROR)
+12-06 03:25:39.263  1527  1534 I gle.android.gms: Background young concurrent copying GC freed 123252(6518KB) AllocSpace objects, 16(512KB) LOS objects, 26% free, 15MB/20MB, paused 119us,63us total 578.544ms
+12-06 03:25:39.267   527   623 D ActivityManager: freezing 3578 com.google.android.rkpdapp
+12-06 03:25:39.271   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-06 03:25:39.271   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-06 03:25:39.271   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-06 03:25:39.271   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(5) IKeystoreSecurityLevel::generateKey Pending: 10.174374759s Overdue 5.174375661s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-06 03:25:39.271   159  4508 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-06 03:25:39.272   527   623 D ActivityManager: Reschedule freeze for process 3578 com.google.android.rkpdapp (outstanding txns), timeout=2621
+12-06 03:25:39.455     0     0 I binder  : 527:623 ioctl 400c620e 7ed83c1fb700 returned -11
+12-06 03:25:39.309   527  1676 V ActivityManager: Got obituary of 3594:com.lifeos.personal
+12-06 03:25:39.492     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+12-06 03:25:39.493     0     0 I binder  : undelivered transaction 339924, process died.
+12-06 03:25:39.312   527   554 W ActivityManager: setHasOverlayUi called on unknown pid: 3594
+12-06 03:25:39.313   338   338 I Zygote  : Process 3594 exited due to signal 9 (Killed)
+12-06 03:25:39.322  3029  4527 W id.gms.unstable: Long monitor contention with owner binder:3029_1 (3047) at void afwf.a(dzew, java.lang.String, boolean)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):19) waiters=0 in void afwf.a(dzew, java.lang.String, boolean) for 8.202s
+12-06 03:25:39.332  3578  4510 I RkpdRegistrationBinder: getKey was interrupted

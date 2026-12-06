@@ -1,0 +1,4 @@
+PASS: 01_seed_offline
+PASS: 02_ui_smoke_offline
+PASS: 03_verify_after_update
+PASS: 04_app_alive_after_launch
