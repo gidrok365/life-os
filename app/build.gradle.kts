@@ -41,6 +41,8 @@ android {
         release {
             isMinifyEnabled = false
             isShrinkResources = false
+            // Телефоны — ARM; x86_64 оставлен для проверки на эмуляторе.
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
             if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
         }
         debug {

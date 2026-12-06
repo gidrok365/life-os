@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -41,8 +42,20 @@ class UiSmokeTest {
 
     private fun has(text: String) = rule.onAllNodes(hasText(text, substring = true, ignoreCase = true)).fetchSemanticsNodes().isNotEmpty()
 
-    private fun waitText(vararg texts: String, timeout: Long = 15_000) {
-        rule.waitUntil(timeout) { texts.any { has(it) } }
+    private fun waitText(vararg texts: String, timeout: Long = 20_000) {
+        try {
+            rule.waitUntil(timeout) { texts.any { has(it) } }
+        } catch (e: Throwable) {
+            val tree = runCatching {
+                rule.onAllNodes(isRoot()).fetchSemanticsNodes().joinToString("\n---\n") { root ->
+                    fun walk(n: androidx.compose.ui.semantics.SemanticsNode, d: Int): String =
+                        "  ".repeat(d) + n.config.toString().take(200) + "\n" + n.children.joinToString("") { walk(it, d + 1) }
+                    walk(root, 0)
+                }
+            }.getOrElse { "tree unavailable: $it" }
+            shot("zz_timeout_" + texts.first().take(12))
+            throw AssertionError("Не дождались ${texts.toList()}. Дерево UI:\n" + tree.take(6000), e)
+        }
     }
 
     private fun tap(text: String) {

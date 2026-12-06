@@ -13,11 +13,12 @@ run_test() {
   local name="$1" cls="$2"
   echo "=== $name ($cls) ==="
   adb shell am instrument -w -r -e class "$cls" "$RUNNER" > "results/$name.txt" 2>&1
+  adb logcat -d -t 400 > "results/$name-logcat.txt" 2>&1 || true
   if grep -q "OK (" "results/$name.txt" && ! grep -qE "FAILURES!!!|Process crashed|INSTRUMENTATION_FAILED" "results/$name.txt"; then
     echo "PASS: $name" | tee -a results/summary.txt
   else
     echo "FAIL: $name" | tee -a results/summary.txt
-    tail -40 "results/$name.txt"
+    head -c 12000 "results/$name.txt"; grep -E "AndroidRuntime|FATAL|lifeos" "results/$name-logcat.txt" | head -40 || true
     FAILED=1
   fi
 }
