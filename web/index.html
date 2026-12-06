@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFE OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихий, точный, личный — как хороший трекер сна, без мотивационных лозунгов.
+   IDEA: приборная панель дня — одно большое кольцо готовности, под ним — только главное.
+   PICTURE: кольцо готовности и временная шкала плана с крупными часами слева.
+   COLOUR and TYPE: ночь #0B0D12, поверхности #151922, мятный #79E5AE, лавандовый #8B9CF8, янтарь #F4B860; Manrope.
+   LAYOUT: одна колонка до 560px, нижняя навигация с микрофоном по центру, крупные касания 44px+. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F8,#0B0D12);--sf:light-dark(#FFFFFF,#151922);--sf2:light-dark(#ECEEF3,#1C2130);--ln:light-dark(#DDE1E8,#262C3A);--ink:light-dark(#12151C,#F5F7FA);--mu:light-dark(#5B6475,#8C95A6);--pr:light-dark(#138A57,#79E5AE);--onpr:light-dark(#fff,#06140D);--se:light-dark(#4E5FD6,#8B9CF8);--wa:light-dark(#B7791F,#F4B860);--da:light-dark(#D64545,#FF7A7A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:560px;margin:0 auto;padding:16px 18px 112px}
+h1{font-size:30px;line-height:1.1;margin:18px 0 4px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:20px;margin:0 0 8px;font-weight:700}
+.mu{color:var(--mu);font-size:14px}.sm{font-size:13px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px;margin:12px 0}
+.lab{font-size:12px;font-weight:700;color:var(--mu);letter-spacing:.04em;margin-bottom:6px}
+.row{display:flex;gap:10px;align-items:center}.row>.grow{flex:1}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px}
+.tile b{display:block;font-size:24px;margin-top:4px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--pr);color:var(--onpr);font-weight:700;font-size:16px;cursor:pointer;margin:10px 0}
+.btn.gh{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.btn.sm2{min-height:44px;font-size:15px}
+.btn:disabled{opacity:.45}
+.lk{background:none;border:0;color:var(--pr);font-weight:600;padding:10px 0;cursor:pointer;min-height:44px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chip{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:9px 14px;cursor:pointer;min-height:40px}
+.chip.on{background:var(--sf2);border-color:var(--se);color:var(--se);font-weight:700}
+input[type=text],input[type=password],input[type=number],input[type=time],textarea,select{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px 14px;font-size:16px;margin:6px 0}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--se);outline-offset:1px}
+.sl{margin:10px 0 14px}.sl .row b{font-size:22px;color:var(--pr)}.sl b.unset{color:var(--mu)}
+input[type=range]{width:100%;accent-color:var(--pr);height:32px}
+.hint{display:flex;justify-content:space-between;color:var(--mu);font-size:12px;margin-top:-4px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--pr);flex:none;margin-top:1px}
+.top{display:flex;align-items:center;gap:6px;margin:6px 0 8px}
+.back{width:44px;height:44px;border-radius:14px;border:0;background:var(--sf);font-size:22px;cursor:pointer}
+.top h1{margin:0;font-size:24px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;z-index:9;max-width:90vw}
+.note{background:var(--sf2);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--mu);margin:8px 0}
+.alert{background:color-mix(in srgb,var(--da) 14%,transparent);border:1px solid var(--da);border-radius:20px;padding:16px;margin:12px 0}
+.alert h2{color:var(--da)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.task input{width:24px;height:24px;accent-color:var(--pr);margin-top:2px;flex:none}
+.task .t{font-weight:600}.task.done .t{text-decoration:line-through;color:var(--mu);font-weight:400}
+.task .ed{margin-left:auto;background:none;border:0;color:var(--mu);font-size:20px;width:40px;height:40px;cursor:pointer}
+.tl{display:grid;grid-template-columns:58px 4px minmax(0,1fr);gap:12px;margin:8px 0;align-items:stretch}
+.tl .tm b{display:block;font-size:17px}.tl .tm span{color:var(--mu);font-size:13px}
+.tl .bar{border-radius:3px;background:var(--se)}.tl .bar.main{background:var(--pr)}.tl .bar.rest{background:var(--wa)}.tl .bar.br{background:var(--ln)}
+.ent{white-space:pre-wrap}
+.msg{max-width:86%;padding:12px 14px;border-radius:18px;margin:8px 0;white-space:pre-wrap}
+.msg.u{margin-left:auto;background:color-mix(in srgb,var(--pr) 20%,transparent)}.msg.a{background:var(--sf);border:1px solid var(--ln)}
+.fig{position:relative;height:170px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin-top:6px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.big{font-size:clamp(56px,16vw,84px);font-weight:800;line-height:1;color:var(--pr)}
+.list .card{cursor:pointer;display:flex;align-items:center;gap:10px}.list .card .grow{flex:1}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--ln);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
+nav button{background:none;border:0;color:var(--mu);font-size:12px;font-weight:600;padding:6px 0;min-height:48px;cursor:pointer}
+nav button.on{color:var(--pr)}nav svg{display:block;margin:0 auto 3px;width:22px;height:22px}
+nav .mic{width:58px;height:58px;border-radius:50%;background:var(--pr);color:var(--onpr);margin:0 auto;display:grid;place-items:center}
+nav .mic svg{width:28px;height:28px;margin:0}
+.ring{position:relative;width:120px;height:120px;flex:none}.ring svg{width:120px;height:120px}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-size:34px;font-weight:800;line-height:1}.ring span{display:block;font-size:11px;color:var(--mu)}
+</style>
+<div id="app"><p class="mu" style="margin-top:40vh;text-align:center">LIFE OS загружается…</p></div>
+<nav id="nav" hidden><div class="in">
+<button data-tab="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Сегодня</button>
+<button data-tab="plan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/></svg>План</button>
+<button data-tab="quick" aria-label="Быстрый ввод"><span class="mic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3c0 3-2.5 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.4 2.7 6.2 6 6.7V21h2v-3.3c3.3-.5 6-3.3 6-6.7h-1.7z"/></svg></span></button>
+<button data-tab="journal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.33-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.82-1.83z"/></svg>Дневник</button>
+<button data-tab="more"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>Ещё</button>
+</div></nav>
+<script>
+{
+// ---------- утилиты ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ds = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ds(new Date());
+const addD = (s, n) => { const [y, m, d] = s.split('-').map(Number); return ds(new Date(y, m - 1, d + n)); };
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const hm = m => pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60);
+const MON = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const DOW = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const pretty = s => { const [y, m, d] = s.split('-').map(Number); return d + ' ' + MON[m - 1] + ', ' + DOW[new Date(y, m - 1, d).getDay()]; };
+const short = s => s.slice(8, 10) + '.' + s.slice(5, 7);
+const newId = () => Date.now() * 100 + Math.floor(Math.random() * 100);
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const f1 = v => v == null ? '—' : (Math.round(v * 10) / 10).toString().replace('.', ',');
+let toastT;
+const toast = t => { let e = $('.toast'); if (!e) { e = document.createElement('div'); e.className = 'toast'; document.body.appendChild(e); } e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => e.hidden = true, 3200); };
+
+// ---------- хранилище ----------
+const S = { docs: {}, mode: 'loading', coll: null, q: {}, note: '', route: 'today', arg: null, stack: [], ui: {} };
+const FORMS = new Set(['morning','evening','task','jnew','quick','recovery','goal','mem','settings','assistant']);
+const get = id => S.docs[id];
+const day = d => get('day-' + d) || {};
+const tasks = () => (get('tasks') || {}).items || [];
+const settings = () => Object.assign({ name: '', dayStart: 540, dayEnd: 1140, lunch: 780, recoveryEnabled: false, recoveryLabel: 'Алкоголь', recoveryStart: '', aiConsent: false, aiJournal: false, aiRecovery: false, onboarded: false }, (get('profile') || {}).settings || {});
+const journal = () => Object.keys(S.docs).filter(k => k.startsWith('journal-')).flatMap(k => S.docs[k].entries || []).sort((a, b) => b.createdAt - a.createdAt);
+const memory = () => (get('memory') || {}).items || [];
+const goals = () => (get('goals') || {}).items || [];
+const chat = () => (get('chat') || {}).messages || [];
+const days = (from) => Object.keys(S.docs).filter(k => k.startsWith('day-') && k.slice(4) >= from).sort().map(k => Object.assign({ date: k.slice(4) }, S.docs[k]));
+
+function persist(id) {
+  const body = S.docs[id];
+  if (S.mode === 'db') {
+    const prev = S.q[id] || Promise.resolve();
+    S.q[id] = prev.then(() => body === undefined ? S.coll.doc(id).delete() : S.coll.doc(id).set(body))
+      .catch(e => toast('Не сохранилось: ' + ((e && e.code) || 'ошибка') + (e && e.code === 'quota_exceeded' ? ' — хранилище заполнено' : '')));
+  } else { try { localStorage.setItem('lifeos', JSON.stringify(S.docs)); } catch (e) {} }
+}
+function put(id, body) { S.docs[id] = JSON.parse(JSON.stringify(body)); persist(id); }
+function drop(id) { delete S.docs[id]; persist(id); }
+function setDay(d, patch) { const cur = day(d); put('day-' + d, Object.assign({}, cur, patch)); }
+function setTasks(items) { put('tasks', { items }); }
+function setSettings(p) { put('profile', { settings: Object.assign(settings(), p) }); }
+
+async function boot() {
+  render();
+  const timer = setTimeout(() => { if (S.mode === 'loading') { S.note = 'Хранилище пока не отвечает. Проверьте интернет и вход в claude.ai.'; render(); } }, 10000);
+  let db = null, user = null, uid = null;
+  try { if (window.claude && claude.use) { [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); uid = user ? await user.id() : null; } } catch (e) {}
+  if (db && uid) {
+    S.coll = db.collection('data/users/' + uid);
+    S.coll.onSnapshot(snap => {
+      const d = {};
+      snap.docs.forEach(x => { const v = x.data(); if (v) d[x.id] = JSON.parse(JSON.stringify(v)); });
+      S.docs = d; S.mode = 'db';
+      if (!snap.metadata.fromCache) { clearTimeout(timer); S.note = ''; }
+      if (!FORMS.has(S.route)) render();
+    }, e => { clearTimeout(timer); S.note = 'Хранилище недоступно (' + e.code + '). Новые изменения не сохранятся.'; render(); });
+  } else {
+    clearTimeout(timer); S.mode = 'local';
+    try { S.docs = JSON.parse(localStorage.getItem('lifeos') || '{}'); } catch (e) { S.docs = {}; }
+    S.note = 'Вы не вошли в claude.ai: данные сохраняются только в этом браузере.';
+    render();
+  }
+}
+
+// ---------- логика (та же, что в Android-версии) ----------
+const MODES = {
+  PEAK: { t: 'Пиковый режим', f: 1, h: 'Ресурс высокий — ставьте сложное на утро.' },
+  NORMAL: { t: 'Обычный режим', f: 0.85, h: 'Главные задачи до обеда, перерывы по расписанию.' },
+  GENTLE: { t: 'Бережный режим', f: 0.6, h: 'Ресурс снижен — меньше задач, больше пауз и сна.' },
+};
+function readiness(c) {
+  if (!c) return null;
+  const p = []; const f = (v, w) => p.push([Math.min(1, Math.max(0, v)), w]);
+  if (c.sleepHours != null) f((c.sleepHours - 4) / 4, 25);
+  if (c.sleepQuality != null) f((c.sleepQuality - 1) / 9, 15);
+  if (c.energy != null) f((c.energy - 1) / 9, 25);
+  if (c.mood != null) f((c.mood - 1) / 9, 15);
+  if (c.stress != null) f((10 - c.stress) / 9, 20);
+  if (!p.length) return null;
+  return Math.round(p.reduce((a, [v, w]) => a + v * w, 0) / p.reduce((a, [, w]) => a + w, 0) * 100);
+}
+const modeOf = s => s == null ? 'NORMAL' : s >= 75 ? 'PEAK' : s >= 50 ? 'NORMAL' : 'GENTLE';
+const label = s => s == null ? 'Нет данных' : s >= 75 ? 'Высокая готовность' : s >= 50 ? 'Средняя готовность' : 'Низкая готовность';
+
+const SYMPTOMS = [['TREMOR_MILD','Лёгкая дрожь рук',0],['SWEATING','Потливость',0],['ANXIETY','Тревога, раздражительность',0],['INSOMNIA','Бессонница',0],['NAUSEA','Тошнота',0],['HEADACHE','Головная боль',0],['SEVERE_TREMOR','Сильная дрожь всего тела',1],['SEIZURE','Судороги',1],['HALLUCINATIONS','Галлюцинации',1],['CONFUSION','Спутанность сознания',1],['HIGH_FEVER','Высокая температура',1],['CHEST_PAIN','Боль в груди, сильное сердцебиение',1],['VOMITING','Многократная рвота',1],['SELF_HARM','Мысли о самоповреждении',1]];
+const ALERT_MED = ['Сначала — медицинская помощь', 'Отмеченные признаки могут быть опасны, в том числе при отмене алкоголя. Позвоните 112 или обратитесь в скорую помощь и не оставайтесь в одиночестве. Планы сейчас не важны — LIFE OS не заменяет врача.'];
+const ALERT_CRISIS = ['Вы не обязаны справляться в одиночку', 'Если есть мысли причинить себе вред — свяжитесь с кем-то прямо сейчас. При непосредственной опасности: 112. В Польше: 116 123 — кризисная линия для взрослых. Можно написать или позвонить близкому человеку.'];
+function safetyText(t) {
+  t = (t || '').toLowerCase();
+  if (['покончить с собой','суицид','не хочу жить','убить себя','самоповрежд','порезать себя','лучше бы меня не было','хочу умереть'].some(w => t.includes(w))) return ALERT_CRISIS;
+  if (['судорог','галлюцин','белая горячка','боль в груди','не могу дышать','потерял сознание','потеряла сознание','спутанност'].some(w => t.includes(w))) return ALERT_MED;
+  return null;
+}
+function safetySym(codes) {
+  if (codes.includes('SELF_HARM')) return ALERT_CRISIS;
+  return codes.some(c => SYMPTOMS.find(s => s[0] === c && s[2])) ? ALERT_MED : null;
+}
+const alertHtml = a => a ? `<div class="alert"><h2>${esc(a[0])}</h2><p>${esc(a[1])}</p><p><a href="tel:112">Позвонить 112</a> · <a href="tel:116123">116 123</a></p></div>` : '';
+
+function recommendations(d) {
+  const c = d.checkin, out = [], open = tasks().filter(t => t.date === today() && !t.done);
+  const s = readiness(c), load = open.reduce((a, t) => a + (t.estimateMin || 30), 0);
+  if (!c || !c.morningDone) out.push('Начните с утреннего опроса — без него план строится по средним значениям.');
+  if (c && c.sleepHours != null && c.sleepHours < 6) out.push('Сон меньше 6 часов: сложное — в первые 3 часа после подъёма, вечером ранний отбой, без кофеина после 14:00.');
+  if (c && c.stress >= 7) out.push('Стресс высокий: 5 минут медленного дыхания (вдох 4 с, выдох 6 с) перед первой задачей и прогулка после обеда.');
+  if (c && c.energy != null && c.energy <= 4) out.push('Энергия низкая: начните с одной лёгкой задачи на 15 минут.');
+  if (s != null && s < 50 && open.length > 3) out.push('Бережный режим: оставьте 3 главные задачи, остальное перенесите на завтра.');
+  if (load > 360) out.push('Запланировано ' + Math.floor(load / 60) + ' ч работы — больше реальной ёмкости дня. Перенесите часть.');
+  if (open.length && !open.some(t => t.priority === 3)) out.push('Отметьте одну задачу как главную — план поставит её на пик энергии.');
+  if (settings().recoveryEnabled && (d.recovery || {}).craving >= 6) out.push('Тяга высокая: заранее решите, что сделаете в пик (вода, прогулка, звонок близкому). Пик обычно проходит за 15–30 минут.');
+  if (!out.length) out.push('Показатели ровные. Главная задача до обеда, перерыв каждые 90 минут.');
+  return out.slice(0, 5);
+}
+
+function buildPlan(list, mode, st, en, lunch, now) {
+  const fct = MODES[mode].f;
+  const fixed = list.filter(t => !t.done && t.fixed && t.startMin != null).map(t => ({ s: t.startMin, e: t.startMin + Math.max(5, t.estimateMin), k: 'task', t: t.title, id: t.id })).sort((a, b) => a.s - b.s);
+  const free = (c, e) => { let moved = true; while (moved) { moved = false; for (const f of fixed) if (c < f.e && c + e > f.s) { c = f.e; moved = true; } } return c; };
+  const open = list.filter(t => !t.done && !(t.fixed && t.startMin != null)).slice().sort((a, b) => {
+    const k = t => t.priority * 10 + (mode === 'PEAK' ? t.energy * 2 : mode === 'NORMAL' ? t.energy : -t.energy * 3);
+    return k(b) - k(a) || a.estimateMin - b.estimateMin || a.id - b.id;
+  });
+  const maxF = mode === 'GENTLE' ? 60 : 90, brk = mode === 'GENTLE' ? 15 : 10;
+  let cur = Math.ceil(Math.max(st, now) / 5) * 5; const end = Math.max(en, cur);
+  let lunchDone = cur > lunch + 60 || lunch < st || lunch > en;
+  const cap = Math.floor(Math.max(0, (end - cur) - (lunchDone ? 0 : 60)) * fct);
+  const blocks = fixed.slice(), over = []; let work = 0, focus = 0;
+  while (open.length) {
+    let t = open[0]; const e0 = Math.max(5, t.estimateMin);
+    if (!lunchDone && cur + e0 > lunch) {
+      const gap = lunch - cur; const fill = gap >= 15 ? open.find(x => x.estimateMin >= 5 && x.estimateMin <= gap) : null;
+      if (fill) t = fill; else { blocks.push({ s: cur, e: cur + 45, k: 'rest', t: 'Обед' }); cur += 45; blocks.push({ s: cur, e: cur + 15, k: 'rest', t: 'Прогулка' }); cur += 15; lunchDone = true; focus = 0; continue; }
+    }
+    const e = Math.max(5, t.estimateMin); open.splice(open.indexOf(t), 1);
+    const nc = free(cur, e); if (nc !== cur) { cur = nc; focus = 0; }
+    if (work + e > cap || cur + e > end) { over.push(t); continue; }
+    if (focus > 0 && focus + e > maxF) { blocks.push({ s: cur, e: cur + brk, k: 'br', t: 'Перерыв' }); cur += brk; focus = 0; }
+    blocks.push({ s: cur, e: cur + e, k: 'task', t: t.title, id: t.id }); cur += e; work += e; focus += e;
+  }
+  blocks.sort((a, b) => a.s - b.s);
+  return { blocks, over, cap, work };
+}
+
+function pearson(x, y) {
+  if (x.length < 5) return null; const mx = avg(x), my = avg(y); let n = 0, a = 0, b = 0;
+  x.forEach((v, i) => { n += (v - mx) * (y[i] - my); a += (v - mx) ** 2; b += (y[i] - my) ** 2; });
+  return a && b ? n / Math.sqrt(a * b) : null;
+}
+function patterns() {
+  const h = days(addD(today(), -90)).map(d => d.checkin || {}), out = [];
+  const sm = h.filter(c => c.sleepHours != null && c.mood != null);
+  if (sm.length >= 7) {
+    const r = pearson(sm.map(c => c.sleepHours), sm.map(c => c.mood));
+    if (r != null && Math.abs(r) >= 0.3) out.push(r > 0 ? `Сон и настроение связаны (r=${f1(r)}): в дни с бо́льшим сном настроение выше.` : `Больше сна — ниже настроение (r=${f1(r)}); возможно, долгий сон бывает после тяжёлых дней.`);
+    const lo = sm.filter(c => c.sleepHours < 6.5).map(c => c.mood), hi = sm.filter(c => c.sleepHours >= 6.5).map(c => c.mood);
+    if (lo.length >= 2 && hi.length >= 2) out.push(`Среднее настроение: ${f1(avg(lo))} при сне < 6,5 ч и ${f1(avg(hi))} при сне ≥ 6,5 ч.`);
+  }
+  const dated = tasks().filter(t => t.date);
+  if (dated.length >= 10) out.push(`Выполняется ${Math.round(dated.filter(t => t.done).length * 100 / dated.length)}% запланированных задач.`);
+  return out;
+}
+
+const NUMW = {ноль:0,один:1,одна:1,одну:1,одного:1,два:2,две:2,двух:2,три:3,трех:3,четыре:4,четырех:4,пять:5,пяти:5,шесть:6,шести:6,семь:7,семи:7,восемь:8,восьми:8,девять:9,девяти:9,десять:10,десяти:10};
+const NUM = '(\\d+(?:[.,]\\d+)?|полтора|' + Object.keys(NUMW).join('|') + ')';
+const toN = s => s == null || s === '' ? null : s === 'полтора' ? 1.5 : s in NUMW ? NUMW[s] : parseFloat(s.replace(',', '.'));
+function metric(t, names) {
+  const m = new RegExp('(?:' + names + ')\\s*(?:на|—|-|:|около|примерно)?\\s*' + NUM + '(?:\\s*(?:из|/)\\s*' + NUM + ')?').exec(t);
+  if (!m) return null; let v = toN(m[1]); const den = toN(m[2]);
+  if (den && den !== 10) v = v / den * 10; return Math.max(0, Math.min(10, Math.round(v)));
+}
+const isVerb = s => { const w = (s.trim().split(/\s+/)[0] || '').toLowerCase(); return /(ть|ти|чь|ться|тись)$/.test(w); };
+function parseInput(input) {
+  const t = input.toLowerCase().replace(/ё/g, 'е');
+  const r = { raw: input.trim(), mood: metric(t, 'настроени[еяю]'), energy: metric(t, 'энерги[яию]|бодрость'), stress: metric(t, 'стресс|напряжени[ея]|тревог[аи]'), focus: metric(t, 'фокус|концентраци[яию]'), craving: metric(t, 'тяга|желание выпить'), sleepHours: null, sleepQuality: null, tasks: [] };
+  const sh = new RegExp('спал[аи]?\\s*(?:около|примерно|всего|только)?\\s*' + NUM + '\\s*час').exec(t); if (sh) r.sleepHours = toN(sh[1]);
+  r.sleepQuality = /не выспал|плохо спал|бессонниц|почти не спал|мало спал/.test(t) ? 3 : /отлично спал|прекрасно спал/.test(t) ? 9 : /хорошо спал|выспал/.test(t) ? 8 : /нормально спал|неплохо спал/.test(t) ? 6 : null;
+  const trig = /(?:нужно|надо|необходимо|не забыть|планирую|задачи?:?)\s+/g; const low = input.toLowerCase(); const ms = [...low.matchAll(trig)];
+  ms.forEach((m, i) => {
+    const st = m.index + m[0].length, nt = i + 1 < ms.length ? ms[i + 1].index : input.length;
+    const se = (() => { const x = /[.!?\n]/.exec(input.slice(st)); return x ? st + x.index : input.length; })();
+    const chunk = input.slice(st, Math.min(nt, se));
+    const parts = chunk.split(/,\s*|;\s*|\s+и\s+|\s+а также\s+|\s+потом\s+/).map(p => p.trim().replace(/[,.;]+$/, '').replace(/^(?:(?:потом|затем|а также|также|ещё|еще|и|а)\s+)+/i, '')).filter(p => p.length >= 3);
+    const merged = []; parts.forEach(p => { if (merged.length && !isVerb(p)) merged[merged.length - 1] += ' и ' + p; else merged.push(p); });
+    merged.forEach(p => r.tasks.push(p.charAt(0).toUpperCase() + p.slice(1)));
+  });
+  r.tasks = [...new Set(r.tasks)];
+  r.has = ['mood','energy','stress','focus','craving','sleepHours','sleepQuality'].some(k => r[k] != null);
+  return r;
+}
+
+function localReply(q) {
+  const t = q.toLowerCase(), d = day(today()), s = readiness(d.checkin), m = MODES[modeOf(s)];
+  const sa = safetyText(q); if (sa) return sa[0] + '. ' + sa[1];
+  if (/план|задач|что делать|сегодня/.test(t)) { const o = tasks().filter(x => x.date === today() && !x.done).sort((a, b) => b.priority - a.priority); return o.length ? m.t + '. ' + m.h + '\nГлавное сейчас:\n' + o.slice(0, 3).map(x => '• ' + x.title + ' (~' + x.estimateMin + ' мин)').join('\n') : 'На сегодня задач нет. Добавьте 1–3 главные во вкладке «План».'; }
+  if (/как я|состояни|самочувств|готовност/.test(t)) return s == null ? 'Сегодняшних данных пока нет. Пройдите утренний опрос.' : 'Индекс готовности: ' + s + '/100 — ' + label(s).toLowerCase() + '. ' + m.h;
+  if (/закономер|паттерн|анализ/.test(t)) { const p = patterns(); return p.length ? p.map(x => '• ' + x).join('\n') : 'Для закономерностей нужно хотя бы 7 дней опросов.'; }
+  if (/совет|рекоменд|помоги/.test(t)) return recommendations(d).map(x => '• ' + x).join('\n');
+  return 'Локальный режим: спросите «план на сегодня», «как я», «закономерности», «совет». Чтобы сохранить факт о себе, начните со слова «запомни».';
+}
+
+// ---------- ИИ (Claude через аккаунт claude.ai) ----------
+const SYS = 'Ты — личный ассистент приложения LIFE OS. Отвечай по-русски, коротко и конкретно, без мотивационных клише. Опирайся только на данные из контекста; если данных нет — скажи об этом, ничего не выдумывай. Ты не врач и не ставишь диагнозы. Если есть признаки опасных симптомов, мыслей о самоповреждении или тяжёлой абстиненции — первым делом посоветуй немедленно обратиться за помощью (112), потом всё остальное. Рекомендации — списком из 2–5 пунктов, каждый — одно действие на сегодня. Если узнал устойчивый факт о пользователе, добавь в конце строку [[ЗАПОМНИТЬ: факт]].';
+function context(q) {
+  const st = settings(), L = ['Сегодня: ' + pretty(today()) + (st.name ? '. Пользователь: ' + st.name : '')];
+  L.push('Опросы (сон ч/качество/энергия/настроение/стресс, 1–10):');
+  days(addD(today(), -6)).forEach(d => { const c = d.checkin; if (c) L.push(`${d.date}: ${c.sleepHours ?? '—'}/${c.sleepQuality ?? '—'}, энергия ${c.energy ?? '—'}, настроение ${c.mood ?? '—'}, стресс ${c.stress ?? '—'}${c.morningIntention ? ', намерение: ' + c.morningIntention.slice(0, 80) : ''}`); });
+  const tt = tasks().filter(x => x.date === today()); if (tt.length) L.push('Задачи сегодня:\n' + tt.map(x => `- [${x.done ? 'x' : ' '}] ${x.title} (приоритет ${x.priority}, ~${x.estimateMin} мин)`).join('\n'));
+  const g = goals().filter(x => !x.archived); if (g.length) L.push('Цели:\n' + g.slice(0, 8).map(x => `- ${x.title}: ${x.progress}%`).join('\n'));
+  const p = patterns(); if (p.length) L.push('Закономерности:\n' + p.join('\n'));
+  const stems = s => new Set(s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4).map(w => w.slice(0, 5)));
+  const qs = stems(q); const mem = memory().filter(x => st.aiJournal || !x.sensitive).map(x => [x, [...stems(x.content)].filter(w => qs.has(w)).length * 3 + (x.pinned ? 5 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]);
+  if (mem.length) L.push('Память о пользователе:\n' + mem.map(x => '- ' + x.content.slice(0, 200)).join('\n'));
+  if (st.aiRecovery && st.recoveryEnabled) { const r = days(addD(today(), -6)).filter(d => d.recovery); if (r.length) L.push('Восстановление (' + st.recoveryLabel + '):\n' + r.map(d => `${d.date}: тяга ${d.recovery.craving ?? '—'}, срыв ${d.recovery.lapse ? 'да' : 'нет'}`).join('\n')); }
+  if (st.aiJournal) { const j = journal().slice(0, 5); if (j.length) L.push('Дневник:\n' + j.map(e => e.date + ': ' + e.text.slice(0, 300)).join('\n')); }
+  return L.join('\n').slice(0, 7000);
+}
+async function askClaude(prompt, onText) {
+  const sample = window.claude && claude.use ? await claude.use('sample') : null;
+  if (!sample) throw { code: 'unavailable' };
+  const r = await sample([{ role: 'user', content: prompt }], { modelTier: 'default', cache: false, onText: onText ? ({ text }) => onText(text) : undefined });
+  return r.text || '';
+}
+const memTag = /\[\[ЗАПОМНИТЬ:\s*([^\]]+)\]\]/g;
+
+// ---------- навигация ----------
+function go(r, arg) { if (r !== S.route) S.stack.push([S.route, S.arg]); S.route = r; S.arg = arg ?? null; render(); window.scrollTo(0, 0); }
+function tab(r) { S.stack = []; S.route = r; S.arg = null; render(); window.scrollTo(0, 0); }
+function back() { const p = S.stack.pop() || ['today', null]; S.route = p[0]; S.arg = p[1]; render(); }
+const top = t => `<div class="top"><button class="back" data-a="back" aria-label="Назад">‹</button><h1>${esc(t)}</h1></div>`;
+const slider = (id, lbl, v, lo, hi, min = 1, max = 10) => `<div class="sl"><div class="row"><span class="grow">${lbl}</span><b id="${id}-v" class="${v == null ? 'unset' : ''}">${v ?? '—'}</b></div><input type="range" id="${id}" min="${min}" max="${max}" value="${v ?? Math.round((min + max) / 2)}" data-set="${v == null ? '' : 1}"><div class="hint"><span>${lo}</span><span>${hi}</span></div></div>`;
+const sv = id => { const e = document.getElementById(id); return e && e.dataset.set ? Number(e.value) : null; };
+const chk = (id, txt, on) => `<label class="chk"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><span>${txt}</span></label>`;
+const val = id => (document.getElementById(id) || {}).value || '';
+
+// ---------- экраны ----------
+const V = {};
+V.today = () => {
+  const st = settings(), d = day(today()), c = d.checkin, s = readiness(c), m = MODES[modeOf(s)], n = nowMin();
+  const tt = tasks().filter(t => t.date === today()), open = tt.filter(t => !t.done).sort((a, b) => (a.startMin ?? 9999) - (b.startMin ?? 9999) || b.priority - a.priority);
+  const greet = n < 240 || n >= 1380 ? 'Доброй ночи' : n < 720 ? 'Доброе утро' : n < 1020 ? 'Добрый день' : 'Добрый вечер';
+  const C = 2 * Math.PI * 50, frac = (s ?? 0) / 100 * 0.83;
+  const recs = d.recs && d.recs.length ? d.recs : recommendations(d).map(t => ({ text: t, source: 'LOCAL' }));
+  const al = safetySym((d.recovery || {}).symptoms || []) || safetyText(c && c.morningIntention);
+  return `<h1>${greet}${st.name ? ', ' + esc(st.name) : ''}</h1><div class="mu">${pretty(today())}</div>${alertHtml(al)}
+  <div class="card"><div class="row"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--ln)" stroke-width="10" stroke-dasharray="${C * .83} ${C}" transform="rotate(120 60 60)" stroke-linecap="round"/>${s != null ? `<circle cx="60" cy="60" r="50" fill="none" stroke="${s >= 75 ? 'var(--pr)' : s >= 50 ? 'var(--se)' : 'var(--wa)'}" stroke-width="10" stroke-dasharray="${C * frac} ${C}" transform="rotate(120 60 60)" stroke-linecap="round"/>` : ''}</svg><div><div><b>${s ?? '—'}</b><span>готовность</span></div></div></div>
+  <div class="grow"><div class="lab">СОСТОЯНИЕ</div><h2>${label(s)}</h2><div style="color:var(--se)">${m.t}</div></div></div><p class="mu" style="margin:10px 0 0">${s == null ? 'Пройдите утренний опрос — план подстроится под ваше состояние.' : m.h}</p></div>
+  ${!c || !c.morningDone ? '<button class="btn" data-go="morning">Утренний опрос · 1 минута</button>' : n >= 1080 && !c.eveningDone ? '<button class="btn" data-go="evening">Вечерний отчёт</button>' : ''}
+  <div class="grid3"><div class="tile"><span class="mu sm">Сон</span><b>${c && c.sleepHours != null ? f1(c.sleepHours) + ' ч' : '—'}</b></div><div class="tile"><span class="mu sm">Энергия</span><b style="color:var(--pr)">${c?.energy ?? '—'}</b></div><div class="tile"><span class="mu sm">Настроение</span><b style="color:var(--se)">${c?.mood ?? '—'}</b></div></div>
+  <div class="card"><div class="row"><div class="lab grow">ГЛАВНОЕ СЕГОДНЯ</div><span class="mu">${tt.filter(t => t.done).length}/${tt.length}</span></div>
+  ${open.length ? open.slice(0, 3).map(taskRow).join('') : `<p class="mu">${tt.length ? 'Все задачи выполнены.' : 'Задач нет. Добавьте 1–3 главные — план подстроится под ваше состояние.'}</p>`}
+  <button class="lk" data-tab="plan">Открыть план дня →</button></div>
+  <div class="card"><div class="row"><div class="lab grow">РЕКОМЕНДАЦИИ</div><button class="lk" data-a="aiRecs">${S.ui.recBusy ? 'Анализирую…' : 'ИИ-анализ'}</button></div>
+  ${S.ui.recNote ? `<p class="sm" style="color:var(--wa)">${esc(S.ui.recNote)}</p>` : ''}
+  ${recs.map((r, i) => `<p style="margin:8px 0">${esc(r.text)}</p>${d.recs && d.recs.length ? `<div class="chips"><span class="mu sm" style="align-self:center">${r.source === 'LOCAL' ? 'локально' : 'Claude'}</span>${[['HELPFUL','Полезно'],['DONE','Сделал'],['USELESS','Не подходит']].map(([k, l]) => `<button class="chip ${r.reaction === k ? 'on' : ''}" data-a="react" data-i="${i}" data-k="${k}">${l}</button>`).join('')}</div>` : ''}`).join('')}
+  ${d.recs && d.recs.length ? '' : '<p class="mu sm">Локальный алгоритм. «ИИ-анализ» — персональные советы от Claude.</p>'}</div>
+  <div class="grid3"><button class="btn gh sm2" data-go="jnew">Запись</button><button class="btn gh sm2" data-go="assistant">Ассистент</button><button class="btn gh sm2" data-go="${st.recoveryEnabled ? 'recovery' : 'analytics'}">${st.recoveryEnabled ? 'Трезвость' : 'Аналитика'}</button></div>`;
+};
+const taskRow = t => `<div class="task ${t.done ? 'done' : ''}"><input type="checkbox" data-a="toggle" data-id="${t.id}" ${t.done ? 'checked' : ''} aria-label="Выполнено"><div class="grow"><div class="t">${esc(t.title)}</div><div class="mu sm">${[t.startMin != null ? (t.fixed ? 'в ' : '') + hm(t.startMin) : '', t.date && t.date !== today() ? short(t.date) : '', '~' + t.estimateMin + ' мин', t.priority === 3 ? 'главная' : '', t.energy === 1 ? 'лёгкая' : t.energy === 3 ? 'тяжёлая' : ''].filter(Boolean).join(' · ')}</div></div><button class="ed" data-go="task" data-id="${t.id}" aria-label="Изменить">›</button></div>`;
+
+V.morning = () => {
+  const c = day(today()).checkin || {}, st = settings();
+  return top('Утренний опрос') + `<div class="card">${slider('sh', 'Сон, часов', c.sleepHours, '2 ч', '12 ч', 2, 12).replace('type="range"', 'type="range" step="0.5"')}${slider('sq', 'Качество сна', c.sleepQuality, 'ужасно', 'отлично')}</div>
+  <div class="card">${slider('en', 'Энергия', c.energy, 'пусто', 'полон сил')}${slider('mo', 'Настроение', c.mood, 'плохо', 'отлично')}${slider('stx', 'Стресс', c.stress, 'спокойно', 'на пределе')}${slider('fo', 'Фокус', c.focus, 'рассеян', 'собран')}</div>
+  ${st.recoveryEnabled ? `<div class="card">${slider('cr', 'Тяга (' + esc(st.recoveryLabel.toLowerCase()) + ')', (day(today()).recovery || {}).craving, 'нет', 'сильная', 0, 10)}</div>` : ''}
+  <label class="lab">ГЛАВНОЕ НАМЕРЕНИЕ НА ДЕНЬ</label><textarea id="in" style="min-height:70px">${esc(c.morningIntention || '')}</textarea>
+  <p class="mu sm">Нетронутые шкалы не учитываются — приложение не подставляет значения за вас.</p><button class="btn" data-a="saveMorning">Сохранить и построить план</button>`;
+};
+V.evening = () => {
+  const c = day(today()).checkin || {}, open = tasks().filter(t => t.date === today() && !t.done);
+  return top('Вечерний отчёт') + `<div class="card">${slider('dr', 'Оценка дня', c.dayRating, 'тяжёлый', 'отличный')}${slider('em', 'Настроение вечером', c.eveningMood, 'плохо', 'отлично')}${slider('ee', 'Энергия вечером', c.eveningEnergy, 'пусто', 'много')}</div>
+  <label class="lab">ЧТО ПОЛУЧИЛОСЬ</label><textarea id="wins" style="min-height:70px">${esc(c.wins || '')}</textarea>
+  <label class="lab">ЧЕМУ НАУЧИЛ ДЕНЬ / ЧТО ИЗМЕНИТЬ</label><textarea id="les" style="min-height:70px">${esc(c.lessons || '')}</textarea>
+  <label class="lab">ЗА ЧТО БЛАГОДАРЕН</label><input type="text" id="gr" value="${esc(c.gratitude || '')}">
+  <label class="lab">ГЛАВНЫЙ ФОКУС ЗАВТРА</label><input type="text" id="tf" value="${esc(c.tomorrowFocus || '')}">
+  ${chk('sl', 'Сохранить урок в память', true)}${chk('ft', 'Добавить фокус как главную задачу на завтра', true)}
+  ${open.length ? `<div class="card"><div class="lab">НЕ ВЫПОЛНЕНО — ПЕРЕНЕСТИ НА ЗАВТРА?</div>${open.map(t => chk('mv' + t.id, esc(t.title), true)).join('')}</div>` : ''}
+  <button class="btn" data-a="saveEvening">Завершить день</button>`;
+};
+
+V.plan = () => {
+  const st = settings(), d = day(today()), s = readiness(d.checkin), mode = modeOf(s), tt = tasks().filter(t => t.date === today());
+  const sub = S.ui.planTab || 'day';
+  let body = '';
+  if (sub === 'day') {
+    const p = buildPlan(tt, mode, st.dayStart, st.dayEnd, st.lunch, S.ui.planNow ?? nowMin());
+    body = `<div class="card"><div class="lab" style="color:var(--se)">${MODES[mode].t.toUpperCase()}</div><p style="margin:4px 0">${MODES[mode].h}</p><p class="mu sm" style="margin:0">Ёмкость дня: ${Math.floor(p.cap / 60)} ч ${p.cap % 60} мин · запланировано ${Math.floor(p.work / 60)} ч ${p.work % 60} мин${s == null ? '. Готовность неизвестна — пройдите утренний опрос.' : ''}</p></div>
+    ${tt.length ? '' : '<p class="mu">На сегодня задач нет. Нажмите «Новая задача» или микрофон внизу и скажите «нужно…».</p>'}
+    ${p.blocks.map(b => { const t = tt.find(x => x.id === b.id); return `<div class="tl"><div class="tm"><b>${hm(b.s)}</b><span>${hm(b.e)}</span></div><div class="bar ${b.k === 'task' ? (t && t.priority === 3 ? 'main' : '') : b.k}"></div><div>${t ? taskRow(t) : `<p class="mu" style="margin:10px 0">${b.t}</p>`}</div></div>`; }).join('')}
+    ${tt.filter(t => t.done).length ? '<div class="lab" style="margin-top:14px">ВЫПОЛНЕНО</div>' + tt.filter(t => t.done).map(taskRow).join('') : ''}
+    ${p.over.length ? `<div class="card"><div class="lab" style="color:var(--wa)">НЕ ПОМЕЩАЕТСЯ В ДЕНЬ</div>${p.over.map(t => `<p style="margin:4px 0">• ${esc(t.title)} (~${t.estimateMin} мин)</p>`).join('')}<button class="btn gh sm2" data-a="overflow">Перенести на завтра</button></div>` : ''}
+    <button class="btn gh sm2" data-a="replan">Перестроить от текущего времени</button>
+    <button class="btn" data-a="accept" ${p.blocks.some(b => b.k === 'task') ? '' : 'disabled'}>Принять план</button>`;
+    S.ui.lastPlan = p;
+  } else {
+    const f = S.ui.taskFilter || 'open', all = tasks(), tm = addD(today(), 1);
+    const list = f === 'today' ? all.filter(t => t.date === today()) : f === 'tom' ? all.filter(t => t.date === tm) : f === 'back' ? all.filter(t => !t.date && !t.done) : f === 'done' ? all.filter(t => t.done).sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0)) : all.filter(t => !t.done);
+    body = `<div class="chips">${[['open','Открытые'],['today','Сегодня'],['tom','Завтра'],['back','Без даты'],['done','Готово']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-a="tf" data-k="${k}">${l}</button>`).join('')}</div>
+    ${list.length ? list.map(t => taskRow(t) + `<div class="mu sm" style="margin:-6px 0 4px 36px">${!t.date ? 'без даты' : t.date === today() ? 'сегодня' : t.date === tm ? 'завтра' : short(t.date)}</div>`).join('') : '<p class="mu">Пусто.</p>'}`;
+  }
+  return `<h1>План</h1><div class="chips"><button class="chip ${sub === 'day' ? 'on' : ''}" data-a="pt" data-k="day">День</button><button class="chip ${sub === 'all' ? 'on' : ''}" data-a="pt" data-k="all">Все задачи</button></div><button class="btn sm2" data-go="task">Новая задача</button>${body}`;
+};
+V.task = () => {
+  const t = tasks().find(x => x.id === S.arg) || { title: '', notes: '', date: today(), priority: 2, energy: 2, estimateMin: 30, goalId: null };
+  const tm = addD(today(), 1), gs = goals().filter(g => !g.archived);
+  const ch = (name, cur, opts) => `<div class="chips">${opts.map(([v, l]) => `<button class="chip ${cur === v ? 'on' : ''}" data-a="opt" data-n="${name}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  S.ui.form = S.ui.form && S.ui.form.for === S.arg ? S.ui.form : { for: S.arg, date: t.date ?? '', priority: t.priority, energy: t.energy, goalId: t.goalId ?? '' };
+  const F = S.ui.form;
+  return top(S.arg ? 'Задача' : 'Новая задача') + `<input type="text" id="tt" placeholder="Что сделать" value="${esc(t.title)}"><input type="text" id="tn" placeholder="Заметка" value="${esc(t.notes || '')}">
+  <div class="lab">КОГДА</div>${ch('date', F.date, [[today(), 'Сегодня'], [tm, 'Завтра'], ['', 'Без даты']])}
+  <div class="grid3" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><label class="mu sm">Дата<input type="date" id="tdate" value="${esc(F.date)}"></label><label class="mu sm">Время начала<input type="time" id="ttime" value="${t.fixed && t.startMin != null ? hm(t.startMin) : ''}"></label></div>
+  <p class="mu sm" style="margin:0">Со временем задача закрепляется в плане; без времени — план сам найдёт ей место.</p>
+  <div class="lab">ПРИОРИТЕТ</div>${ch('priority', F.priority, [[1, 'Низкий'], [2, 'Обычный'], [3, 'Главная']])}
+  <div class="lab">НАГРУЗКА</div>${ch('energy', F.energy, [[1, 'Лёгкая'], [2, 'Средняя'], [3, 'Тяжёлая']])}
+  <div class="lab">ДЛИТЕЛЬНОСТЬ, МИН</div><input type="number" id="te" min="5" max="480" step="5" value="${t.estimateMin}">
+  ${gs.length ? '<div class="lab">ЦЕЛЬ</div>' + ch('goalId', F.goalId, [['', '—']].concat(gs.map(g => [g.id, esc(g.title.slice(0, 24))]))) : ''}
+  <button class="btn" data-a="saveTask">Сохранить</button>${S.arg ? '<button class="btn gh sm2" data-a="delTask" style="color:var(--da)">Удалить задачу</button>' : ''}`;
+};
+
+V.journal = () => {
+  const q = (S.ui.jq || '').toLowerCase(), all = journal().filter(e => !q || e.text.toLowerCase().includes(q));
+  let last = '', out = '';
+  all.forEach(e => { if (e.date !== last) { last = e.date; out += `<div class="lab" style="margin-top:16px">${pretty(e.date).toUpperCase()}</div>`; }
+    const t = new Date(e.createdAt); out += `<div class="card"><div class="ent">${esc(e.text)}</div><div class="row" style="margin-top:6px"><span class="mu sm grow">${pad(t.getHours())}:${pad(t.getMinutes())}${e.mood != null ? ' · настроение ' + e.mood : ''}${e.source === 'VOICE' ? ' · быстрый ввод' : ''}</span><button class="lk" style="color:var(--mu)" data-a="delJ" data-id="${e.id}">${S.ui.confirmJ === e.id ? 'Точно удалить?' : 'Удалить'}</button></div></div>`; });
+  return `<h1>Дневник</h1><button class="btn" data-go="jnew">Новая запись</button><input type="text" id="jq" placeholder="Поиск по дневнику" value="${esc(S.ui.jq || '')}">${out || '<p class="mu">Записей пока нет. Даже одна строка в день даёт материал для анализа.</p>'}`;
+};
+V.jnew = () => top('Новая запись') + `<textarea id="jt" style="min-height:200px" placeholder="Что происходит? Что чувствуете? Что заметили?"></textarea><div id="jal"></div>${slider('jm', 'Настроение (необязательно)', null, 'плохо', 'отлично')}<button class="btn" data-a="saveJ">Сохранить</button>`;
+
+V.quick = () => {
+  const p = S.ui.parsed;
+  return top('Быстрый ввод') + `<p class="mu">Нажмите микрофон на клавиатуре iPhone и скажите, например: «Сегодня плохо спал, настроение четыре из десяти, нужно отправить коммерческое предложение и позвонить клиенту».</p>
+  <textarea id="qt" placeholder="Говорите или пишите…">${esc(p ? p.raw : '')}</textarea><div id="qal">${p ? alertHtml(safetyText(p.raw)) : ''}</div>
+  ${p ? `<div class="card"><div class="lab">ПРОВЕРЬТЕ, ЧТО РАСПОЗНАНО</div>${[['sleepHours','Сон, ч'],['sleepQuality','Качество сна'],['mood','Настроение'],['energy','Энергия'],['stress','Стресс'],['focus','Фокус'],['craving','Тяга']].filter(([k]) => p[k] != null).map(([k, l]) => `<p style="margin:4px 0">• ${l}: ${f1(p[k])}</p>`).join('') || '<p class="mu">Показатели не найдены.</p>'}
+  <div class="lab" style="margin-top:10px">ЗАДАЧИ НА СЕГОДНЯ</div>${p.tasks.length ? p.tasks.map((t, i) => chk('qk' + i, esc(t), true)).join('') : '<p class="mu">Задачи не найдены (используйте «нужно», «надо»).</p>'}${chk('qj', 'Сохранить текст в дневник', true)}</div>
+  <button class="btn" data-a="applyQ">Подтвердить и сохранить</button><button class="btn gh sm2" data-a="resetQ">Исправить текст</button>` : '<button class="btn" data-a="parseQ">Разобрать</button>'}`;
+};
+
+V.more = () => `<h1>Ещё</h1><div class="list">${[['state','Состояние','Готовность и составляющие'],['analytics','Аналитика','Графики и закономерности'],['recovery','Восстановление', settings().recoveryEnabled ? 'Трекер включён' : 'Трекер выключен'],['goals','Цели','Горизонты и прогресс'],['assistant','ИИ-ассистент','Claude или локальный алгоритм'],['memory','Память','Что приложение знает о вас'],['settings','Профиль и настройки','Данные, ИИ, перенос из Android']].map(([r, t, s]) => `<div class="card" data-go="${r}"><div class="grow"><b>${t}</b><div class="mu sm">${s}</div></div><span class="mu" style="font-size:22px">›</span></div>`).join('')}</div>`;
+
+V.state = () => {
+  const c = day(today()).checkin || {}, s = readiness(day(today()).checkin), ln = (l, v) => `<div class="row" style="padding:6px 0"><span class="grow">${l}</span><b>${v ?? '—'}</b></div>`;
+  const ds14 = []; for (let i = 13; i >= 0; i--) ds14.push(addD(today(), -i));
+  S.charts = { st: { series: [['Готовность', 'var(--pr)', ds14.map(d => readiness(day(d).checkin))]], labels: ds14.map(short), min: 0, max: 100 } };
+  return top('Состояние') + `<div class="card" style="text-align:center"><div class="big">${s ?? '—'}</div><h2 style="margin-top:6px">${label(s)}</h2><p class="mu">${MODES[modeOf(s)].h}</p></div>
+  <div class="card"><div class="lab">СОСТАВЛЯЮЩИЕ СЕГОДНЯ</div>${ln('Сон', c.sleepHours != null ? f1(c.sleepHours) + ' ч' : null)}${ln('Качество сна', c.sleepQuality)}${ln('Энергия', c.energy)}${ln('Настроение', c.mood)}${ln('Стресс', c.stress)}${ln('Фокус', c.focus)}</div>
+  <div class="card"><div class="lab">ГОТОВНОСТЬ ЗА 2 НЕДЕЛИ</div><div class="fig" data-chart="st"><svg></svg></div></div><button class="btn gh sm2" data-go="morning">Изменить утренние данные</button>`;
+};
+
+V.analytics = () => {
+  const n = S.ui.an || 7, dd = []; for (let i = n - 1; i >= 0; i--) dd.push(addD(today(), -i));
+  const cs = dd.map(d => day(d).checkin || {}), vals = k => cs.map(c => c[k] ?? null);
+  const a = k => f1(avg(cs.map(c => c[k]).filter(v => v != null)));
+  S.charts = {
+    w: { series: [['Энергия', 'var(--pr)', vals('energy')], ['Настроение', 'var(--se)', vals('mood')], ['Стресс', 'var(--wa)', vals('stress')]], labels: dd.map(short), min: 1, max: 10 },
+    s: { series: [['Сон, ч', 'var(--pr)', vals('sleepHours')]], labels: dd.map(short), min: 3, max: 11 },
+  };
+  const planned = tasks().filter(t => t.date && t.date >= dd[0]), pt = patterns();
+  return top('Аналитика') + `<div class="chips">${[7, 30, 90].map(x => `<button class="chip ${n === x ? 'on' : ''}" data-a="an" data-k="${x}">${x} дн</button>`).join('')}</div>
+  ${cs.some(c => c.mood != null || c.energy != null) ? '' : '<p class="mu">За период нет опросов. Графики строятся только по реальным данным.</p>'}
+  <div class="grid3"><div class="tile"><span class="mu sm">Сон</span><b>${a('sleepHours')}</b></div><div class="tile"><span class="mu sm">Настроение</span><b style="color:var(--se)">${a('mood')}</b></div><div class="tile"><span class="mu sm">Стресс</span><b style="color:var(--wa)">${a('stress')}</b></div></div>
+  <div class="card"><div class="lab">САМОЧУВСТВИЕ (1–10)</div><div class="fig" data-chart="w"><svg></svg></div></div>
+  <div class="card"><div class="lab">СОН, ЧАСОВ</div><div class="fig" data-chart="s" style="height:130px"><svg></svg></div></div>
+  <div class="card"><div class="lab">ЗАДАЧИ</div><p style="margin:0">Выполнено ${planned.filter(t => t.done).length} из ${planned.length}</p></div>
+  <div class="card"><div class="lab">ЗАКОНОМЕРНОСТИ</div>${pt.length ? pt.map(x => `<p style="margin:6px 0">• ${esc(x)}</p>`).join('') : '<p class="mu">Нужно минимум 7 дней опросов.</p>'}</div>`;
+};
+
+V.recovery = () => {
+  const st = settings();
+  if (!st.recoveryEnabled) return top('Восстановление') + `<p class="mu">Отмечайте тягу, триггеры и самочувствие каждый день. Видно только вам; Claude получает эти данные лишь при отдельном разрешении в настройках.</p>
+  <label class="lab">ОТ ЧЕГО ВОССТАНАВЛИВАЕТЕСЬ</label><input type="text" id="rl" value="Алкоголь"><label class="lab">СКОЛЬКО ДНЕЙ УЖЕ БЕЗ ЭТОГО</label><input type="number" id="rd" value="0" min="0">
+  <div class="card"><div class="lab" style="color:var(--wa)">ВАЖНО</div><p style="margin:0">Резкий отказ от алкоголя после длительного ежедневного употребления может быть опасен (судороги, делирий). Обсудите план с врачом. При опасных симптомах — сразу 112.</p></div><button class="btn" data-a="recOn">Включить трекер</button>`;
+  const r = day(today()).recovery || {}, all = days('0000').filter(d => d.recovery);
+  const lastLapse = all.filter(d => d.recovery.lapse).map(d => d.date).pop();
+  const from = [st.recoveryStart || today(), lastLapse ? addD(lastLapse, 1) : ''].sort().pop();
+  const [y, m, dd] = from.split('-').map(Number), [y2, m2, d2] = today().split('-').map(Number);
+  const streak = Math.max(0, Math.round((new Date(y2, m2 - 1, d2) - new Date(y, m - 1, dd)) / 864e5));
+  const l30 = []; for (let i = 29; i >= 0; i--) l30.push(addD(today(), -i));
+  S.charts = { cr: { series: [['Тяга', 'var(--wa)', l30.map(d => (day(d).recovery || {}).craving ?? null)]], labels: l30.map(short), min: 0, max: 10 } };
+  return top('Восстановление') + `<div id="ral">${alertHtml(safetySym(r.symptoms || []))}</div><div class="card"><div class="lab">${esc(st.recoveryLabel.toUpperCase())}</div><div class="big">${streak}</div><div class="mu">дней подряд · с ${short(from)}</div></div>
+  <div class="card"><div class="lab">СЕГОДНЯ</div>${slider('rc', 'Тяга', r.craving, 'нет', 'очень сильная', 0, 10)}${chk('rlp', 'Был срыв', r.lapse)}
+  <label class="lab">ТРИГГЕРЫ</label><input type="text" id="rt" value="${esc(r.triggers || '')}" placeholder="Ситуации, люди, эмоции"><div class="lab" style="margin-top:10px">САМОЧУВСТВИЕ</div>
+  ${SYMPTOMS.map(([k, l, dg]) => chk('sy_' + k, esc(l) + (dg ? ' <b style="color:var(--da)">⚠</b>' : ''), (r.symptoms || []).includes(k))).join('')}
+  <label class="lab">ЗАМЕТКА</label><input type="text" id="rn" value="${esc(r.note || '')}"><button class="btn" data-a="saveRec">Сохранить</button></div>
+  ${all.length >= 2 ? `<div class="card"><div class="lab">ТЯГА ЗА 30 ДНЕЙ</div><div class="fig" data-chart="cr" style="height:130px"><svg></svg></div><p class="mu sm">Срывов за 30 дней: ${l30.filter(d => (day(d).recovery || {}).lapse).length}</p></div>` : ''}
+  <div class="card"><div class="lab">КОГДА ТЯГА НА ПИКЕ</div><p style="margin:0">• Отложите решение на 20 минут — пик обычно проходит.<br>• Вода, еда, движение, смена места.<br>• Напишите или позвоните человеку, которому доверяете.<br>• Запишите триггер здесь — так он становится видимым.</p></div>
+  <button class="lk" style="color:var(--mu)" data-a="recOff">Выключить трекер (история сохранится)</button>`;
+};
+
+const HOR = { WEEK: 'Неделя', MONTH: 'Месяц', QUARTER: 'Квартал', YEAR: 'Год', LIFE: 'Жизнь' };
+V.goals = () => top('Цели') + `<button class="btn sm2" data-go="goal">Новая цель</button>${goals().length ? goals().map(g => `<div class="card" data-go="goal" data-id="${g.id}" style="cursor:pointer${g.archived ? ';opacity:.55' : ''}"><div class="row"><div class="lab grow" style="color:var(--se)">${HOR[g.horizon] || ''}</div><b style="color:var(--pr)">${g.progress}%</b></div><h2>${esc(g.title)}</h2>${g.description ? `<p class="mu" style="margin:0">${esc(g.description)}</p>` : ''}<div style="height:6px;background:var(--ln);border-radius:3px;margin-top:10px"><div style="height:6px;width:${g.progress}%;background:var(--pr);border-radius:3px"></div></div></div>`).join('') : '<p class="mu">Целей пока нет. Хорошая цель — конкретная и с горизонтом.</p>'}`;
+V.goal = () => {
+  const g = goals().find(x => x.id === S.arg) || { title: '', description: '', horizon: 'MONTH', progress: 0, archived: false };
+  return top(S.arg ? 'Цель' : 'Новая цель') + `<input type="text" id="gt" placeholder="Цель" value="${esc(g.title)}"><textarea id="gd" style="min-height:70px" placeholder="Зачем и как пойму, что достиг">${esc(g.description)}</textarea>
+  <label class="lab">ГОРИЗОНТ</label><select id="gh">${Object.entries(HOR).map(([k, l]) => `<option value="${k}" ${g.horizon === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+  ${slider('gp', 'Прогресс, %', g.progress, '0', '100', 0, 100).replace('type="range"', 'type="range" step="5"').replace('data-set=""', 'data-set="1"')}${S.arg ? chk('ga', 'В архиве', g.archived) : ''}
+  <button class="btn" data-a="saveGoal">Сохранить</button>${S.arg ? '<button class="btn gh sm2" data-a="delGoal" style="color:var(--da)">Удалить</button>' : ''}`;
+};
+
+V.assistant = () => {
+  const st = settings(), ms = chat();
+  return top('ИИ-ассистент') + `<div class="note">${st.aiConsent ? 'Отвечает Claude через ваш аккаунт claude.ai. Отправляется короткий контекст' + (st.aiJournal ? ', включая дневник' : ', без дневника') + (st.aiRecovery ? ' и трекера восстановления' : '') + '.' : 'Сейчас — локальный алгоритм, данные не уходят со страницы.'}</div>
+  ${st.aiConsent ? '' : `<div class="card"><p style="margin-top:0">Подключить Claude? Ему будет отправляться короткий контекст: опросы за неделю, задачи, цели, подходящие пункты памяти. Дневник и трекер восстановления — только если включите их в настройках.</p><button class="btn sm2" data-a="consent">Согласен, подключить Claude</button></div>`}
+  <div id="msgs">${ms.length ? ms.map(m => `<div class="msg ${m.role === 'user' ? 'u' : 'a'}">${esc(m.text)}${m.notice ? `<div class="sm" style="color:var(--wa);margin-top:6px">${esc(m.notice)}</div>` : ''}</div>`).join('') : '<p class="mu">Спросите о плане, состоянии, закономерностях или попросите совет. «Запомни, что …» — сохранить факт.</p>'}</div>
+  ${(S.ui.memSug || []).map((x, i) => `<div class="card"><div class="lab">CLAUDE ПРЕДЛАГАЕТ ЗАПОМНИТЬ</div><p style="margin:4px 0">${esc(x)}</p><div class="chips"><button class="chip" data-a="memYes" data-i="${i}">Запомнить</button><button class="chip" data-a="memNo" data-i="${i}">Нет</button></div></div>`).join('')}
+  <div class="chips">${['План на сегодня', 'Как я?', 'Дай совет', 'Закономерности'].map(q => `<button class="chip" data-a="askq" data-q="${q}">${q}</button>`).join('')}</div>
+  <textarea id="aq" style="min-height:64px" placeholder="Сообщение"></textarea><button class="btn" data-a="ask" ${S.ui.asking ? 'disabled' : ''}>${S.ui.asking ? 'Думаю…' : 'Отправить'}</button>${ms.length ? '<button class="lk" style="color:var(--mu)" data-a="clearChat">Очистить диалог</button>' : ''}`;
+};
+
+V.memory = () => {
+  const q = (S.ui.mq || '').toLowerCase(), list = memory().filter(m => !q || m.content.toLowerCase().includes(q)).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.updatedAt - a.updatedAt);
+  const e = S.ui.memEdit ? memory().find(m => m.id === S.ui.memEdit) || {} : null;
+  return top('Память') + `<p class="mu">Всё, что LIFE OS «знает» о вас. Ассистент берёт отсюда только подходящие к вопросу пункты.</p>
+  <div class="card"><div class="lab">${e && e.id ? 'ИЗМЕНИТЬ' : 'НОВЫЙ ФАКТ'}</div><textarea id="mt" style="min-height:64px">${esc(e ? e.content : '')}</textarea>${chk('ms', 'Личное (не отправлять Claude без разрешения на дневник)', e && e.sensitive)}${chk('mp', 'Закрепить (всегда в контексте)', e && e.pinned)}<button class="btn sm2" data-a="saveMem">Сохранить</button>${e && e.id ? '<button class="btn gh sm2" data-a="delMem" style="color:var(--da)">Удалить</button>' : ''}</div>
+  <input type="text" id="mq" placeholder="Поиск в памяти" value="${esc(S.ui.mq || '')}">
+  ${list.map(m => `<div class="card" data-a="editMem" data-id="${m.id}" style="cursor:pointer"><div class="mu sm">${m.pinned ? 'закреплено · ' : ''}${m.sensitive ? 'личное · ' : ''}${m.source === 'AI' ? 'предложено Claude' : m.source === 'EVENING' ? 'из вечернего отчёта' : 'добавлено вами'}</div>${esc(m.content)}</div>`).join('') || '<p class="mu">Пусто.</p>'}`;
+};
+
+V.settings = () => {
+  const st = settings();
+  const t2 = m => hm(m);
+  return top('Профиль и настройки') + `<div class="card"><div class="lab">ПРОФИЛЬ</div><input type="text" id="sn" placeholder="Имя" value="${esc(st.name)}">
+  <div class="lab" style="margin-top:8px">РАБОЧИЙ ДЕНЬ</div><div class="grid3"><label class="mu sm">Начало<input type="time" id="s1" value="${t2(st.dayStart)}"></label><label class="mu sm">Конец<input type="time" id="s2" value="${t2(st.dayEnd)}"></label><label class="mu sm">Обед<input type="time" id="s3" value="${t2(st.lunch)}"></label></div><button class="btn sm2" data-a="saveProf">Сохранить</button></div>
+  <div class="card"><div class="lab">ИИ — CLAUDE</div>${chk('ac', 'Подключить Claude (через ваш аккаунт claude.ai, без API-ключа)', st.aiConsent)}${chk('aj', 'Разрешить отправлять дневник и личные факты из памяти', st.aiJournal)}${chk('ar', 'Разрешить отправлять трекер восстановления', st.aiRecovery)}<button class="btn sm2" data-a="saveAi">Применить</button></div>
+  <div class="card"><div class="lab">ПЕРЕНОС ИЗ ANDROID-ПРИЛОЖЕНИЯ</div><p class="mu sm" style="margin-top:0">В Android-версии: Настройки → Экспорт резервной копии. Выберите здесь файл .lifeos и введите его пароль. Данные этой страницы будут заменены (фото и Health Connect не переносятся).</p>
+  <input type="file" id="bf"><input type="password" id="bp" placeholder="Пароль копии"><button class="btn sm2" data-a="import">${S.ui.importing ? 'Переношу…' : 'Импортировать'}</button>
+  <div class="lab" style="margin-top:12px">КОПИЯ ДЛЯ ANDROID</div><input type="password" id="ep" placeholder="Пароль новой копии (мин. 8 символов)"><button class="btn gh sm2" data-a="export">Сохранить копию .lifeos</button></div>
+  <div class="card"><div class="lab">ДАННЫЕ</div><p class="mu sm" style="margin-top:0">${S.mode === 'db' ? 'Хранятся в приватном хранилище этой страницы в claude.ai: видны только вам, доступны с любого устройства, где вы вошли.' : 'Хранятся только в этом браузере.'}</p>
+  <input type="text" id="wipe" placeholder="Для удаления всего введите УДАЛИТЬ"><button class="btn gh sm2" data-a="wipe" style="color:var(--da)">Удалить все данные</button></div>
+  <p class="mu sm">LIFE OS не является медицинским диагностическим инструментом. Без рекламы и аналитики.</p>`;
+};
+
+// ---------- отрисовка ----------
+function render() {
+  const app = $('#app'), r = S.route;
+  if (S.mode === 'loading' && !S.note) { app.innerHTML = '<p class="mu" style="margin-top:40vh;text-align:center">LIFE OS загружается…</p>'; return; }
+  if (!settings().onboarded && S.mode !== 'loading') {
+    app.innerHTML = `<h1 style="color:var(--pr);font-size:40px;margin-top:40px">LIFE OS</h1><h2>Личная операционная система дня</h2><p class="mu">• Утренний и вечерний опрос, адаптивный план, задачи, дневник, восстановление, цели, аналитика.<br>• Данные — в приватном хранилище этой страницы, видны только вам.<br>• Claude подключается только с вашего согласия.<br>• Есть перенос истории из Android-приложения.</p>
+    <input type="text" id="on" placeholder="Как к вам обращаться">${chk('oa', 'Понимаю: LIFE OS не является медицинским инструментом. При опасных симптомах, мыслях о самоповреждении или тяжёлой абстиненции нужно сразу обращаться за помощью (112).', false)}<button class="btn" data-a="onboard">Начать</button>${S.note ? `<div class="note">${esc(S.note)}</div>` : ''}`;
+    $('#nav').hidden = true; return;
+  }
+  app.innerHTML = (S.note ? `<div class="note">${esc(S.note)}</div>` : '') + (V[r] || V.today)();
+  const tabs = ['today', 'plan', 'journal', 'more'];
+  $('#nav').hidden = false;
+  document.querySelectorAll('nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === r || (r === 'quick' && b.dataset.tab === 'quick')));
+  drawCharts();
+}
+
+const chartRO = new ResizeObserver(entries => entries.forEach(e => drawChart(e.target)));
+function drawCharts() { document.querySelectorAll('.fig[data-chart]').forEach(f => { chartRO.observe(f); drawChart(f); }); }
+function drawChart(f) {
+  const c = (S.charts || {})[f.dataset.chart]; const s = f.querySelector('svg'); if (!c || !s) return;
+  const W = f.clientWidth, H = f.clientHeight, pb = 22, ph = H - pb - 18, n = c.labels.length, x = i => n > 1 ? 6 + i * (W - 12) / (n - 1) : W / 2, y = v => 6 + ph - (Math.min(c.max, Math.max(c.min, v)) - c.min) / (c.max - c.min) * ph;
+  let g = ''; for (let i = 0; i <= 4; i++) g += `<line x1="0" x2="${W}" y1="${6 + ph * i / 4}" y2="${6 + ph * i / 4}" stroke="var(--ln)"/>`;
+  c.series.forEach(([nm, col, vs]) => { let d = '', on = false; vs.forEach((v, i) => { if (v == null) { on = false; return; } d += (on ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); on = true; g += `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${col}"/>`; }); g += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`; });
+  const step = Math.max(1, Math.ceil(n / (W < 520 ? 4 : 7)));
+  c.labels.forEach((l, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 4}" font-size="11" fill="var(--mu)" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${esc(l)}</text>`; });
+  s.innerHTML = g;
+  if (c.series.length > 1 && !f.nextElementSibling?.classList.contains('legend')) f.insertAdjacentHTML('afterend', `<div class="legend">${c.series.map(([nm, col]) => `<span><i style="background:${col}"></i>${esc(nm)}</span>`).join('')}</div>`);
+}
+
+// ---------- действия ----------
+const A = {};
+A.back = back;
+A.onboard = () => { if (!$('#oa').checked) return toast('Отметьте согласие, чтобы продолжить'); setSettings({ onboarded: true, name: val('on').trim() }); render(); };
+A.toggle = el => { const id = Number(el.dataset.id); setTasks(tasks().map(t => t.id === id ? Object.assign({}, t, { done: !t.done, completedAt: !t.done ? Date.now() : null }) : t)); render(); };
+A.saveMorning = () => {
+  const c = Object.assign({}, day(today()).checkin || {}, { sleepHours: sv('sh'), sleepQuality: sv('sq'), energy: sv('en'), mood: sv('mo'), stress: sv('stx'), focus: sv('fo'), morningIntention: val('in').trim(), morningDone: true, updatedAt: Date.now() });
+  const patch = { checkin: c }; const cr = sv('cr'); if (cr != null) patch.recovery = Object.assign({}, day(today()).recovery || {}, { craving: cr });
+  setDay(today(), patch); S.stack = []; S.route = 'plan'; S.ui.planTab = 'day'; render(); window.scrollTo(0, 0);
+};
+A.saveEvening = () => {
+  const c = Object.assign({}, day(today()).checkin || {}, { dayRating: sv('dr'), eveningMood: sv('em'), eveningEnergy: sv('ee'), wins: val('wins').trim(), lessons: val('les').trim(), gratitude: val('gr').trim(), tomorrowFocus: val('tf').trim(), eveningDone: true, updatedAt: Date.now() });
+  setDay(today(), { checkin: c });
+  const tm = addD(today(), 1); let items = tasks().map(t => t.date === today() && !t.done && $('#mv' + t.id)?.checked ? Object.assign({}, t, { date: tm, startMin: null }) : t);
+  if ($('#ft').checked && c.tomorrowFocus) items = items.concat([{ id: newId(), title: c.tomorrowFocus, notes: '', date: tm, priority: 3, estimateMin: 60, energy: 2, startMin: null, done: false, goalId: null, createdAt: Date.now(), completedAt: null }]);
+  setTasks(items);
+  if ($('#sl').checked && c.lessons) put('memory', { items: memory().concat([{ id: newId(), category: 'LESSON', content: c.lessons, source: 'EVENING', sensitive: false, pinned: false, createdAt: Date.now(), updatedAt: Date.now() }]) });
+  toast('День сохранён. Хорошего отдыха.'); tab('today');
+};
+A.pt = el => { S.ui.planTab = el.dataset.k; render(); };
+A.tf = el => { S.ui.taskFilter = el.dataset.k; render(); };
+A.replan = () => { S.ui.planNow = nowMin(); render(); toast('План перестроен от ' + hm(S.ui.planNow)); };
+A.overflow = () => { const ids = S.ui.lastPlan.over.map(t => t.id), tm = addD(today(), 1); setTasks(tasks().map(t => ids.includes(t.id) ? Object.assign({}, t, { date: tm, startMin: null }) : t)); toast('Перенесено на завтра: ' + ids.length); render(); };
+A.accept = () => { const m = {}; S.ui.lastPlan.blocks.forEach(b => { if (b.id) m[b.id] = b.s; }); setTasks(tasks().map(t => t.id in m && !t.fixed ? Object.assign({}, t, { startMin: m[t.id] }) : t)); toast('План принят. Время задач сохранено.'); render(); };
+A.opt = el => { const n = el.dataset.n; let v = el.dataset.v; if (n !== 'date') v = v === '' ? '' : Number(v); S.ui.form[n] = v; el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === el)); if (n === 'date' && $('#tdate')) $('#tdate').value = v; };
+A.saveTask = () => {
+  const title = val('tt').trim(); if (!title) return toast('Введите название');
+  const F = S.ui.form, old = tasks().find(t => t.id === S.arg), date = F.date || null;
+  const t = Object.assign({ id: newId(), createdAt: Date.now(), done: false, completedAt: null, startMin: null }, old || {}, { title, notes: val('tn').trim(), date, priority: F.priority, energy: F.energy, estimateMin: Math.max(5, Number(val('te')) || 30), goalId: F.goalId === '' ? null : F.goalId });
+  const tv = val('ttime');
+  if (tv) { const [h, m] = tv.split(':').map(Number); t.startMin = h * 60 + m; t.fixed = true; if (!date) t.date = today(); }
+  else { if (t.fixed) t.startMin = null; t.fixed = false; if (old && old.date !== date) t.startMin = null; }
+  setTasks(old ? tasks().map(x => x.id === old.id ? t : x) : tasks().concat([t])); S.ui.form = null; back();
+};
+A.delTask = () => { if (!S.ui.sure) { S.ui.sure = 1; toast('Нажмите ещё раз, чтобы удалить'); return; } S.ui.sure = 0; setTasks(tasks().filter(t => t.id !== S.arg)); back(); };
+A.saveJ = () => {
+  const text = val('jt').trim(); if (!text) return toast('Запись пустая');
+  addJournal(text, sv('jm'), 'TEXT'); toast('Запись сохранена'); back();
+};
+function addJournal(text, mood, source) { const d = today(), id = 'journal-' + d.slice(0, 7), cur = (get(id) || {}).entries || []; put(id, { entries: cur.concat([{ id: newId(), createdAt: Date.now(), date: d, text, mood: mood ?? null, tags: '', source }]) }); }
+A.delJ = el => { const id = Number(el.dataset.id); if (S.ui.confirmJ !== id) { S.ui.confirmJ = id; render(); return; } const k = Object.keys(S.docs).find(k => k.startsWith('journal-') && (S.docs[k].entries || []).some(e => e.id === id)); if (k) put(k, { entries: S.docs[k].entries.filter(e => e.id !== id) }); S.ui.confirmJ = null; render(); };
+A.parseQ = () => { const t = val('qt').trim(); if (!t) return toast('Скажите или напишите что-нибудь'); S.ui.parsed = parseInput(t); render(); };
+A.resetQ = () => { S.ui.parsed = null; render(); };
+A.applyQ = () => {
+  const p = S.ui.parsed, d = today();
+  if (p.has) { const c = Object.assign({}, day(d).checkin || {}); ['sleepHours','sleepQuality','mood','energy','stress','focus'].forEach(k => { if (p[k] != null) c[k] = p[k]; }); const patch = { checkin: c }; if (p.craving != null && settings().recoveryEnabled) patch.recovery = Object.assign({}, day(d).recovery || {}, { craving: p.craving }); setDay(d, patch); }
+  const add = p.tasks.filter((t, i) => $('#qk' + i)?.checked).map(t => ({ id: newId() + Math.floor(Math.random() * 1000), title: t, notes: '', date: d, priority: 2, estimateMin: 30, energy: 2, startMin: null, done: false, goalId: null, createdAt: Date.now(), completedAt: null }));
+  if (add.length) setTasks(tasks().concat(add));
+  if ($('#qj').checked) addJournal(p.raw, p.mood, 'VOICE');
+  S.ui.parsed = null; toast('Сохранено. План обновлён.'); S.ui.planTab = 'day'; tab('plan');
+};
+A.an = el => { S.ui.an = Number(el.dataset.k); render(); };
+A.recOn = () => { const n = Math.max(0, Number(val('rd')) || 0); setSettings({ recoveryEnabled: true, recoveryLabel: val('rl').trim() || 'Алкоголь', recoveryStart: addD(today(), -n) }); render(); };
+A.recOff = () => { if (!S.ui.sure) { S.ui.sure = 1; toast('Нажмите ещё раз, чтобы выключить'); return; } S.ui.sure = 0; setSettings({ recoveryEnabled: false }); render(); };
+A.saveRec = () => { const sy = SYMPTOMS.map(s => s[0]).filter(k => $('#sy_' + k).checked); setDay(today(), { recovery: { craving: sv('rc'), lapse: $('#rlp').checked, triggers: val('rt').trim(), symptoms: sy, note: val('rn').trim(), updatedAt: Date.now() } }); toast('Сохранено'); render(); };
+A.saveGoal = () => { const title = val('gt').trim(); if (!title) return toast('Введите цель'); const old = goals().find(g => g.id === S.arg); const g = Object.assign({ id: newId(), createdAt: Date.now(), archived: false, targetDate: null }, old || {}, { title, description: val('gd').trim(), horizon: val('gh'), progress: Number($('#gp').value), archived: $('#ga') ? $('#ga').checked : false }); put('goals', { items: old ? goals().map(x => x.id === old.id ? g : x) : goals().concat([g]) }); back(); };
+A.delGoal = () => { if (!S.ui.sure) { S.ui.sure = 1; toast('Нажмите ещё раз, чтобы удалить'); return; } S.ui.sure = 0; put('goals', { items: goals().filter(g => g.id !== S.arg) }); back(); };
+A.editMem = el => { S.ui.memEdit = Number(el.dataset.id); render(); window.scrollTo(0, 0); };
+A.saveMem = () => { const content = val('mt').trim(); if (!content) return toast('Пусто'); const old = memory().find(m => m.id === S.ui.memEdit); const m = Object.assign({ id: newId(), category: 'FACT', source: 'USER', createdAt: Date.now() }, old || {}, { content, sensitive: $('#ms').checked, pinned: $('#mp').checked, updatedAt: Date.now() }); put('memory', { items: old ? memory().map(x => x.id === old.id ? m : x) : memory().concat([m]) }); S.ui.memEdit = null; toast('Сохранено'); render(); };
+A.delMem = () => { put('memory', { items: memory().filter(m => m.id !== S.ui.memEdit) }); S.ui.memEdit = null; render(); };
+A.consent = () => { setSettings({ aiConsent: true }); render(); };
+A.memYes = el => { const i = Number(el.dataset.i), x = S.ui.memSug[i]; put('memory', { items: memory().concat([{ id: newId(), category: 'FACT', content: x, source: 'AI', sensitive: false, pinned: false, createdAt: Date.now(), updatedAt: Date.now() }]) }); S.ui.memSug.splice(i, 1); render(); };
+A.memNo = el => { S.ui.memSug.splice(Number(el.dataset.i), 1); render(); };
+A.clearChat = () => { put('chat', { messages: [] }); render(); };
+A.askq = el => doAsk(el.dataset.q);
+A.ask = () => doAsk(val('aq'));
+async function doAsk(q) {
+  q = (q || '').trim(); if (!q || S.ui.asking) return;
+  const add = m => put('chat', { messages: chat().concat([Object.assign({ id: newId(), createdAt: Date.now(), provider: 'LOCAL', notice: '' }, m)]).slice(-80) });
+  add({ role: 'user', text: q });
+  const rem = /^\s*запомни[,:]?\s+(.+)/i.exec(q);
+  if (rem) { put('memory', { items: memory().concat([{ id: newId(), category: 'FACT', content: rem[1].trim(), source: 'USER', sensitive: false, pinned: false, createdAt: Date.now(), updatedAt: Date.now() }]) }); add({ role: 'assistant', text: 'Сохранено в память: «' + rem[1].trim() + '».' }); render(); return; }
+  if (!settings().aiConsent) { add({ role: 'assistant', text: localReply(q) }); render(); return; }
+  S.ui.asking = true; render();
+  const hist = chat().slice(-9, -1).map(m => (m.role === 'user' ? 'Пользователь: ' : 'Ассистент: ') + m.text.slice(0, 1200)).join('\n');
+  const prompt = SYS + '\n\nКонтекст пользователя:\n' + context(q) + (hist ? '\n\nНедавний диалог:\n' + hist : '') + '\n\nСообщение пользователя: ' + q;
+  try {
+    const live = document.createElement('div'); live.className = 'msg a'; live.textContent = '…'; $('#msgs')?.appendChild(live);
+    let text = await askClaude(prompt, t => { live.textContent = t.replace(memTag, ''); });
+    const sug = [...text.matchAll(memTag)].map(m => m[1].trim()).slice(0, 2); text = text.replace(memTag, '').trim();
+    S.ui.memSug = (S.ui.memSug || []).concat(sug);
+    add({ role: 'assistant', text, provider: 'CLAUDE' });
+  } catch (e) {
+    add({ role: 'assistant', text: localReply(q), notice: 'Claude недоступен (' + ((e && e.code) || 'ошибка') + '). Ответил локальный алгоритм.' });
+  }
+  S.ui.asking = false; render(); window.scrollTo(0, document.body.scrollHeight);
+}
+A.aiRecs = async () => {
+  if (S.ui.recBusy) return; const d = today();
+  if (!settings().aiConsent) { setDay(d, { recs: recommendations(day(d)).map(t => ({ text: t, source: 'LOCAL', reaction: null })) }); S.ui.recNote = 'Claude не подключён (Ещё → ИИ-ассистент). Показаны советы локального алгоритма.'; render(); return; }
+  S.ui.recBusy = true; S.ui.recNote = ''; render();
+  try {
+    const rated = []; days(addD(d, -14)).forEach(x => (x.recs || []).filter(r => r.reaction).forEach(r => rated.push(r.text.slice(0, 120) + ' → ' + ({ HELPFUL: 'полезно', DONE: 'выполнил', USELESS: 'не подошло' })[r.reaction])));
+    const q = 'Дай 3–5 конкретных рекомендаций на сегодня с учётом состояния, плана и реакций на прошлые советы. Только список, каждый пункт с новой строки, начиная с «- ».';
+    const text = await askClaude(SYS + '\n\nКонтекст:\n' + context(q) + (rated.length ? '\nРеакции на прошлые советы:\n' + rated.join('\n') : '') + '\n\nЗапрос: ' + q);
+    const lines = text.replace(memTag, '').split('\n').map(l => l.trim()).filter(l => /^([-•*]|\d+[.)])/.test(l)).map(l => l.replace(/^([-•*]|\d+[.)])\s*/, '').replace(/\*\*/g, '')).filter(l => l.length > 3).slice(0, 5);
+    setDay(d, { recs: (lines.length ? lines : [text.trim()]).map(t => ({ text: t, source: 'CLAUDE', reaction: null })) });
+  } catch (e) { setDay(d, { recs: recommendations(day(d)).map(t => ({ text: t, source: 'LOCAL', reaction: null })) }); S.ui.recNote = 'Claude недоступен (' + ((e && e.code) || 'ошибка') + '). Показаны советы локального алгоритма.'; }
+  S.ui.recBusy = false; render();
+};
+A.react = el => { const d = today(), recs = (day(d).recs || []).slice(), i = Number(el.dataset.i); recs[i] = Object.assign({}, recs[i], { reaction: recs[i].reaction === el.dataset.k ? null : el.dataset.k }); setDay(d, { recs }); render(); };
+A.saveProf = () => { const tm = id => { const [h, m] = (val(id) || '00:00').split(':').map(Number); return h * 60 + m; }; setSettings({ name: val('sn').trim(), dayStart: tm('s1'), dayEnd: tm('s2'), lunch: tm('s3') }); toast('Сохранено'); };
+A.saveAi = () => { setSettings({ aiConsent: $('#ac').checked, aiJournal: $('#aj').checked, aiRecovery: $('#ar').checked }); toast('Настройки ИИ сохранены'); };
+A.wipe = () => { if (val('wipe').trim() !== 'УДАЛИТЬ') return toast('Введите УДАЛИТЬ для подтверждения'); Object.keys(S.docs).forEach(drop); toast('Все данные удалены'); S.stack = []; S.route = 'today'; render(); };
+
+// ---------- перенос с Android: AES-GCM + PBKDF2, ZIP ----------
+const MAGIC = new TextEncoder().encode('LIFEOS1');
+async function deriveKey(pw, salt) { const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function unzip(buf) {
+  const v = new DataView(buf.buffer, buf.byteOffset, buf.byteLength); let e = buf.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('повреждённый архив'); const cnt = v.getUint16(e + 10, true); let p = v.getUint32(e + 16, true); const out = {};
+  for (let i = 0; i < cnt; i++) {
+    const method = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), lo = v.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(buf.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+    if (name !== 'data.json') continue;
+    const start = lo + 30 + v.getUint16(lo + 26, true) + v.getUint16(lo + 28, true), raw = buf.subarray(start, start + csize);
+    out[name] = method === 0 ? raw : new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  }
+  return out;
+}
+A.import = async () => {
+  const file = $('#bf').files[0], pw = val('bp'); if (!file || !pw) return toast('Выберите файл и введите пароль');
+  S.ui.importing = true; render();
+  try {
+    const data = new Uint8Array(await file.arrayBuffer());
+    if (!MAGIC.every((b, i) => data[i] === b)) throw new Error('это не резервная копия LIFE OS');
+    const salt = data.slice(7, 23), iv = data.slice(23, 35);
+    let plain; try { plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, await deriveKey(pw, salt), data.slice(35))); } catch (e) { throw new Error('неверный пароль'); }
+    const files = await unzip(plain); if (!files['data.json']) throw new Error('в копии нет данных');
+    const j = JSON.parse(new TextDecoder().decode(files['data.json'])), nd = {};
+    const dd = k => nd['day-' + k] || (nd['day-' + k] = {});
+    (j.checkins || []).forEach(c => { dd(c.date).checkin = c; });
+    (j.recovery || []).forEach(r => { dd(r.date).recovery = Object.assign({}, r, { symptoms: (r.symptoms || '').split(',').filter(Boolean) }); });
+    (j.recommendations || []).forEach(r => { const x = dd(r.date); (x.recs = x.recs || []).push({ text: r.text, source: r.source === 'LOCAL' ? 'LOCAL' : 'CLAUDE', reaction: r.reaction ?? null }); });
+    nd.tasks = { items: j.tasks || [] }; nd.goals = { items: j.goals || [] }; nd.memory = { items: j.memories || [] }; nd.chat = { messages: (j.chat || []).slice(-80) };
+    (j.journal || []).forEach(e => { const k = 'journal-' + e.date.slice(0, 7); (nd[k] = nd[k] || { entries: [] }).entries.push(e); });
+    nd.profile = get('profile') || { settings: settings() };
+    Object.keys(S.docs).filter(k => !(k in nd)).forEach(drop);
+    for (const k of Object.keys(nd)) { put(k, nd[k]); await S.q[k]; }
+    toast(`Перенесено: ${(j.checkins || []).length} дней, ${(j.journal || []).length} записей, ${(j.tasks || []).length} задач`);
+  } catch (e) { toast('Не удалось: ' + (e.message || 'ошибка')); }
+  S.ui.importing = false; render();
+};
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }; })();
+function zipOne(name, data) {
+  const nb = new TextEncoder().encode(name), crc = CRC(data), lh = new Uint8Array(30 + nb.length), cd = new Uint8Array(46 + nb.length), eo = new Uint8Array(22);
+  const L = new DataView(lh.buffer), C = new DataView(cd.buffer), E = new DataView(eo.buffer);
+  L.setUint32(0, 0x04034b50, true); L.setUint16(4, 20, true); L.setUint32(14, crc, true); L.setUint32(18, data.length, true); L.setUint32(22, data.length, true); L.setUint16(26, nb.length, true); lh.set(nb, 30);
+  C.setUint32(0, 0x02014b50, true); C.setUint16(4, 20, true); C.setUint16(6, 20, true); C.setUint32(16, crc, true); C.setUint32(20, data.length, true); C.setUint32(24, data.length, true); C.setUint16(28, nb.length, true); C.setUint32(42, 0, true); cd.set(nb, 46);
+  E.setUint32(0, 0x06054b50, true); E.setUint16(8, 1, true); E.setUint16(10, 1, true); E.setUint32(12, cd.length, true); E.setUint32(16, lh.length + data.length, true);
+  const out = new Uint8Array(lh.length + data.length + cd.length + 22); out.set(lh); out.set(data, lh.length); out.set(cd, lh.length + data.length); out.set(eo, lh.length + data.length + cd.length); return out;
+}
+A.export = async () => {
+  const pw = val('ep'); if (pw.length < 8) return toast('Пароль — минимум 8 символов');
+  const dl = window.claude && claude.use ? await claude.use('downloads') : null; if (!dl) return toast('Сохранение файлов недоступно в этом окне');
+  const all = days('0000'), recs = [];
+  all.forEach(d => (d.recs || []).forEach(r => recs.push({ id: newId() + recs.length, createdAt: Date.now(), date: d.date, text: r.text, source: r.source, reaction: r.reaction ?? null })));
+  const j = { format: 1, exportedAt: Date.now(), checkins: all.filter(d => d.checkin).map(d => Object.assign({ date: d.date }, d.checkin)), tasks: tasks(), journal: journal(), goals: goals(),
+    recovery: all.filter(d => d.recovery).map(d => Object.assign({ date: d.date }, d.recovery, { symptoms: (d.recovery.symptoms || []).join(',') })), memories: memory(), recommendations: recs, summaries: [], health: [], chat: chat(), photos: [] };
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await deriveKey(pw, salt), zipOne('data.json', new TextEncoder().encode(JSON.stringify(j)))));
+  const out = new Uint8Array(35 + ct.length); out.set(MAGIC); out.set(salt, 7); out.set(iv, 23); out.set(ct, 35);
+  try { await dl.save({ filename: 'lifeos-web-' + today() + '.lifeos', data: new Blob([out], { type: 'application/octet-stream' }) }); toast('Копия сохранена'); } catch (e) { toast('Сохранение отменено'); }
+};
+
+// ---------- события ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a],[data-go],[data-tab]'); if (!t) return;
+  if (t.dataset.tab) { if (t.dataset.tab === 'quick') { S.ui.parsed = null; go('quick'); } else tab(t.dataset.tab); return; }
+  if (t.dataset.go) { if (t.dataset.go === 'task' || t.dataset.go === 'goal') { S.ui.form = null; S.ui.sure = 0; } go(t.dataset.go, t.dataset.id ? Number(t.dataset.id) : null); return; }
+  const fn = A[t.dataset.a]; if (fn) { if (t.dataset.a !== 'delTask' && t.dataset.a !== 'delGoal' && t.dataset.a !== 'recOff') S.ui.sure = 0; fn(t); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.type === 'range') { t.dataset.set = 1; const o = document.getElementById(t.id + '-v'); if (o) { o.textContent = String(t.value).replace('.', ','); o.classList.remove('unset'); } }
+  if (t.id === 'jq') { S.ui.jq = t.value; const p = t.selectionStart; render(); const n = $('#jq'); n.focus(); n.setSelectionRange(p, p); }
+  if (t.id === 'mq') { S.ui.mq = t.value; const p = t.selectionStart; render(); const n = $('#mq'); n.focus(); n.setSelectionRange(p, p); }
+  if (t.id === 'jt') { const a = safetyText(t.value); $('#jal').innerHTML = alertHtml(a); }
+  if (t.id === 'rlp' || t.id.startsWith('sy_')) { const sy = SYMPTOMS.map(s => s[0]).filter(k => $('#sy_' + k).checked); $('#ral').innerHTML = alertHtml(safetySym(sy)); }
+});
+document.addEventListener('change', e => { const t = e.target;
+  if (t.id === 'tdate' && S.ui.form) { S.ui.form.date = t.value; document.querySelectorAll('[data-n="date"]').forEach(c => c.classList.toggle('on', c.dataset.v === t.value)); } if (t.id && t.id.startsWith('sy_')) { const sy = SYMPTOMS.map(s => s[0]).filter(k => $('#sy_' + k).checked); $('#ral').innerHTML = alertHtml(safetySym(sy)); } });
+
+window.__lifeos = { parseInput, buildPlan, readiness, safetyText, zipOne, unzip, CRC, deriveKey };
+boot();
+}
+</script>
+</body>
+</html>
