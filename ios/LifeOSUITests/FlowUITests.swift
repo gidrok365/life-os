@@ -41,7 +41,10 @@ final class FlowUITests: XCTestCase {
         app.tab("План")
         app.el("addTask").waitTo().tap()
         app.textFields["taskTitle"].waitTo().clearAndType("Созвон с командой")
-        app.switches["taskHasTime"].waitTo().tapSwitch()
+        app.hideKeyboard()
+        let pin = app.switches["taskHasTime"].waitTo()
+        pin.tapSwitch()
+        if !app.el("taskTime").waitForExistence(timeout: 3) { pin.switches.firstMatch.tap() }
         app.el("taskTime").waitTo()
         app.el("saveTask").tap()
         XCTAssertTrue(app.staticTexts["Созвон с командой"].waitForExistence(timeout: 5), "задача видна в плане")

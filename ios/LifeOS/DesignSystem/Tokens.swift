@@ -81,12 +81,25 @@ enum Motion {
 extension View {
     /// Фон экрана.
     func screenBackground() -> some View {
-        background(Palette.background.ignoresSafeArea())
+        background(Palette.background.ignoresSafeArea()).keyboardDoneButton()
+    }
+
+    /// Кнопка «Готово» над клавиатурой: многострочные поля не закрывают клавиатуру по Return.
+    func keyboardDoneButton() -> some View {
+        toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Готово") {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                }
+                .accessibilityIdentifier("keyboardDone")
+            }
+        }
     }
 
     /// Фон для Form/List в стиле системы.
     func formStyle() -> some View {
-        scrollContentBackground(.hidden).background(Palette.background.ignoresSafeArea())
+        scrollContentBackground(.hidden).background(Palette.background.ignoresSafeArea()).keyboardDoneButton()
     }
 
     /// Строка формы на поверхности.

@@ -42,9 +42,8 @@ extension XCUIApplication {
     }
 
     func hideKeyboard() {
-        if keyboards.count > 0 {
-            let done = toolbars.buttons["Готово"]
-            if done.exists { done.tap() } else { swipeDown() }
-        }
+        guard keyboards.count > 0 else { return }
+        let done = buttons["keyboardDone"].firstMatch
+        if done.waitForExistence(timeout: 2) { done.tap() }
     }
 }

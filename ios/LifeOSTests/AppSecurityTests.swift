@@ -72,6 +72,11 @@ final class AppSecurityTests: XCTestCase {
             try s.save(JournalEntry(date: Days.today(), text: "личное"))
         }
         let other = try LifeStore(path: path, cipher: AESGCMCipher(keyData: AESGCMCipher.randomKey()))
-        XCTAssertThrowsError(try other.load())
+        // Записи с чужим ключом не расшифровываются (пропускаются, приложение не падает).
+        XCTAssertTrue(try other.load().journal.isEmpty)
+        for name in try FileManager.default.contentsOfDirectory(atPath: dir.path) {
+            let raw = try Data(contentsOf: dir.appendingPathComponent(name))
+            XCTAssertNil(raw.range(of: Data("личное".utf8)), "текст не лежит открытым в \(name)")
+        }
     }
 }
