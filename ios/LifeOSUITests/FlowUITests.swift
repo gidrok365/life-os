@@ -24,7 +24,7 @@ final class FlowUITests: XCTestCase {
         XCTAssertFalse(app.el("onboardingNext").isEnabled, "без согласия дальше нельзя")
         app.switches["acceptDisclaimer"].waitTo().tapSwitch()
         app.el("onboardingNext").tap()
-        app.textFields["onboardingName"].waitTo().clearAndType("Тест")
+        app.typeInto("onboardingName", "Тест")
         app.hideKeyboard()
         app.el("onboardingNext").tap()
 
@@ -40,7 +40,7 @@ final class FlowUITests: XCTestCase {
         // Задача с закреплённым временем
         app.tab("План")
         app.el("addTask").waitTo().tap()
-        app.textFields["taskTitle"].waitTo().clearAndType("Созвон с командой")
+        app.typeInto("taskTitle", "Созвон с командой")
         app.hideKeyboard()
         let pin = app.switches["taskHasTime"].waitTo()
         pin.tapSwitch()
@@ -55,10 +55,7 @@ final class FlowUITests: XCTestCase {
 
         // Дневник
         app.tab("Дневник")
-        app.textViews["journalDraft"].firstMatch.exists
-            ? app.textViews["journalDraft"].tap()
-            : app.textFields["journalDraft"].waitTo().tap()
-        app.typeText("Спокойное утро, много сделал")
+        app.typeInto("journalDraft", "Спокойное утро, много сделал")
         app.hideKeyboard()
         app.el("saveJournal").waitTo().tap()
         XCTAssertTrue(app.staticTexts["Спокойное утро, много сделал"].waitForExistence(timeout: 5))
@@ -70,9 +67,8 @@ final class FlowUITests: XCTestCase {
 
         // Ассистент, локальный режим
         app.more("Ассистент")
-        let input = app.textFields["chatInput"].exists ? app.textFields["chatInput"] : app.textViews["chatInput"]
-        input.waitTo().tap()
-        app.typeText("Как прошла неделя?")
+        app.typeInto("chatInput", "Как прошла неделя?")
+        app.hideKeyboard()
         app.el("chatSend").tap()
         XCTAssertTrue(app.el("chatBubble-user").waitForExistence(timeout: 5))
         // локальный движок отвечает без сети: появляется второе сообщение
@@ -124,9 +120,7 @@ final class FlowUITests: XCTestCase {
 
     private func voice(_ app: XCUIApplication) {
         app.el("micButton").waitTo().tap()
-        let text = app.textViews["voiceText"].exists ? app.textViews["voiceText"] : app.textFields["voiceText"]
-        text.waitTo().tap()
-        app.typeText("Спал 7 часов, настроение 8. Нужно купить продукты")
+        app.typeInto("voiceText", "Спал 7 часов, настроение 8. Нужно купить продукты")
         app.hideKeyboard()
         app.el("parseVoice").waitTo().tap()
         let parsed = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'parsedTask-'"))

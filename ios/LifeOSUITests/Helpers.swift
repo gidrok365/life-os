@@ -41,6 +41,18 @@ extension XCUIApplication {
         while (!e.exists || !e.isHittable) && n < maxSwipes { swipeUp(); n += 1 }
     }
 
+    /// Надёжный ввод: тап по полю, ожидание клавиатуры, повтор при необходимости.
+    func typeInto(_ id: String, _ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        let field = el(id).waitTo(8, file: file, line: line)
+        for _ in 0..<3 {
+            if !field.isHittable { swipeUp() }
+            field.tap()
+            if keyboards.firstMatch.waitForExistence(timeout: 3) { break }
+        }
+        XCTAssertTrue(keyboards.firstMatch.exists, "клавиатура не появилась для \(id)", file: file, line: line)
+        typeText(text)
+    }
+
     func hideKeyboard() {
         guard keyboards.count > 0 else { return }
         let done = buttons["keyboardDone"].firstMatch
