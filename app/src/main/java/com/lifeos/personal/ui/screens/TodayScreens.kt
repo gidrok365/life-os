@@ -120,17 +120,21 @@ fun TodayScreen(vm: LifeViewModel, nav: NavHostController) {
 
             LifeCard(onClick = { nav.navigate("state") }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    ScoreRing(score, size = 132.dp, stroke = 12.dp)
-                    Spacer(Modifier.width(18.dp))
+                    ScoreRing(score, size = 112.dp, stroke = 10.dp)
+                    Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
                         Overline("Состояние")
                         Spacer(Modifier.height(4.dp))
-                        Text(LocalEngine.readinessLabel(score), style = MaterialTheme.typography.titleMedium)
-                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            if (score == null) "Нет данных" else LocalEngine.readinessLabel(score),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Spacer(Modifier.height(4.dp))
                         Text(mode.title, color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodyMedium)
-                        Muted(mode.hint)
                     }
                 }
+                Spacer(Modifier.height(10.dp))
+                Muted(if (score == null) "Пройдите утренний опрос — план подстроится под ваше состояние." else mode.hint)
             }
 
             when {

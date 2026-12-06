@@ -82,16 +82,15 @@ fun MenuScreen(vm: LifeViewModel, nav: NavHostController) {
     Column(Modifier.fillMaxSize()) {
         Text("Ещё", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(start = 20.dp, top = 48.dp, bottom = 8.dp))
         ScreenColumn {
-            items.chunked(2).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    row.forEach { (t, sub, route) ->
-                        LifeCard(Modifier.weight(1f), onClick = { nav.navigate(route) }) {
+            items.forEach { (t, sub, route) ->
+                LifeCard(onClick = { nav.navigate(route) }, padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
                             Text(t, style = MaterialTheme.typography.titleMedium)
-                            Spacer(Modifier.height(4.dp))
                             Muted(sub)
                         }
+                        Text("›", style = MaterialTheme.typography.headlineSmall, color = LocalLifeColors.current.muted)
                     }
-                    if (row.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }
@@ -140,8 +139,8 @@ fun SettingsScreen(vm: LifeViewModel, nav: NavHostController, canUseBiometric: (
             // ---- Вид ----
             LifeCard {
                 Overline("Тема")
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("DARK" to "Тёмная", "LIGHT" to "Светлая", "SYSTEM" to "Как в системе").forEach { (k, v) ->
+                Row(Modifier.horizontalScrollRow(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("DARK" to "Тёмная", "LIGHT" to "Светлая", "SYSTEM" to "Системная").forEach { (k, v) ->
                         FilterChip(s.theme == k, { update { it.copy(theme = k) } }, { Text(v) })
                     }
                 }

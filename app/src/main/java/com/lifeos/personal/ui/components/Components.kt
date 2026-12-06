@@ -135,8 +135,8 @@ fun ScoreRing(score: Int?, size: Dp = 168.dp, stroke: Dp = 14.dp, label: String 
 
 @Composable
 fun StatTile(label: String, value: String, modifier: Modifier = Modifier, accent: Color = MaterialTheme.colorScheme.onSurface) {
-    LifeCard(modifier = modifier, padding = PaddingValues(14.dp)) {
-        Overline(label)
+    LifeCard(modifier = modifier, padding = PaddingValues(12.dp)) {
+        Text(label, style = MaterialTheme.typography.bodySmall, color = LocalLifeColors.current.muted, maxLines = 1)
         Spacer(Modifier.height(6.dp))
         Text(value, style = MaterialTheme.typography.headlineSmall, color = accent, fontWeight = FontWeight.Bold)
     }
@@ -277,7 +277,8 @@ fun LineChart(
             }
         }
         if (labels.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-            val shown = if (labels.size <= 7) labels else labels.filterIndexed { i, _ -> i % (labels.size / 6 + 1) == 0 || i == labels.lastIndex }
+            val step = (labels.size + 3) / 4
+            val shown = if (labels.size <= 4) labels else labels.filterIndexed { i, _ -> i % step == 0 }
             shown.forEachIndexed { i, l ->
                 Text(l, style = MaterialTheme.typography.bodySmall, color = c.muted, modifier = Modifier.weight(1f),
                     textAlign = when (i) { 0 -> TextAlign.Start; shown.lastIndex -> TextAlign.End; else -> TextAlign.Center })
