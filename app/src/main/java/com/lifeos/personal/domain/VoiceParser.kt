@@ -94,6 +94,7 @@ object VoiceParser {
             val chunk = input.substring(start, end)
             val pieces = chunk.split(Regex(",\\s*|;\\s*|\\s+и\\s+|\\s+а также\\s+|\\s+потом\\s+"))
                 .map { it.trim().trimEnd(',', '.', ';') }
+                .map { it.replace(Regex("^(?:(?:потом|затем|а также|также|ещё|еще|и|а)\\s+)+", RegexOption.IGNORE_CASE), "") }
                 .filter { it.length >= 3 }
             val merged = mutableListOf<String>()
             pieces.forEach { p ->
