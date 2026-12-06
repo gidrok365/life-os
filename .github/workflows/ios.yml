@@ -106,10 +106,11 @@ jobs:
         working-directory: ios
         run: |
           set -o pipefail
+          defaults write com.apple.dt.Xcode IDEBuildingContinueBuildingAfterErrors -bool YES
           xcodebuild build-for-testing -project LifeOS.xcodeproj -scheme LifeOS \
             -destination "id=$SIM_MAIN" -derivedDataPath "$DD" \
             -skipPackagePluginValidation -skipMacroValidation 2>&1 | tee build.log | grep -E "error:|warning: .*Sendable|BUILD|\*\*" || true
-          grep -q "TEST BUILD SUCCEEDED" build.log || { grep -E "error:" build.log | sort -u | head -80; exit 1; }
+          grep -q "TEST BUILD SUCCEEDED" build.log || { grep -E "error:" build.log | sort -u | head -200; exit 1; }
 
       - name: XCTest + сквозной XCUITest
         working-directory: ios

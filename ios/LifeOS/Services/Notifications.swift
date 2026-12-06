@@ -27,7 +27,8 @@ enum Reminders {
     /// Полная пересборка расписания по настройкам и принятому плану.
     static func reschedule(settings s: AppSettings, tasksToday: [TaskItem], today: String, nowMin: Int) async {
         center.removeAllPendingNotificationRequests()
-        guard await status() == .authorized || (await status()) == .provisional else { return }
+        let st = await status()
+        guard st == .authorized || st == .provisional else { return }
 
         for r in ReminderType.allCases where r != .taskStart && s.isOn(r) {
             let m = s.time(r)
