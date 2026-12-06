@@ -40,7 +40,7 @@ enum Keychain {
 
     static func clearAPIKeys() { AiProvider.allCases.forEach { delete(apiKeyAccount($0)) } }
 
-    static var hasDatabaseKey: Bool { get("db_key_v1")?.count == 32 }
+    static var hasDatabaseKey: Bool { Keychain.get("db_key_v1")?.count == 32 }
 
     /// Ключ шифрования базы. Создаётся при первом запуске.
     static func databaseKey() throws -> Data {
