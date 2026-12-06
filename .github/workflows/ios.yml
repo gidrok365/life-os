@@ -1,0 +1,178 @@
+name: iOS
+
+# Репозиторий приватный: минута macOS стоит как 10 минут Linux.
+# Поэтому: логика и формат резервных копий проверяются на Linux, macOS запускается только после них
+# и только при изменениях в ios/. Галерея скриншотов (3 iPhone × 2 темы × 2 размера шрифта × 2 состояния)
+# — по кнопке (workflow_dispatch, gallery=true) или с «[gallery]» в сообщении коммита.
+on:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+    inputs:
+      gallery:
+        description: "Снять галерею скриншотов на трёх iPhone"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container: swift:6.0-jammy
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: apt-get update -qq && apt-get install -y -qq libsqlite3-dev openjdk-17-jdk-headless >/dev/null
+      - uses: actions/cache@v4
+        with:
+          path: ios/LifeOSCore/.build
+          key: core-linux-${{ hashFiles('ios/LifeOSCore/Package.resolved', 'ios/LifeOSCore/Package.swift') }}
+      - name: swift test (порт DomainTests, закреплённое время, хранилище, .lifeos)
+        working-directory: ios/LifeOSCore
+        env:
+          LIFEOS_EXPORT_DIR: ${{ runner.temp }}/export
+        run: |
+          mkdir -p "$LIFEOS_EXPORT_DIR"
+          swift test 2>&1 | tee "$RUNNER_TEMP/core-tests.txt"
+          grep -E "Executed [0-9]+ tests" "$RUNNER_TEMP/core-tests.txt" | tail -1
+      - name: Резервная копия iOS открывается эталонным кодом Android (javax.crypto)
+        run: |
+          # тестовый пароль из testExportRoundTripKeepsEverything, данные вымышленные
+          java ios/ci/BackupReference.java verify "$RUNNER_TEMP/export/ios-export.lifeos" pass-pass-1 > "$RUNNER_TEMP/verify.json"
+          grep -q '"Закреплённая"' "$RUNNER_TEMP/verify.json"
+          grep -q '"fixed":true' "$RUNNER_TEMP/verify.json"
+          echo "OK: копия iOS расшифрована и прочитана кодом Android"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-test-report
+          path: ${{ runner.temp }}/core-tests.txt
+
+  app:
+    name: Build, test, package (macOS)
+    needs: core
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      DD: ${{ github.workspace }}/ios/build/DD
+      GALLERY: ${{ (github.event_name == 'workflow_dispatch' && inputs.gallery) || contains(github.event.head_commit.message, '[gallery]') }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Последний стабильный Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc" | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          xcrun simctl list runtimes | grep iOS
+
+      - name: XcodeGen
+        run: |
+          brew install xcodegen >/dev/null 2>&1 || brew upgrade xcodegen >/dev/null 2>&1 || true
+          cd ios && xcodegen generate
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ios/build/DD/SourcePackages
+            ~/Library/Caches/org.swift.swiftpm
+          key: spm-${{ runner.os }}-${{ hashFiles('ios/LifeOSCore/Package.resolved') }}
+
+      - name: Симуляторы (iPhone SE 3, iPhone 16, iPhone 16 Pro Max)
+        run: |
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']]; print(sorted(r,key=lambda x:[int(p) for p in x['version'].split('.')])[-1]['identifier'])")
+          echo "runtime: $RT"
+          for pair in "iPhone SE (3rd generation)|iPhone-SE-3rd-generation" "iPhone 16|iPhone-16" "iPhone 16 Pro Max|iPhone-16-Pro-Max"; do
+            NAME="${pair%%|*}"; TYPE="${pair##*|}"
+            xcrun simctl create "LOS $NAME" "com.apple.CoreSimulator.SimDeviceType.$TYPE" "$RT" > "/tmp/sim-$TYPE"
+            echo "$NAME -> $(cat /tmp/sim-$TYPE)"
+          done
+          echo "SIM_MAIN=$(cat /tmp/sim-iPhone-16)" >> "$GITHUB_ENV"
+
+      - name: Сборка для тестов
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project LifeOS.xcodeproj -scheme LifeOS \
+            -destination "id=$SIM_MAIN" -derivedDataPath "$DD" \
+            -skipPackagePluginValidation -skipMacroValidation 2>&1 | tee build.log | grep -E "error:|warning: .*Sendable|BUILD|\*\*" || true
+          grep -q "TEST BUILD SUCCEEDED" build.log || { grep -E "error:" build.log | sort -u | head -80; exit 1; }
+
+      - name: XCTest + сквозной XCUITest
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project LifeOS.xcodeproj -scheme LifeOS \
+            -destination "id=$SIM_MAIN" -derivedDataPath "$DD" \
+            -only-testing:LifeOSTests -only-testing:LifeOSUITests/FlowUITests \
+            -resultBundlePath build/tests.xcresult 2>&1 | grep -E "Test Case|error|Executed|\*\*" | tail -80
+
+      - name: Галерея скриншотов
+        if: env.GALLERY == 'true'
+        working-directory: ios
+        run: |
+          for TYPE in iPhone-SE-3rd-generation iPhone-16 iPhone-16-Pro-Max; do
+            xcodebuild test-without-building -project LifeOS.xcodeproj -scheme LifeOS \
+              -destination "id=$(cat /tmp/sim-$TYPE)" -derivedDataPath "$DD" \
+              -only-testing:LifeOSUITests/ScreenshotGalleryTests \
+              -resultBundlePath "build/gallery-$TYPE.xcresult" 2>&1 | grep -E "Test Case|Executed|\*\*" | tail -5 || true
+            python3 ci/export_screenshots.py "build/gallery-$TYPE.xcresult" build/screenshots
+          done
+
+      - name: Скриншоты сквозного теста
+        if: always()
+        working-directory: ios
+        run: |
+          [ -d build/tests.xcresult ] || exit 0
+          xcrun xcresulttool get test-results summary --path build/tests.xcresult > build/test-summary.json || true
+          xcrun xcresulttool get test-results tests --path build/tests.xcresult > build/test-tree.json || true
+          python3 -c "import json;d=json.load(open('build/test-summary.json'));print({k:d.get(k) for k in ['result','totalTestCount','passedTests','failedTests','skippedTests']})" || true
+
+      - name: Release-сборка без подписи и .ipa
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild build -project LifeOS.xcodeproj -scheme LifeOS -configuration Release \
+            -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath build/Release \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            -skipPackagePluginValidation -skipMacroValidation 2>&1 | tee release.log | grep -E "error:|\*\*" || true
+          grep -q "BUILD SUCCEEDED" release.log || exit 1
+          APP="build/Release/Build/Products/Release-iphoneos/LIFE OS.app"
+          ls "$APP" "$APP/PlugIns"
+          ci/package_ipa.sh "$APP" build/ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LIFE-OS-ios-ipa
+          path: ios/build/ipa/*.ipa
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-test-reports
+          path: |
+            ios/build/test-summary.json
+            ios/build/test-tree.json
+            ios/build.log
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: env.GALLERY == 'true'
+        with:
+          name: ios-screenshots
+          path: ios/build/screenshots
+          retention-days: 30

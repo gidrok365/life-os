@@ -1,0 +1,202 @@
+name: LifeOS
+options:
+  bundleIdPrefix: com.lifeos
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    DEVELOPMENT_LANGUAGE: ru
+packages:
+  LifeOSCore:
+    path: LifeOSCore
+targets:
+  LifeOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: LifeOS
+      - path: Shared
+    dependencies:
+      - package: LifeOSCore
+      - target: LifeOSWidgets
+        embed: true
+        codeSign: false
+      - target: LifeOSShare
+        embed: true
+        codeSign: false
+      - sdk: HealthKit.framework
+        weak: true
+    entitlements:
+      path: Config/LifeOS.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.lifeos.personal]
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    settings:
+      base:
+        PRODUCT_NAME: "LIFE OS"
+        PRODUCT_MODULE_NAME: LifeOS
+        PRODUCT_BUNDLE_IDENTIFIER: com.lifeos.personal
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: NO
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SUPPORTS_MACCATALYST: NO
+    info:
+      path: Config/LifeOS-Info.plist
+      properties:
+        CFBundleDisplayName: "LIFE OS"
+        CFBundleDevelopmentRegion: ru
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        ALTAppGroups: [group.com.lifeos.personal]
+        NSMicrophoneUsageDescription: "Микрофон нужен для голосового ввода. Запись не сохраняется и не отправляется."
+        NSSpeechRecognitionUsageDescription: "Речь распознаётся на устройстве, чтобы превратить голос в задачи и записи."
+        NSCameraUsageDescription: "Камера нужна для фото в дневник. Снимки шифруются и не попадают в «Фото»."
+        NSPhotoLibraryUsageDescription: "Выбранные фото копируются в зашифрованный дневник LIFE OS."
+        NSFaceIDUsageDescription: "Face ID защищает ваши записи от посторонних."
+        NSHealthShareUsageDescription: "LIFE OS читает сон, шаги и пульс, чтобы точнее оценить готовность дня. Данные остаются на телефоне."
+        NSHealthUpdateUsageDescription: "LIFE OS ничего не записывает в «Здоровье»."
+        NSLocalNetworkUsageDescription: "Доступ нужен только если вы подключили локальную модель (Ollama) в настройках ИИ."
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.lifeos.personal
+            CFBundleURLSchemes: [lifeos]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.lifeos.personal.backup
+            UTTypeDescription: "Резервная копия LIFE OS"
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [lifeos]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: "Резервная копия LIFE OS"
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.lifeos.personal.backup]
+        LSSupportsOpeningDocumentsInPlace: false
+        UIFileSharingEnabled: false
+
+  LifeOSWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LifeOSWidgets
+      - path: Shared
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    entitlements:
+      path: Config/LifeOSWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.lifeos.personal]
+    settings:
+      base:
+        PRODUCT_NAME: LifeOSWidgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.lifeos.personal.widgets
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: Config/LifeOSWidgets-Info.plist
+      properties:
+        CFBundleDisplayName: "LIFE OS"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ALTAppGroups: [group.com.lifeos.personal]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  LifeOSShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LifeOSShare
+      - path: Shared
+    entitlements:
+      path: Config/LifeOSShare.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.lifeos.personal]
+    settings:
+      base:
+        PRODUCT_NAME: LifeOSShare
+        PRODUCT_BUNDLE_IDENTIFIER: com.lifeos.personal.share
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: Config/LifeOSShare-Info.plist
+      properties:
+        CFBundleDisplayName: "LIFE OS"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ALTAppGroups: [group.com.lifeos.personal]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+
+  LifeOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LifeOSTests
+    dependencies:
+      - target: LifeOS
+      - package: LifeOSCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lifeos.personal.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/LIFE OS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LIFE OS"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+  LifeOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: LifeOSUITests
+    dependencies:
+      - target: LifeOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lifeos.personal.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: LifeOS
+
+schemes:
+  LifeOS:
+    build:
+      targets:
+        LifeOS: all
+        LifeOSTests: [test]
+        LifeOSUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - name: LifeOSTests
+        - name: LifeOSUITests
+    archive:
+      config: Release
