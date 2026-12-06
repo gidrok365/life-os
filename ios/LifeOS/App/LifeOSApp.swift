@@ -168,13 +168,15 @@ struct MainTabs: View {
 
     var body: some View {
         @Bindable var model = model
-        TabView(selection: $model.tab) {
-            NavigationStack { TodayView() }.tag(Tab.today).toolbar(.hidden, for: .tabBar)
-            NavigationStack { PlanScreen() }.tag(Tab.plan).toolbar(.hidden, for: .tabBar)
-            NavigationStack { JournalView() }.tag(Tab.journal).toolbar(.hidden, for: .tabBar)
-            NavigationStack { MoreView() }.tag(Tab.more).toolbar(.hidden, for: .tabBar)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        // Своя панель вместо системной: экраны и панель в одном VStack, поэтому нижние поля ввода
+        // никогда не оказываются под панелью. Все четыре стека живут постоянно и хранят навигацию.
+        VStack(spacing: 0) {
+            ZStack {
+                page(.today) { TodayView() }
+                page(.plan) { PlanScreen() }
+                page(.journal) { JournalView() }
+                page(.more) { MoreView() }
+            }
             if !keyboardVisible { TabBar() }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardVisible = true }
@@ -197,6 +199,18 @@ struct MainTabs: View {
             if model.data.recommendations(for: model.today).isEmpty { await model.generateRecommendations() }
             await model.syncHealth()
         }
+    }
+}
+
+extension MainTabs {
+    @ViewBuilder
+    func page<V: View>(_ tab: Tab, @ViewBuilder _ content: () -> V) -> some View {
+        let active = model.tab == tab
+        NavigationStack { content() }
+            .opacity(active ? 1 : 0)
+            .allowsHitTesting(active)
+            .accessibilityHidden(!active)
+            .zIndex(active ? 1 : 0)
     }
 }
 
@@ -229,7 +243,6 @@ struct TabBar: View {
             }
             .buttonStyle(.plain)
             .frame(maxWidth: .infinity)
-            .offset(y: -12)
             .accessibilityLabel("Голосовой ввод")
             .accessibilityIdentifier("micButton")
             item(.journal, "Дневник", "book.closed")
