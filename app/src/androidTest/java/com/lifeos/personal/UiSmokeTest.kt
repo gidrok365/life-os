@@ -11,6 +11,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -59,7 +61,11 @@ class UiSmokeTest {
     }
 
     private fun tap(text: String) {
-        rule.onAllNodesWithText(text, substring = true).onFirst().performClick()
+        val node = rule.onAllNodesWithText(text, substring = true).onFirst()
+        // Элемент может быть за краем экрана (например, под клавиатурой) — сначала прокручиваем к нему.
+        runCatching { node.performScrollTo() }
+        rule.waitForIdle()
+        node.performClick()
         rule.waitForIdle()
     }
 
@@ -74,6 +80,7 @@ class UiSmokeTest {
         if (has("Как к вам обращаться")) {
             shot("00_onboarding")
             rule.onNodeWithText("Как к вам обращаться").performTextInput("Кос")
+            runCatching { rule.onNodeWithText("Как к вам обращаться").performImeAction() }
             tap("Понимаю")
             tap("Начать")
         }

@@ -122,3 +122,12 @@ jobs:
           name: emulator-results
           path: results/
           retention-days: 14
+
+      - name: Publish emulator results (screenshots, logs) to ci-results branch
+        if: always()
+        run: |
+          [ -d results ] || exit 0
+          cd results
+          git init -q && git checkout -q -b ci-results && git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "emulator results run ${GITHUB_RUN_NUMBER}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-results
