@@ -40,6 +40,19 @@ final class ScreenshotGalleryTests: XCTestCase {
         add(a)
     }
 
+    /// Закрывает открытый лист (кнопка «Отмена» или свайп вниз), чтобы панель вкладок была доступна.
+    private func closeSheet(_ app: XCUIApplication) {
+        for title in ["Отмена", "Закрыть"] {
+            let b = app.navigationBars.buttons[title].firstMatch
+            if b.exists && b.isHittable { b.tap(); break }
+        }
+        var n = 0
+        while !app.el("tab-Сегодня").isHittable && n < 3 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
+            n += 1
+        }
+    }
+
     private func capture(theme: String, size: String, state: String) {
         let app = launch(["-uitest-seed", state] + (state == "filled" ? ["-uitest-safety"] : []), theme: theme, size: size)
         let p = "\(theme)-\(size)-\(state)"
@@ -51,7 +64,7 @@ final class ScreenshotGalleryTests: XCTestCase {
 
         if app.el("startMorning").waitForExistence(timeout: 2) {
             app.swipeDown(); app.swipeDown()
-            if app.el("startMorning").isHittable { app.el("startMorning").tap(); shot(app, p, "03-morning"); app.buttons["Отмена"].firstMatch.tapIfExists() }
+            if app.el("startMorning").isHittable { app.el("startMorning").tap(); shot(app, p, "03-morning"); closeSheet(app) }
         }
 
         app.tab("План"); shot(app, p, "04-plan")
@@ -60,9 +73,10 @@ final class ScreenshotGalleryTests: XCTestCase {
         if app.switches["taskHasTime"].waitForExistence(timeout: 3) {
             app.switches["taskHasTime"].tapSwitch()
             shot(app, p, "06-task-editor")
-            app.buttons["Отмена"].firstMatch.tapIfExists()
+            closeSheet(app)
         }
 
+        closeSheet(app)
         app.tab("Дневник"); shot(app, p, "07-journal")
         app.tab("Ещё"); shot(app, p, "08-more")
 
