@@ -65,6 +65,8 @@ jobs:
     name: Build, test, package (macOS)
     needs: core
     runs-on: macos-15
+    permissions:
+      contents: write
     timeout-minutes: 90
     env:
       DD: ${{ github.workspace }}/ios/build/DD
@@ -132,6 +134,23 @@ jobs:
               -resultBundlePath "build/gallery-$TYPE.xcresult" 2>&1 | grep -E "Test Case|Executed|\*\*" | tail -5 || true
             python3 ci/export_screenshots.py "build/gallery-$TYPE.xcresult" build/screenshots
           done
+
+      - name: Галерея в репозиторий (docs/ios-screenshots, уменьшенные JPEG, только тестовые данные)
+        if: env.GALLERY == 'true'
+        run: |
+          rm -rf docs/ios-screenshots && mkdir -p docs/ios-screenshots
+          cd ios/build/screenshots
+          find . -name '*.png' | while read -r f; do
+            out="$GITHUB_WORKSPACE/docs/ios-screenshots/${f%.png}.jpg"
+            mkdir -p "$(dirname "$out")"
+            sips -s format jpeg -s formatOptions 70 -Z 1000 "$f" --out "$out" >/dev/null
+          done
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ios-screenshots
+          git commit -qm "iOS gallery screenshots [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
 
       - name: Скриншоты сквозного теста
         if: always()
