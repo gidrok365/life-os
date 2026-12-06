@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HTTP без TLS нужен только для локальной модели в домашней сети (Ollama / LM Studio).
+     Приложение само отклоняет http:// для публичных адресов (см. AiEngine.isAllowedBaseUrl). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

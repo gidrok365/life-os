@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_note"
+        android:shortcutId="quick_note"
+        android:shortcutShortLabel="@string/shortcut_note">
+        <intent
+            android:action="com.lifeos.personal.QUICK_NOTE"
+            android:targetClass="com.lifeos.personal.ui.MainActivity"
+            android:targetPackage="com.lifeos.personal" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_voice"
+        android:shortcutId="voice"
+        android:shortcutShortLabel="@string/shortcut_voice">
+        <intent
+            android:action="com.lifeos.personal.VOICE"
+            android:targetClass="com.lifeos.personal.ui.MainActivity"
+            android:targetPackage="com.lifeos.personal" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_task"
+        android:shortcutId="new_task"
+        android:shortcutShortLabel="@string/shortcut_task">
+        <intent
+            android:action="com.lifeos.personal.NEW_TASK"
+            android:targetClass="com.lifeos.personal.ui.MainActivity"
+            android:targetPackage="com.lifeos.personal" />
+    </shortcut>
+</shortcuts>

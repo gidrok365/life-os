@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIFE OS</string>
+    <string name="widget_plan">LIFE OS · План дня</string>
+    <string name="widget_next">LIFE OS · Следующая задача</string>
+    <string name="shortcut_note">Быстрая запись</string>
+    <string name="shortcut_voice">Голосовой ввод</string>
+    <string name="shortcut_task">Новая задача</string>
+</resources>
