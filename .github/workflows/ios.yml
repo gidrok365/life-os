@@ -119,7 +119,7 @@ jobs:
           xcodebuild test-without-building -project LifeOS.xcodeproj -scheme LifeOS \
             -destination "id=$SIM_MAIN" -derivedDataPath "$DD" \
             -only-testing:LifeOSTests -only-testing:LifeOSUITests/FlowUITests \
-            -resultBundlePath build/tests.xcresult 2>&1 | grep -E "Test Case|error|Executed|\*\*" | tail -80
+            -resultBundlePath build/tests.xcresult 2>&1 | grep -E "Test Case|error|Executed|\*\*|UI-DUMP|^ +(Application|Window|Other|Button|TextField|TextView|StaticText|Keyboard|NavigationBar)" | tail -250
 
       - name: Галерея скриншотов
         if: env.GALLERY == 'true'
@@ -138,6 +138,8 @@ jobs:
         working-directory: ios
         run: |
           [ -d build/tests.xcresult ] || exit 0
+          mkdir -p build/flow-attachments
+          xcrun xcresulttool export attachments --path build/tests.xcresult --output-path build/flow-attachments || true
           xcrun xcresulttool get test-results summary --path build/tests.xcresult > build/test-summary.json || true
           xcrun xcresulttool get test-results tests --path build/tests.xcresult > build/test-tree.json || true
           python3 -c "import json;d=json.load(open('build/test-summary.json'));print({k:d.get(k) for k in ['result','totalTestCount','passedTests','failedTests','skippedTests']})" || true
@@ -168,6 +170,7 @@ jobs:
           path: |
             ios/build/test-summary.json
             ios/build/test-tree.json
+            ios/build/flow-attachments
             ios/build.log
           retention-days: 14
 

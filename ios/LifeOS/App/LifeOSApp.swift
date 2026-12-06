@@ -163,6 +163,8 @@ struct LockView: View {
 
 struct MainTabs: View {
     @Environment(AppModel.self) private var model
+    /// Пока открыта клавиатура, нижняя панель скрыта: иначе она поднимается вместе с клавиатурой и закрывает поле ввода.
+    @State private var keyboardVisible = false
 
     var body: some View {
         @Bindable var model = model
@@ -172,7 +174,11 @@ struct MainTabs: View {
             NavigationStack { JournalView() }.tag(Tab.journal).toolbar(.hidden, for: .tabBar)
             NavigationStack { MoreView() }.tag(Tab.more).toolbar(.hidden, for: .tabBar)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { TabBar() }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if !keyboardVisible { TabBar() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardVisible = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardVisible = false }
         .overlay(alignment: .bottom) {
             if let t = model.toast {
                 Toast(text: t).padding(.bottom, 96).transition(.opacity)

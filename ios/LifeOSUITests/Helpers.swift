@@ -49,6 +49,9 @@ extension XCUIApplication {
             field.tap()
             if keyboards.firstMatch.waitForExistence(timeout: 3) { break }
         }
+        if !keyboards.firstMatch.exists {
+            print("UI-DUMP \(id):\n" + debugDescription.split(separator: "\n").prefix(120).joined(separator: "\n"))
+        }
         XCTAssertTrue(keyboards.firstMatch.exists, "клавиатура не появилась для \(id)", file: file, line: line)
         typeText(text)
     }
