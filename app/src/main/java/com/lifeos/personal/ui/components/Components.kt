@@ -79,8 +79,8 @@ fun LifeCard(
 }
 
 @Composable
-fun Overline(text: String, color: Color = LocalLifeColors.current.muted) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelSmall, color = color)
+fun Overline(text: String, color: Color = LocalLifeColors.current.muted, modifier: Modifier = Modifier) {
+    Text(text.uppercase(), style = MaterialTheme.typography.labelSmall, color = color, modifier = modifier)
 }
 
 @Composable
