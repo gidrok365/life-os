@@ -59,7 +59,7 @@ struct JournalView: View {
         }
         .screenBackground()
         .navigationTitle("Дневник")
-        .searchable(text: $query, prompt: "Поиск по дневнику")
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Поиск по дневнику")
         .confirmationDialog("Удалить запись?", isPresented: Binding(get: { confirmDelete != nil }, set: { if !$0 { confirmDelete = nil } }),
                             titleVisibility: .visible, presenting: confirmDelete) { e in
             Button("Удалить", role: .destructive) { model.write("Запись удалена") { try $0.deleteJournal(e.id) } }

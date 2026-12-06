@@ -187,10 +187,15 @@ struct ScaleSlider: View {
         .accessibilityHidden(true)
     }
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     private var header: some View {
-        HStack(alignment: .firstTextBaseline) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.xxs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+        return layout {
             Text(title).font(Typo.headline).foregroundStyle(Palette.text)
-            Spacer(minLength: Space.xs)
+            if !typeSize.isAccessibilitySize { Spacer(minLength: Space.xs) }
             Text(valueText)
                 .font(value == nil ? Typo.caption : Typo.metric)
                 .foregroundStyle(value == nil ? Palette.text2 : color)

@@ -188,7 +188,7 @@ struct MemoryView: View {
         }
         .screenBackground()
         .navigationTitle("Память")
-        .searchable(text: $query, prompt: "Поиск в памяти")
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Поиск в памяти")
         .toolbar { ToolbarItem(placement: .primaryAction) { Button { editing = MemoryItem(content: "") } label: { Image(systemName: "plus") }.accessibilityLabel("Новый факт") } }
         .sheet(item: $editing) { m in NavigationStack { MemoryEditor(item: m) } }
         .confirmationDialog("Удалить из памяти?", isPresented: Binding(get: { confirmDelete != nil }, set: { if !$0 { confirmDelete = nil } }), titleVisibility: .visible) {

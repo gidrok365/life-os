@@ -250,6 +250,8 @@ struct TabBar: View {
         }
         .padding(.horizontal, Space.xs)
         .padding(.top, Space.xs)
+        // Как у системной панели вкладок: размер ограничен, иначе на SE подписи обрезаются.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .background(Palette.surface.ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) { Rectangle().fill(Palette.hairline).frame(height: 1) }
     }
@@ -269,5 +271,6 @@ struct TabBar: View {
         .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? [.isSelected, .isButton] : .isButton)
         .accessibilityIdentifier("tab-\(title)")
+        .accessibilityShowsLargeContentViewer { Label(title, systemImage: icon) }
     }
 }

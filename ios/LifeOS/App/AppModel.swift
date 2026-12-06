@@ -60,6 +60,8 @@ final class AppModel {
             photos = PhotoStore(cipher: cipher)
             #if DEBUG
             TestSupport.applyLaunchArguments(self, store: s)
+            nowMin = Clock.nowMin()
+            planFromMin = nowMin
             #endif
             settings = try s.loadSettings()
             reload()

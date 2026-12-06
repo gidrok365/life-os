@@ -81,7 +81,7 @@ enum Motion {
 extension View {
     /// Фон экрана.
     func screenBackground() -> some View {
-        background(Palette.background.ignoresSafeArea()).keyboardDoneButton()
+        background(Palette.background.ignoresSafeArea()).keyboardDoneButton().modifier(AdaptiveTitle())
     }
 
     /// Кнопка «Готово» над клавиатурой: многострочные поля не закрывают клавиатуру по Return.
@@ -99,9 +99,22 @@ extension View {
 
     /// Фон для Form/List в стиле системы.
     func formStyle() -> some View {
-        scrollContentBackground(.hidden).background(Palette.background.ignoresSafeArea()).keyboardDoneButton()
+        scrollContentBackground(.hidden).background(Palette.background.ignoresSafeArea()).keyboardDoneButton().modifier(AdaptiveTitle())
     }
 
     /// Строка формы на поверхности.
     func formRow() -> some View { listRowBackground(Palette.surface) }
+}
+
+/// При размерах шрифта для доступности большой заголовок навигации обрезается («Восстановл…»),
+/// поэтому переключаемся на компактный.
+struct AdaptiveTitle: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var size
+    func body(content: Content) -> some View {
+        if size.isAccessibilitySize {
+            content.navigationBarTitleDisplayMode(.inline)
+        } else {
+            content
+        }
+    }
 }
