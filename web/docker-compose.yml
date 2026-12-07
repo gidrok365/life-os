@@ -1,0 +1,18 @@
+# Запуск: LIFEOS_DOMAIN=life.example.com docker compose up -d --build
+# Если на VPS уже работает свой Caddy — этот файл не нужен, см. README («Уже есть Caddy»).
+services:
+  lifeos:
+    build: .
+    restart: unless-stopped
+    environment:
+      LIFEOS_DOMAIN: ${LIFEOS_DOMAIN:?укажите домен в LIFEOS_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:

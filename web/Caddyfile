@@ -1,0 +1,29 @@
+# Домен задаётся переменной LIFEOS_DOMAIN (например life.example.com); A-запись домена должна смотреть на VPS.
+{$LIFEOS_DOMAIN} {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), geolocation=(), payment=()"
+		# Приложение ни к кому, кроме своего сервера, не обращается.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+		-Server
+	}
+
+	# страница, service worker и манифест — всегда свежие, чтобы обновления доходили до телефона
+	@fresh path / /index.html /sw.js /manifest.webmanifest
+	header @fresh Cache-Control "no-cache"
+	header /icons/* Cache-Control "public, max-age=604800"
+
+	# Необязательно: закрыть страницу паролем (данные и так только на телефоне).
+	# Хэш пароля: docker run --rm caddy:2-alpine caddy hash-password --plaintext 'ваш-пароль'
+	# basic_auth {
+	# 	me <хэш>
+	# }
+
+	file_server
+}

@@ -2,10 +2,15 @@
 <html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LIFE OS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0B0D12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LIFE OS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 /* VOICE: тихий, точный, личный — как хороший трекер сна, без мотивационных лозунгов.
    IDEA: приборная панель дня — одно большое кольцо готовности, под ним — только главное.
@@ -22,7 +27,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-#app{max-width:560px;margin:0 auto;padding:16px 18px 112px}
+#app{max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px 112px}
 h1{font-size:30px;line-height:1.1;margin:18px 0 4px;font-weight:800;letter-spacing:-.02em}
 h2{font-size:20px;margin:0 0 8px;font-weight:700}
 .mu{color:var(--mu);font-size:14px}.sm{font-size:13px}
@@ -40,7 +45,7 @@ h2{font-size:20px;margin:0 0 8px;font-weight:700}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .chip{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:9px 14px;cursor:pointer;min-height:40px}
 .chip.on{background:var(--sf2);border-color:var(--se);color:var(--se);font-weight:700}
-input[type=text],input[type=password],input[type=number],input[type=time],textarea,select{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px 14px;font-size:16px;margin:6px 0}
+input[type=text],input[type=password],input[type=number],input[type=time],input[type=date],textarea,select{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px 14px;font-size:16px;margin:6px 0}
 textarea{min-height:110px;resize:vertical}
 input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--se);outline-offset:1px}
 .sl{margin:10px 0 14px}.sl .row b{font-size:22px;color:var(--pr)}.sl b.unset{color:var(--mu)}
@@ -78,6 +83,22 @@ nav .mic svg{width:28px;height:28px;margin:0}
 .ring{position:relative;width:120px;height:120px;flex:none}.ring svg{width:120px;height:120px}
 .ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .ring b{font-size:34px;font-weight:800;line-height:1}.ring span{display:block;font-size:11px;color:var(--mu)}
+.cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.cycle button{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:8px 4px;min-height:56px;cursor:pointer;text-align:center;font-size:13px;line-height:1.25}
+.cycle button b{display:block;font-size:12px;color:var(--mu);font-weight:600}
+.cycle button.ok{border-color:var(--pr)}.cycle button.ok b{color:var(--pr)}
+.cycle button.now{background:var(--sf2);border-color:var(--se);border-width:2px}
+.why{font-size:13px;color:var(--mu);margin:2px 0 0}.why::before{content:'Почему: ';font-weight:700}
+.src{font-size:12px;color:var(--mu)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--sf2);color:var(--mu);margin-right:6px}
+.badge.wa{color:var(--wa)}.badge.pr{color:var(--pr)}.badge.se{color:var(--se)}
+.rv{border-top:1px solid var(--ln);padding:10px 0}.rv:first-of-type{border-top:0}
+.rv textarea{min-height:52px;margin:4px 0}
+.rv .row select{width:auto;flex:1;margin:0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 72px 40px;gap:6px;align-items:center}
+.mrow input{margin:3px 0}.mrow .x{background:none;border:0;color:var(--mu);font-size:20px;min-height:40px;cursor:pointer}
+.prog{height:6px;background:var(--ln);border-radius:3px;margin:4px 0 8px}.prog i{display:block;height:6px;background:var(--pr);border-radius:3px}
+table.ht{width:100%;border-collapse:collapse;font-size:13px}table.ht th,table.ht td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--ln)}table.ht th:first-child,table.ht td:first-child{text-align:left}
 </style>
 <div id="app"><p class="mu" style="margin-top:40vh;text-align:center">LIFE OS загружается…</p></div>
 <nav id="nav" hidden><div class="in">
@@ -102,15 +123,18 @@ const MON = ['января','февраля','марта','апреля','мая
 const DOW = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
 const pretty = s => { const [y, m, d] = s.split('-').map(Number); return d + ' ' + MON[m - 1] + ', ' + DOW[new Date(y, m - 1, d).getDay()]; };
 const short = s => s.slice(8, 10) + '.' + s.slice(5, 7);
-const newId = () => Date.now() * 100 + Math.floor(Math.random() * 100);
+let lastId = 0;
+const newId = () => (lastId = Math.max(Date.now() * 100 + Math.floor(Math.random() * 100), lastId + 10000));
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 const f1 = v => v == null ? '—' : (Math.round(v * 10) / 10).toString().replace('.', ',');
 let toastT;
 const toast = t => { let e = $('.toast'); if (!e) { e = document.createElement('div'); e.className = 'toast'; document.body.appendChild(e); } e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => e.hidden = true, 3200); };
 
 // ---------- хранилище ----------
+// На claude.ai — приватная база артефакта; на своём сервере (PWA) — только это устройство (localStorage).
+const hasClaude = () => !!(window.claude && window.claude.use);
 const S = { docs: {}, mode: 'loading', coll: null, q: {}, note: '', route: 'today', arg: null, stack: [], ui: {} };
-const FORMS = new Set(['morning','evening','task','jnew','quick','recovery','goal','mem','settings','assistant']);
+const FORMS = new Set(['morning','evening','task','jnew','quick','recovery','goal','mem','settings','assistant','health','mimport','review','memory']);
 const get = id => S.docs[id];
 const day = d => get('day-' + d) || {};
 const tasks = () => (get('tasks') || {}).items || [];
@@ -152,7 +176,8 @@ async function boot() {
   } else {
     clearTimeout(timer); S.mode = 'local';
     try { S.docs = JSON.parse(localStorage.getItem('lifeos') || '{}'); } catch (e) { S.docs = {}; }
-    S.note = 'Вы не вошли в claude.ai: данные сохраняются только в этом браузере.';
+    S.note = hasClaude() ? 'Вы не вошли в claude.ai: данные сохраняются только в этом браузере.' : '';
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
     render();
   }
 }
@@ -207,8 +232,8 @@ function recommendations(d) {
   return out.slice(0, 5);
 }
 
-function buildPlan(list, mode, st, en, lunch, now) {
-  const fct = MODES[mode].f;
+function buildPlan(list, mode, st, en, lunch, now, opt = {}) {
+  const fct = MODES[mode].f * (opt.factor || 1), why = {};
   const fixed = list.filter(t => !t.done && t.fixed && t.startMin != null).map(t => ({ s: t.startMin, e: t.startMin + Math.max(5, t.estimateMin), k: 'task', t: t.title, id: t.id })).sort((a, b) => a.s - b.s);
   const free = (c, e) => { let moved = true; while (moved) { moved = false; for (const f of fixed) if (c < f.e && c + e > f.s) { c = f.e; moved = true; } } return c; };
   const open = list.filter(t => !t.done && !(t.fixed && t.startMin != null)).slice().sort((a, b) => {
@@ -218,8 +243,11 @@ function buildPlan(list, mode, st, en, lunch, now) {
   const maxF = mode === 'GENTLE' ? 60 : 90, brk = mode === 'GENTLE' ? 15 : 10;
   let cur = Math.ceil(Math.max(st, now) / 5) * 5; const end = Math.max(en, cur);
   let lunchDone = cur > lunch + 60 || lunch < st || lunch > en;
-  const cap = Math.floor(Math.max(0, (end - cur) - (lunchDone ? 0 : 60)) * fct);
+  let cap = Math.floor(Math.max(0, (end - cur) - (lunchDone ? 0 : 60)) * fct);
+  if (opt.capMin != null && opt.capMin < cap) cap = opt.capMin;
   const blocks = fixed.slice(), over = []; let work = 0, focus = 0;
+  // в режиме минимума ограничиваются обычные задачи; ежедневные действия уже ужаты до короткого варианта
+  if (opt.maxTasks != null) { let n = 0; for (let i = 0; i < open.length; i++) { const t = open[i]; if (t.action && (t.actionMin || t.estimateMin <= 10)) continue; if (++n > opt.maxTasks) { open.splice(i--, 1); over.push(t); why[t.id] = 'посильный минимум: сегодня только ' + opt.maxTasks + ' главные задачи'; } } }
   while (open.length) {
     let t = open[0]; const e0 = Math.max(5, t.estimateMin);
     if (!lunchDone && cur + e0 > lunch) {
@@ -228,12 +256,12 @@ function buildPlan(list, mode, st, en, lunch, now) {
     }
     const e = Math.max(5, t.estimateMin); open.splice(open.indexOf(t), 1);
     const nc = free(cur, e); if (nc !== cur) { cur = nc; focus = 0; }
-    if (work + e > cap || cur + e > end) { over.push(t); continue; }
+    if (work + e > cap || cur + e > end) { over.push(t); why[t.id] = cur + e > end ? 'не успевается до конца дня (' + hm(end) + ')' : 'не помещается в ёмкость дня — ' + hmDur(cap); continue; }
     if (focus > 0 && focus + e > maxF) { blocks.push({ s: cur, e: cur + brk, k: 'br', t: 'Перерыв' }); cur += brk; focus = 0; }
     blocks.push({ s: cur, e: cur + e, k: 'task', t: t.title, id: t.id }); cur += e; work += e; focus += e;
   }
   blocks.sort((a, b) => a.s - b.s);
-  return { blocks, over, cap, work };
+  return { blocks, over, cap, work, why };
 }
 
 function pearson(x, y) {
@@ -290,7 +318,270 @@ function localReply(q) {
   if (/как я|состояни|самочувств|готовност/.test(t)) return s == null ? 'Сегодняшних данных пока нет. Пройдите утренний опрос.' : 'Индекс готовности: ' + s + '/100 — ' + label(s).toLowerCase() + '. ' + m.h;
   if (/закономер|паттерн|анализ/.test(t)) { const p = patterns(); return p.length ? p.map(x => '• ' + x).join('\n') : 'Для закономерностей нужно хотя бы 7 дней опросов.'; }
   if (/совет|рекоменд|помоги/.test(t)) return recommendations(d).map(x => '• ' + x).join('\n');
-  return 'Локальный режим: спросите «план на сегодня», «как я», «закономерности», «совет». Чтобы сохранить факт о себе, начните со слова «запомни».';
+  if (/цел|недел|прогресс/.test(t)) { const gs = goals().filter(g => !g.archived); return gs.length ? gs.map(g => '• ' + g.title + ((g.weekly || []).length ? ': ' + g.weekly.map(w => w.title.toLowerCase() + ' ' + weekProgress(g, w, today()) + '/' + w.target).join(', ') : '')).join('\n') : 'Целей пока нет. «Цели» → «Предложить по направлениям».'; }
+  if (/сон|пульс|шаг|здоров/.test(t)) { const a = adjustFor(today()); return a.reasons.length ? a.reasons.map(x => '• ' + x).join('\n') : 'По сну и пульсу ограничений нет.'; }
+  return 'Локальный режим: спросите «план на сегодня», «как я», «цели», «сон», «закономерности», «совет». Чтобы сохранить факт о себе, начните со слова «запомни».';
+}
+
+// ---------- здоровье: ручной ввод и импорт (Apple Health в PWA напрямую не читается) ----------
+const HSRC = { manual: 'введено вручную', 'apple-export': 'экспорт Apple Health', csv: 'импорт из «Команд» / CSV', native: 'приложение iOS (HealthKit)' };
+const HKEYS = [['sleepHours', 'Сон', 'ч'], ['steps', 'Шаги', ''], ['workoutMin', 'Тренировки', 'мин'], ['hrAvg', 'Пульс средний', 'уд/мин'], ['restingHr', 'Пульс в покое', 'уд/мин']];
+const health = () => get('health') || { days: {}, syncs: [] };
+const hday = d => (health().days || {})[d] || null;
+const stamp = ms => { const t = new Date(ms); return short(ds(t)) + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()); };
+const fmtH = (k, v) => v == null ? '—' : k === 'steps' ? Math.round(v).toLocaleString('ru-RU') : k === 'sleepHours' ? f1(v) : String(Math.round(v));
+const hmDur = m => (m >= 60 ? Math.floor(m / 60) + ' ч ' : '') + (m % 60 ? (m % 60) + ' мин' : m >= 60 ? '' : '0 мин');
+
+// rows: { 'YYYY-MM-DD': { sleepHours, steps, workoutMin, hrAvg, restingHr, workouts } }
+// Импорт не перезаписывает значения, которые вы ввели вручную.
+function putHealth(rows, source, note) {
+  const h = JSON.parse(JSON.stringify(health())); h.days = h.days || {}; h.syncs = h.syncs || [];
+  const at = Date.now(); let n = 0, kept = 0;
+  Object.entries(rows).forEach(([d, r]) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+    const cur = h.days[d] || {}; cur.src = cur.src || {}; cur.at = cur.at || {};
+    HKEYS.forEach(([k]) => {
+      const v = r[k]; if (v == null || v === '' || !isFinite(v)) return;
+      if (source !== 'manual' && cur.src[k] === 'manual') { kept++; return; }
+      cur[k] = Math.round(Number(v) * 10) / 10; cur.src[k] = source; cur.at[k] = at; n++;
+    });
+    if (r.workouts && source !== 'manual') cur.workouts = r.workouts;
+    h.days[d] = cur;
+  });
+  h.syncs = [{ source, at, days: Object.keys(rows).length, values: n, kept, note: note || '' }].concat(h.syncs).slice(0, 20);
+  put('health', h); return { n, kept };
+}
+function clearHealthValue(d, k) { const h = JSON.parse(JSON.stringify(health())); const x = (h.days || {})[d]; if (!x) return; delete x[k]; delete (x.src || {})[k]; delete (x.at || {})[k]; put('health', h); }
+
+// CSV / текст из «Команд»: дата;сон;шаги;тренировки;пульс;покой (заголовок по-русски или по-английски), либо JSON-массив.
+function parseHealthText(text) {
+  text = (text || '').trim(); const rows = {};
+  if (!text) return rows;
+  if (/^[\[{]/.test(text)) {
+    let j = JSON.parse(text); if (!Array.isArray(j)) j = j.days ? Object.entries(j.days).map(([date, v]) => Object.assign({ date }, v)) : [j];
+    j.forEach(x => { const d = normDate(x.date); if (d) rows[d] = { sleepHours: num(x.sleepHours ?? x.sleep), steps: num(x.steps), workoutMin: num(x.workoutMin ?? x.workout), hrAvg: num(x.hrAvg ?? x.hr ?? x.heartRate), restingHr: num(x.restingHr ?? x.resting ?? x.restingHeartRate) }; });
+    return rows;
+  }
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const sep = lines[0].includes(';') ? ';' : lines[0].includes('\t') ? '\t' : ',';
+  const ALIAS = { date: /^(дата|date|день|day)/i, sleepHours: /^(сон|sleep)/i, steps: /^(шаг|steps)/i, workoutMin: /^(трениров|workout|exercise)/i, restingHr: /^(покой|пульс в покое|resting|rhr)/i, hrAvg: /^(пульс|hr|heart)/i };
+  let cols = ['date', 'sleepHours', 'steps', 'workoutMin', 'hrAvg', 'restingHr'], start = 0;
+  const head = lines[0].split(sep).map(x => x.trim());
+  if (!normDate(head[0])) { cols = head.map(hd => Object.keys(ALIAS).find(k => ALIAS[k].test(hd)) || null); start = 1; }
+  for (const l of lines.slice(start)) {
+    const p = l.split(sep).map(x => x.trim()); const r = {}; let d = null;
+    cols.forEach((c, i) => { if (!c) return; if (c === 'date') d = normDate(p[i]); else r[c] = num(p[i]); });
+    if (d) rows[d] = r;
+  }
+  return rows;
+}
+const num = v => { if (v == null || v === '') return null; const n = parseFloat(String(v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : null; };
+function normDate(v) {
+  v = String(v || '').trim(); let m;
+  if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v))) return m[1] + '-' + m[2] + '-' + m[3];
+  if ((m = /^(\d{1,2})[./](\d{1,2})[./](\d{4})/.exec(v))) return m[3] + '-' + pad(m[2]) + '-' + pad(m[1]);
+  return null;
+}
+
+// Экспорт Apple Health (Здоровье → профиль → «Экспортировать все медданные»): export.zip или export.xml.
+// Файл читается потоком прямо на телефоне, наружу ничего не уходит.
+const hkTime = s => Date.parse(s.slice(0, 10) + 'T' + s.slice(11, 19) + (s.length >= 25 ? s.slice(20, 23) + ':' + s.slice(23, 25) : ''));
+async function zipEntryStream(file, re) {
+  const tailLen = Math.min(file.size, 65557), tail = new Uint8Array(await file.slice(file.size - tailLen).arrayBuffer());
+  const tv = new DataView(tail.buffer); let e = tail.length - 22; while (e >= 0 && tv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('это не ZIP-архив');
+  const cdSize = tv.getUint32(e + 12, true), cdOff = tv.getUint32(e + 16, true);
+  if (cdOff === 0xFFFFFFFF || cdSize === 0xFFFFFFFF) throw new Error('архив больше 4 ГБ — распакуйте его в «Файлах» и выберите export.xml');
+  const cd = new Uint8Array(await file.slice(cdOff, cdOff + cdSize).arrayBuffer()), v = new DataView(cd.buffer);
+  for (let p = 0; p + 46 <= cd.length;) {
+    if (v.getUint32(p, true) !== 0x02014b50) break;
+    const method = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), lo = v.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(cd.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+    if (!re.test(name)) continue;
+    if (csize === 0xFFFFFFFF || lo === 0xFFFFFFFF) throw new Error('файл в архиве больше 4 ГБ — распакуйте архив в «Файлах» и выберите export.xml');
+    const lh = new DataView(await file.slice(lo, lo + 30).arrayBuffer()), start = lo + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+    const st = file.slice(start, start + csize).stream();
+    return method === 0 ? st : st.pipeThrough(new DecompressionStream('deflate-raw'));
+  }
+  throw new Error('в архиве нет export.xml');
+}
+function hkAcc() { return { steps: {}, hr: {}, rhr: {}, sleep: {}, wo: {}, records: 0 }; }
+const HK_SLEEP_ASLEEP = /Asleep/;
+function hkScan(chunk, acc, since) {
+  const re = /<(Record|Workout)\s([^>]*)>/g; let m;
+  while ((m = re.exec(chunk))) {
+    const a = m[2], at = k => { const i = a.indexOf(k + '="'); if (i < 0) return null; const j = a.indexOf('"', i + k.length + 2); return a.slice(i + k.length + 2, j); };
+    const sd = at('startDate'); if (!sd || sd.slice(0, 10) < since) continue;
+    if (m[1] === 'Workout') {
+      const dur = parseFloat(at('duration')), unit = at('durationUnit') || 'min', d = sd.slice(0, 10);
+      const min = unit === 'min' ? dur : unit === 's' || unit === 'sec' ? dur / 60 : unit === 'hr' || unit === 'h' ? dur * 60 : dur;
+      if (isFinite(min)) (acc.wo[d] = acc.wo[d] || []).push({ type: (at('workoutActivityType') || '').replace('HKWorkoutActivityType', ''), min: Math.round(min) });
+      acc.records++; continue;
+    }
+    const type = at('type'); if (!type) continue;
+    if (type === 'HKQuantityTypeIdentifierStepCount') { const d = sd.slice(0, 10), src = at('sourceName') || '?', o = acc.steps[d] = acc.steps[d] || {}; o[src] = (o[src] || 0) + (parseFloat(at('value')) || 0); acc.records++; }
+    else if (type === 'HKQuantityTypeIdentifierHeartRate') { const d = sd.slice(0, 10), o = acc.hr[d] = acc.hr[d] || [0, 0]; const x = parseFloat(at('value')); if (isFinite(x)) { o[0] += x; o[1]++; acc.records++; } }
+    else if (type === 'HKQuantityTypeIdentifierRestingHeartRate') { const d = sd.slice(0, 10), o = acc.rhr[d] = acc.rhr[d] || [0, 0]; const x = parseFloat(at('value')); if (isFinite(x)) { o[0] += x; o[1]++; acc.records++; } }
+    else if (type === 'HKCategoryTypeIdentifierSleepAnalysis' && HK_SLEEP_ASLEEP.test(at('value') || '')) {
+      const s = hkTime(sd), e = hkTime(at('endDate') || ''); if (!isFinite(s) || !isFinite(e) || e <= s) continue;
+      const d = ds(new Date(e + 6 * 3600e3)); // ночь относится к дню пробуждения
+      const src = at('sourceName') || '?', o = acc.sleep[d] = acc.sleep[d] || {}; (o[src] = o[src] || []).push([s, e]); acc.records++;
+    }
+  }
+}
+function hkFinish(acc) {
+  const rows = {}, R = d => rows[d] = rows[d] || {};
+  // шаги пишут и iPhone, и часы — берём источник с наибольшей суммой, а не складываем (иначе двойной счёт)
+  Object.entries(acc.steps).forEach(([d, o]) => { R(d).steps = Math.max(...Object.values(o)); });
+  Object.entries(acc.hr).forEach(([d, [s, n]]) => { if (n) R(d).hrAvg = s / n; });
+  Object.entries(acc.rhr).forEach(([d, [s, n]]) => { if (n) R(d).restingHr = s / n; });
+  Object.entries(acc.sleep).forEach(([d, o]) => {
+    const tot = Object.values(o).map(iv => { iv.sort((a, b) => a[0] - b[0]); let sum = 0, cs = null, ce = null; iv.forEach(([s, e]) => { if (ce == null || s > ce) { if (ce != null) sum += ce - cs; cs = s; ce = e; } else ce = Math.max(ce, e); }); if (ce != null) sum += ce - cs; return sum; });
+    R(d).sleepHours = Math.max(...tot) / 3600e3;
+  });
+  Object.entries(acc.wo).forEach(([d, w]) => { R(d).workouts = w; R(d).workoutMin = w.reduce((a, x) => a + x.min, 0); });
+  return rows;
+}
+async function parseAppleHealthFile(file, since, onProgress) {
+  const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+  const stream = head[0] === 0x50 && head[1] === 0x4B ? await zipEntryStream(file, /(^|\/)export\.xml$/) : file.stream();
+  const rd = stream.pipeThrough(new TextDecoderStream()).getReader(), acc = hkAcc();
+  let buf = '', read = 0, last = 0;
+  for (;;) {
+    const { value, done } = await rd.read(); if (done) break;
+    buf += value; read += value.length;
+    const cut = buf.lastIndexOf('>'); if (cut < 0) continue;
+    hkScan(buf.slice(0, cut + 1), acc, since); buf = buf.slice(cut + 1);
+    if (onProgress && read - last > 4e6) { last = read; onProgress(read); }
+  }
+  hkScan(buf, acc, since);
+  return { rows: hkFinish(acc), records: acc.records };
+}
+
+// ---------- состояние дня с учётом здоровья, вчерашних итогов и свободного времени ----------
+function restBaseline(d) { const v = []; for (let i = 1; i <= 14; i++) { const x = hday(addD(d, -i)); if (x && x.restingHr != null) v.push(x.restingHr); } return v.length >= 5 ? avg(v) : null; }
+function yesterdayResult(d) {
+  const y = addD(d, -1), r = day(y).results; if (r) return r;
+  const yt = tasks().filter(t => t.date === y); return yt.length ? { planned: yt.length, done: yt.filter(t => t.done).length } : null;
+}
+function adjustFor(d) {
+  const st = settings(), ck = day(d).checkin || null, h = hday(d), c = Object.assign({}, ck || {}), R = [];
+  let sleepSrc = c.sleepHours != null ? 'утренний опрос' : null;
+  if (c.sleepHours == null && h && h.sleepHours != null) { c.sleepHours = h.sleepHours; sleepSrc = HSRC[(h.src || {}).sleepHours] || 'Здоровье'; }
+  const s = readiness(ck || (h && h.sleepHours != null) ? c : null);
+  let mode = modeOf(s), factor = 1, maxTasks = null, minimum = false;
+  if (c.sleepHours != null && c.sleepHours < 6) { minimum = true; R.push(`Сон ${f1(c.sleepHours)} ч (${sleepSrc}) — меньше 6 ч, поэтому посильный минимум: до 3 задач, ежедневные действия в коротком варианте.`); }
+  else if (c.sleepQuality != null && c.sleepQuality <= 4) { minimum = true; R.push(`Качество сна ${c.sleepQuality}/10 — посильный минимум: до 3 задач, короткие варианты действий.`); }
+  const base = restBaseline(d);
+  if (h && h.restingHr != null && base != null && h.restingHr >= base + 5) { minimum = true; R.push(`Пульс в покое ${Math.round(h.restingHr)} при обычных ${Math.round(base)} (${HSRC[(h.src || {}).restingHr] || 'Здоровье'}) — организм не восстановился, нагрузка снижена.`); }
+  if (s != null && s < 50 && !minimum) { minimum = true; R.push(`Готовность ${s}/100 — бережный режим, до 3 задач.`); }
+  if (minimum) { mode = 'GENTLE'; maxTasks = 3; }
+  const yr = yesterdayResult(d);
+  if (yr && yr.planned >= 3 && yr.done / yr.planned < 0.5) { factor = 0.85; R.push(`Вчера выполнено ${yr.done} из ${yr.planned} — ёмкость сегодня на 15% меньше, чтобы план был выполнимым.`); }
+  else if (yr && yr.planned && yr.done === yr.planned) R.push(`Вчера выполнено всё (${yr.done} из ${yr.planned}) — нагрузка прежняя.`);
+  const avail = ck && ck.availableMin != null ? ck.availableMin : null;
+  if (avail != null) R.push(`Вы указали ${hmDur(avail)} свободного времени — задачи сверх этого не планируются.`);
+  if (st.recoveryEnabled) { const rec = day(d).recovery || {}; if (rec.craving >= 7) R.push('Тяга сильная — в плане меньше нагрузки вечером; держите наготове прогулку или звонок близкому.'); }
+  if (s == null) R.push('Нет данных о сне и состоянии — план по средним значениям. Пройдите утренний опрос или добавьте сон в «Здоровье».');
+  return { s, mode, factor, maxTasks, minimum, avail, reasons: R, c, h, sleepSrc };
+}
+function logPlan(d, text) { const cur = day(d).planLog || []; setDay(d, { planLog: cur.concat([{ at: Date.now(), text }]).slice(-30) }); }
+
+// ---------- цели: показатель, недельные цели, ежедневные действия ----------
+const AUTO = { manual: 'вручную', tasks: 'выполненные задачи цели', sleep7: 'ночи со сном ≥ 7 ч', workouts: 'дни с тренировкой', steps: 'средние шаги в день', clean: 'дни без срыва', morning: 'утренние опросы', evening: 'вечерние отметки' };
+const weekStart = d => { const [y, m, dd] = d.split('-').map(Number), w = new Date(y, m - 1, dd).getDay(); return addD(d, -((w + 6) % 7)); };
+function weekProgress(g, w, d) {
+  const ws = weekStart(d), dd = []; for (let x = ws; x <= d; x = addD(x, 1)) dd.push(x);
+  const sleepOf = x => { const c = (day(x).checkin || {}).sleepHours; return c != null ? c : (hday(x) || {}).sleepHours; };
+  switch (w.auto) {
+    case 'tasks': return tasks().filter(t => t.goalId === g.id && t.done && t.date >= ws && t.date <= d).length;
+    case 'sleep7': return dd.filter(x => (sleepOf(x) ?? 0) >= 7).length;
+    case 'workouts': return dd.filter(x => ((hday(x) || {}).workoutMin || 0) > 0 || tasks().some(t => t.date === x && t.done && t.goalId === g.id && /трениров|зал|бег|плав/i.test(t.title))).length;
+    case 'steps': { const v = dd.map(x => (hday(x) || {}).steps).filter(v => v != null); return v.length ? Math.round(avg(v)) : 0; }
+    case 'clean': { const rs = dd.map(x => day(x).recovery).filter(Boolean); return rs.filter(r => !r.lapse).length; }
+    case 'morning': return dd.filter(x => (day(x).checkin || {}).morningDone).length;
+    case 'evening': return dd.filter(x => (day(x).checkin || {}).eveningDone).length;
+    default: return ((g.weekLog || {})[ws] || {})[w.id] || 0;
+  }
+}
+// Создаёт задачи сегодняшнего дня из ежедневных действий целей; при плохом состоянии — короткие варианты.
+function syncGoalActions(d) {
+  const adj = adjustFor(d), changes = []; let items = tasks().slice();
+  goals().filter(g => !g.archived).forEach(g => (g.daily || []).forEach(a => {
+    if (!a.title) return;
+    const key = g.id + ':' + a.id, useMin = !!(adj.minimum && a.min), title = useMin ? a.min : a.title;
+    const est = useMin ? (a.minEst || Math.max(5, Math.round((a.est || 30) / 15) * 5)) : (a.est || 30);
+    const why = useMin ? 'короткий вариант: ' + adj.reasons[0].split(' — ')[0].toLowerCase() : 'ежедневное действие цели «' + g.title + '»';
+    const ex = items.find(t => t.date === d && t.action === key);
+    if (!ex) { items.push({ id: newId() + items.length, title, notes: '', date: d, priority: a.main ? 3 : 2, estimateMin: est, energy: a.energy || 2, startMin: null, done: false, goalId: g.id, action: key, actionMin: useMin, why, createdAt: Date.now(), completedAt: null }); changes.push(`Добавлено «${title}» — ${why}.`); }
+    else if (!ex.done && !ex.userEdited && !!ex.actionMin !== useMin) { items = items.map(t => t === ex ? Object.assign({}, t, { title, estimateMin: est, actionMin: useMin, why }) : t); changes.push(`«${ex.title}» → «${title}»: ${useMin ? why : 'состояние позволяет полный вариант'}.`); }
+  }));
+  if (changes.length) { setTasks(items); changes.forEach(c => logPlan(d, c)); }
+  return changes;
+}
+// Направления из вашего запроса — только как предложения на проверку, с числами, которые вы можете поменять.
+function directionProposals() {
+  const W = (title, target, auto) => ({ id: newId() + Math.floor(Math.random() * 1e3), title, target, auto }), D = (title, min, est, main) => ({ id: newId() + Math.floor(Math.random() * 1e3), title, min, est, main: !!main });
+  return [
+    { kind: 'goal', text: 'Доход от 20 000 € в месяц', why: 'из вашего запроса', tpl: { horizon: 'YEAR', description: '≈ 4 650 € в неделю. Обновляйте показатель вечером, когда приходят деньги.', metric: { name: 'Доход в этом месяце', unit: '€', target: 20000, current: null }, weekly: [W('Обновить доход за неделю', 1, 'manual')], daily: [] } },
+    { kind: 'goal', text: 'GIDROK: развитие и продажи', why: 'из вашего запроса', tpl: { horizon: 'QUARTER', description: 'Продажи — главный рычаг дохода. Числа — стартовые, поправьте под свою воронку.', metric: { name: 'Сделок закрыто в этом месяце', unit: 'шт', target: null, current: null }, weekly: [W('Касаний с потенциальными клиентами', 20, 'manual'), W('Коммерческих предложений', 5, 'manual'), W('Созвонов и встреч', 3, 'manual')], daily: [D('4 касания с потенциальными клиентами', '1 касание с клиентом', 60, true), D('Обновить воронку продаж GIDROK', '', 10)] } },
+    { kind: 'goal', text: 'Сон и физическая форма', why: 'из вашего запроса', tpl: { horizon: 'QUARTER', description: 'Сон, шаги и тренировки берутся из раздела «Здоровье» (импорт Apple Health или ручной ввод).', metric: null, weekly: [W('Ночей со сном ≥ 7 ч', 5, 'sleep7'), W('Тренировок', 3, 'workouts'), W('Шагов в день в среднем', 8000, 'steps')], daily: [D('Тренировка или быстрая прогулка 45 мин', 'Прогулка 15 мин', 45), D('Отбой до 23:30, экран убрать за 30 мин', '', 5)] } },
+    { kind: 'goal', text: 'Без каннабиса', why: 'из вашего запроса', sensitive: true, recovery: 'Каннабис', tpl: { horizon: 'QUARTER', description: 'Первые 1–2 недели после отказа нередко хуже сон и выше раздражительность — план в эти дни будет бережнее. При тяжёлом состоянии — врач.', metric: null, weekly: [W('Дней без употребления', 7, 'clean')], daily: [D('Вечером отметить тягу и триггеры', '', 5)] } },
+    { kind: 'goal', text: 'Устойчивый режим дня', why: 'из вашего запроса', tpl: { horizon: 'MONTH', description: 'Цикл: утренний план → задачи → вечерняя отметка → поправка завтра.', metric: null, weekly: [W('Утренних опросов', 6, 'morning'), W('Вечерних отметок', 6, 'evening')], daily: [] } },
+  ];
+}
+
+// ---------- извлечение из файла памяти: только предложения, вы проверяете каждый пункт ----------
+const MONTHS_RE = 'январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр';
+function factDate(t) {
+  let m;
+  if ((m = /(\d{4})-(\d{2})-(\d{2})/.exec(t))) return m[1] + '-' + m[2] + '-' + m[3];
+  if ((m = /(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(t))) return m[3] + '-' + pad(m[2]) + '-' + pad(m[1]);
+  if ((m = new RegExp('(' + MONTHS_RE + ')\\S*\\s+(20\\d\\d)', 'i').exec(t))) { const i = MONTHS_RE.split('|').findIndex(x => new RegExp('^' + x, 'i').test(m[1])); return m[2] + '-' + pad(i + 1) + '-01'; }
+  if ((m = /(?:^|[\s(])(?:в|с|до|на)\s+(20\d\d)\s*(?:г\.?|год)/i.exec(t))) return m[1] + '-06-30';
+  return null;
+}
+function classifyFact(t) {
+  const l = t.toLowerCase();
+  if (/(не могу|нельзя|не ем|не пью|аллерги|ограничен|не раньше|не позже|не работаю|только по|травм|противопоказ|врач запрет|нет времени|не больше)/.test(l)) return 'constraint';
+  if (/(цел[ьи]|хочу|планирую|стремлюсь|мечта|достичь|заработ|доход|выручк|€|евро|\$|запустить|вырасти|увеличить|к концу)/.test(l)) return 'goal';
+  if (/(каждый день|ежедневно|по утрам|по вечерам|привычк|обычно|регулярно|раз в неделю|ложусь|встаю|просыпаюсь|тренируюсь|бегаю|медитир|курю|употребля)/.test(l)) return 'habit';
+  return 'fact';
+}
+function extractMemory(raw) {
+  raw = (raw || '').replace(/\r/g, ''); let parts = [];
+  try {
+    const j = JSON.parse(raw), arr = Array.isArray(j) ? j : j.memories || j.items || j.facts || [];
+    if (Array.isArray(arr) && arr.length) parts = arr.map(x => typeof x === 'string' ? { text: x } : { text: x.content || x.text || x.memory || x.value || '', date: (x.updated_at || x.updatedAt || x.created_at || x.createdAt || x.date || '') + '' });
+  } catch (e) {}
+  if (!parts.length) parts = raw.split(/\n+/).flatMap(l => l.replace(/^\s*(?:[-*•–]|\d+[.)])\s*/, '').split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z])/)).map(text => ({ text }));
+  const seen = new Set(), out = []; let chess = 0;
+  parts.forEach(p => {
+    let t = (p.text || '').trim().replace(/\s+/g, ' '); if (t.length < 6 || /^#+\s/.test(t)) return;
+    if (/шахмат|chess/i.test(t)) { chess++; return; }
+    const key = t.toLowerCase(); if (seen.has(key)) return; seen.add(key);
+    const date = normDate(p.date) || (typeof p.date === 'string' && /^\d{10,13}$/.test(p.date) ? ds(new Date(Number(p.date) * (p.date.length === 10 ? 1000 : 1))) : null) || factDate(t);
+    const ageDays = date ? Math.round((Date.parse(today()) - Date.parse(date)) / 864e5) : null;
+    const stale = ageDays != null && ageDays > 180 ? `сведения от ${short(date)}.${date.slice(0, 4)} — старше полугода` : /(раньше|когда-то|был[аио]?\s|бросил|в прошлом|давно)/i.test(t) ? 'похоже на прошлое' : '';
+    out.push({ id: newId() + out.length, kind: classifyFact(t), text: t, date, stale, sensitive: /(каннаб|марихуан|трав[ауы]\b|алког|здоров|диагноз|лекарств|терап|депресс|тревожн)/i.test(t), accept: !stale });
+  });
+  return { items: out, chess };
+}
+const KIND = { goal: 'Цель', habit: 'Привычка', constraint: 'Ограничение', fact: 'Факт' };
+function applyReview(items) {
+  let gs = goals().slice(), mem = memory().slice(), st = {}; let ng = 0, nm = 0;
+  items.forEach(x => {
+    const text = (x.text || '').trim(); if (!x.accept || !text) return;
+    if (x.kind === 'goal') {
+      const t = x.tpl || {};
+      gs.push({ id: newId() + ng, title: text, description: t.description || (x.why === 'из вашего запроса' ? '' : 'Из файла памяти' + (x.date ? ', ' + short(x.date) + '.' + x.date.slice(0, 4) : '')), horizon: t.horizon || 'MONTH', progress: 0, archived: false, targetDate: null, createdAt: Date.now(), metric: t.metric || null, weekly: t.weekly || [], daily: t.daily || [], weekLog: {}, sensitive: !!x.sensitive });
+      ng++; if (x.recovery) st = { recoveryEnabled: true, recoveryLabel: x.recovery, recoveryStart: settings().recoveryStart || today() };
+    } else {
+      mem.push({ id: newId() + 1000 + nm, category: { habit: 'HABIT', constraint: 'CONSTRAINT', fact: 'FACT' }[x.kind] || 'FACT', content: text, source: 'IMPORT', sensitive: !!x.sensitive, pinned: x.kind !== 'fact', date: x.date || null, createdAt: Date.now(), updatedAt: Date.now() }); nm++;
+    }
+  });
+  if (ng) put('goals', { items: gs }); if (nm) put('memory', { items: mem }); if (Object.keys(st).length) setSettings(st);
+  return { ng, nm };
 }
 
 // ---------- ИИ (Claude через аккаунт claude.ai) ----------
@@ -330,59 +621,88 @@ const val = id => (document.getElementById(id) || {}).value || '';
 // ---------- экраны ----------
 const V = {};
 V.today = () => {
-  const st = settings(), d = day(today()), c = d.checkin, s = readiness(c), m = MODES[modeOf(s)], n = nowMin();
-  const tt = tasks().filter(t => t.date === today()), open = tt.filter(t => !t.done).sort((a, b) => (a.startMin ?? 9999) - (b.startMin ?? 9999) || b.priority - a.priority);
+  const st = settings(), dt = today(), d = day(dt), c = d.checkin, adj = adjustFor(dt), s = adj.s, m = MODES[adj.mode], n = nowMin(), h = adj.h;
+  const tt = tasks().filter(t => t.date === dt), open = tt.filter(t => !t.done).sort((a, b) => (a.startMin ?? 9999) - (b.startMin ?? 9999) || b.priority - a.priority);
   const greet = n < 240 || n >= 1380 ? 'Доброй ночи' : n < 720 ? 'Доброе утро' : n < 1020 ? 'Добрый день' : 'Добрый вечер';
   const C = 2 * Math.PI * 50, frac = (s ?? 0) / 100 * 0.83;
   const recs = d.recs && d.recs.length ? d.recs : recommendations(d).map(t => ({ text: t, source: 'LOCAL' }));
   const al = safetySym((d.recovery || {}).symptoms || []) || safetyText(c && c.morningIntention);
-  return `<h1>${greet}${st.name ? ', ' + esc(st.name) : ''}</h1><div class="mu">${pretty(today())}</div>${alertHtml(al)}
+  const md = !!(c && c.morningDone), ed = !!(c && c.eveningDone), tmN = tasks().filter(t => t.date === addD(dt, 1)).length;
+  const stage = !md ? 0 : ed ? 3 : n >= 1080 || (tt.length && !open.length) ? 2 : 1;
+  const cyc = [['Утро', md ? 'план готов' : 'опрос', 'morning', md], ['Задачи', tt.filter(t => t.done).length + ' из ' + tt.length, 'plan', tt.length && !open.length], ['Вечер', ed ? 'отмечено' : 'итоги', 'evening', ed], ['Завтра', tmN ? tmN + ' задач' : 'поправка', 'plan', ed && tmN > 0]];
+  const hs = h ? HKEYS.filter(([k]) => h[k] != null) : [];
+  const lastSync = (health().syncs || [])[0];
+  return `<h1>${greet}${st.name ? ', ' + esc(st.name) : ''}</h1><div class="mu">${pretty(dt)}</div>${alertHtml(al)}
+  <div class="cycle" aria-label="Цикл дня">${cyc.map(([t, sub, go, ok], i) => `<button class="${ok ? 'ok' : ''} ${i === stage ? 'now' : ''}" data-go="${go}"${go === 'plan' && i === 3 ? ' data-k="tomorrow"' : ''}>${ok ? '✓ ' : ''}${t}<b>${sub}</b></button>`).join('')}</div>
   <div class="card"><div class="row"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--ln)" stroke-width="10" stroke-dasharray="${C * .83} ${C}" transform="rotate(120 60 60)" stroke-linecap="round"/>${s != null ? `<circle cx="60" cy="60" r="50" fill="none" stroke="${s >= 75 ? 'var(--pr)' : s >= 50 ? 'var(--se)' : 'var(--wa)'}" stroke-width="10" stroke-dasharray="${C * frac} ${C}" transform="rotate(120 60 60)" stroke-linecap="round"/>` : ''}</svg><div><div><b>${s ?? '—'}</b><span>готовность</span></div></div></div>
-  <div class="grow"><div class="lab">СОСТОЯНИЕ</div><h2>${label(s)}</h2><div style="color:var(--se)">${m.t}</div></div></div><p class="mu" style="margin:10px 0 0">${s == null ? 'Пройдите утренний опрос — план подстроится под ваше состояние.' : m.h}</p></div>
-  ${!c || !c.morningDone ? '<button class="btn" data-go="morning">Утренний опрос · 1 минута</button>' : n >= 1080 && !c.eveningDone ? '<button class="btn" data-go="evening">Вечерний отчёт</button>' : ''}
-  <div class="grid3"><div class="tile"><span class="mu sm">Сон</span><b>${c && c.sleepHours != null ? f1(c.sleepHours) + ' ч' : '—'}</b></div><div class="tile"><span class="mu sm">Энергия</span><b style="color:var(--pr)">${c?.energy ?? '—'}</b></div><div class="tile"><span class="mu sm">Настроение</span><b style="color:var(--se)">${c?.mood ?? '—'}</b></div></div>
+  <div class="grow"><div class="lab">СОСТОЯНИЕ</div><h2>${label(s)}</h2><div style="color:var(--se)">${adj.minimum ? 'Посильный минимум' : m.t}</div></div></div><p class="mu" style="margin:10px 0 0">${s == null ? 'Пройдите утренний опрос — план подстроится под ваше состояние.' : adj.minimum ? adj.reasons[0] : m.h}</p></div>
+  ${!md ? '<button class="btn" data-go="morning">Утренний опрос · 1 минута</button>' : n >= 1080 && !ed ? '<button class="btn" data-go="evening">Вечерняя отметка</button>' : ''}
+  <div class="grid3"><div class="tile"><span class="mu sm">Сон</span><b>${adj.c.sleepHours != null ? f1(adj.c.sleepHours) + ' ч' : '—'}</b></div><div class="tile"><span class="mu sm">Энергия</span><b style="color:var(--pr)">${c?.energy ?? '—'}</b></div><div class="tile"><span class="mu sm">Настроение</span><b style="color:var(--se)">${c?.mood ?? '—'}</b></div></div>
+  <div class="card" data-go="health" style="cursor:pointer"><div class="row"><div class="lab grow">ЗДОРОВЬЕ СЕГОДНЯ</div><span class="mu" style="font-size:20px">›</span></div>
+  ${hs.length ? `<p style="margin:4px 0">${hs.map(([k, l, u]) => `${l}: <b>${fmtH(k, h[k])}</b>${u ? ' ' + u : ''}`).join(' · ')}</p><p class="src" style="margin:0">Источник: ${[...new Set(hs.map(([k]) => HSRC[(h.src || {})[k]] || '—'))].join(', ')}${lastSync ? ' · синхронизация ' + stamp(lastSync.at) : ''}</p>` : `<p class="mu" style="margin:4px 0">Данных за сегодня нет. Добавьте сон и пульс вручную или импортируйте из Apple Health — план это учтёт.</p>`}</div>
   <div class="card"><div class="row"><div class="lab grow">ГЛАВНОЕ СЕГОДНЯ</div><span class="mu">${tt.filter(t => t.done).length}/${tt.length}</span></div>
   ${open.length ? open.slice(0, 3).map(taskRow).join('') : `<p class="mu">${tt.length ? 'Все задачи выполнены.' : 'Задач нет. Добавьте 1–3 главные — план подстроится под ваше состояние.'}</p>`}
   <button class="lk" data-tab="plan">Открыть план дня →</button></div>
-  <div class="card"><div class="row"><div class="lab grow">РЕКОМЕНДАЦИИ</div><button class="lk" data-a="aiRecs">${S.ui.recBusy ? 'Анализирую…' : 'ИИ-анализ'}</button></div>
+  ${goalsDigest(dt)}
+  <div class="card"><div class="row"><div class="lab grow">РЕКОМЕНДАЦИИ</div>${hasClaude() ? `<button class="lk" data-a="aiRecs">${S.ui.recBusy ? 'Анализирую…' : 'ИИ-анализ'}</button>` : ''}</div>
   ${S.ui.recNote ? `<p class="sm" style="color:var(--wa)">${esc(S.ui.recNote)}</p>` : ''}
   ${recs.map((r, i) => `<p style="margin:8px 0">${esc(r.text)}</p>${d.recs && d.recs.length ? `<div class="chips"><span class="mu sm" style="align-self:center">${r.source === 'LOCAL' ? 'локально' : 'Claude'}</span>${[['HELPFUL','Полезно'],['DONE','Сделал'],['USELESS','Не подходит']].map(([k, l]) => `<button class="chip ${r.reaction === k ? 'on' : ''}" data-a="react" data-i="${i}" data-k="${k}">${l}</button>`).join('')}</div>` : ''}`).join('')}
-  ${d.recs && d.recs.length ? '' : '<p class="mu sm">Локальный алгоритм. «ИИ-анализ» — персональные советы от Claude.</p>'}</div>
+  ${d.recs && d.recs.length ? '' : `<p class="mu sm">Советы локального алгоритма по вашим данным.${hasClaude() ? ' «ИИ-анализ» — персональные советы от Claude.' : ''}</p>`}</div>
   <div class="grid3"><button class="btn gh sm2" data-go="jnew">Запись</button><button class="btn gh sm2" data-go="assistant">Ассистент</button><button class="btn gh sm2" data-go="${st.recoveryEnabled ? 'recovery' : 'analytics'}">${st.recoveryEnabled ? 'Трезвость' : 'Аналитика'}</button></div>`;
 };
-const taskRow = t => `<div class="task ${t.done ? 'done' : ''}"><input type="checkbox" data-a="toggle" data-id="${t.id}" ${t.done ? 'checked' : ''} aria-label="Выполнено"><div class="grow"><div class="t">${esc(t.title)}</div><div class="mu sm">${[t.startMin != null ? (t.fixed ? 'в ' : '') + hm(t.startMin) : '', t.date && t.date !== today() ? short(t.date) : '', '~' + t.estimateMin + ' мин', t.priority === 3 ? 'главная' : '', t.energy === 1 ? 'лёгкая' : t.energy === 3 ? 'тяжёлая' : ''].filter(Boolean).join(' · ')}</div></div><button class="ed" data-go="task" data-id="${t.id}" aria-label="Изменить">›</button></div>`;
+function goalsDigest(dt) {
+  const gs = goals().filter(g => !g.archived && ((g.weekly || []).length || g.metric)); if (!gs.length) return '';
+  return `<div class="card" data-go="goals" style="cursor:pointer"><div class="row"><div class="lab grow">ЦЕЛИ · ЭТА НЕДЕЛЯ</div><span class="mu" style="font-size:20px">›</span></div>${gs.slice(0, 5).map(g => {
+    const w = (g.weekly || [])[0], mt = g.metric;
+    const line = mt && mt.target ? `${esc(mt.name)}: ${mt.current != null ? Math.round(mt.current).toLocaleString('ru-RU') : '—'} из ${Number(mt.target).toLocaleString('ru-RU')} ${esc(mt.unit || '')}` : w ? `${esc(w.title)}: ${weekProgress(g, w, dt).toLocaleString('ru-RU')} из ${Number(w.target).toLocaleString('ru-RU')}` : '';
+    const pc = mt && mt.target ? (mt.current || 0) / mt.target : w && w.target ? weekProgress(g, w, dt) / w.target : 0;
+    return `<p style="margin:8px 0 0"><b>${esc(g.title)}</b><br><span class="mu sm">${line}</span></p><div class="prog"><i style="width:${Math.min(100, Math.round(pc * 100))}%"></i></div>`;
+  }).join('')}</div>`;
+}
+const taskRow = t => `<div class="task ${t.done ? 'done' : ''}"><input type="checkbox" data-a="toggle" data-id="${t.id}" ${t.done ? 'checked' : ''} aria-label="Выполнено"><div class="grow"><div class="t">${esc(t.title)}</div><div class="mu sm">${[t.startMin != null ? (t.fixed ? 'в ' : '') + hm(t.startMin) : '', t.date && t.date !== today() ? short(t.date) : '', '~' + t.estimateMin + ' мин', t.priority === 3 ? 'главная' : '', t.energy === 1 ? 'лёгкая' : t.energy === 3 ? 'тяжёлая' : ''].filter(Boolean).join(' · ')}</div>${t.why && !t.done ? `<p class="why">${esc(t.why)}</p>` : ''}</div><button class="ed" data-go="task" data-id="${t.id}" aria-label="Изменить">›</button></div>`;
 
 V.morning = () => {
   const c = day(today()).checkin || {}, st = settings();
-  return top('Утренний опрос') + `<div class="card">${slider('sh', 'Сон, часов', c.sleepHours, '2 ч', '12 ч', 2, 12).replace('type="range"', 'type="range" step="0.5"')}${slider('sq', 'Качество сна', c.sleepQuality, 'ужасно', 'отлично')}</div>
+  const h = hday(today());
+  return top('Утренний опрос') + `<div class="card">${h && h.sleepHours != null ? `<p class="note" style="margin-top:0">Сон из раздела «Здоровье»: <b>${f1(h.sleepHours)} ч</b> (${HSRC[(h.src || {}).sleepHours]}, ${stamp((h.at || {}).sleepHours || Date.now())}). Если не трогать шкалу ниже, план возьмёт это значение.</p>` : ''}${slider('sh', 'Сон, часов', c.sleepHours, '2 ч', '12 ч', 2, 12).replace('type="range"', 'type="range" step="0.5"')}${slider('sq', 'Качество сна', c.sleepQuality, 'ужасно', 'отлично')}</div>
+  <div class="card">${slider('av', 'Свободно для задач сегодня, часов', c.availableMin != null ? c.availableMin / 60 : null, '0,5 ч', '12 ч', 0.5, 12).replace('type="range"', 'type="range" step="0.5"')}<p class="mu sm" style="margin:0">Учтите встречи, дорогу и дела вне работы. Не знаете — оставьте, план возьмёт рабочий день из настроек.</p></div>
   <div class="card">${slider('en', 'Энергия', c.energy, 'пусто', 'полон сил')}${slider('mo', 'Настроение', c.mood, 'плохо', 'отлично')}${slider('stx', 'Стресс', c.stress, 'спокойно', 'на пределе')}${slider('fo', 'Фокус', c.focus, 'рассеян', 'собран')}</div>
   ${st.recoveryEnabled ? `<div class="card">${slider('cr', 'Тяга (' + esc(st.recoveryLabel.toLowerCase()) + ')', (day(today()).recovery || {}).craving, 'нет', 'сильная', 0, 10)}</div>` : ''}
   <label class="lab">ГЛАВНОЕ НАМЕРЕНИЕ НА ДЕНЬ</label><textarea id="in" style="min-height:70px">${esc(c.morningIntention || '')}</textarea>
   <p class="mu sm">Нетронутые шкалы не учитываются — приложение не подставляет значения за вас.</p><button class="btn" data-a="saveMorning">Сохранить и построить план</button>`;
 };
 V.evening = () => {
-  const c = day(today()).checkin || {}, open = tasks().filter(t => t.date === today() && !t.done);
-  return top('Вечерний отчёт') + `<div class="card">${slider('dr', 'Оценка дня', c.dayRating, 'тяжёлый', 'отличный')}${slider('em', 'Настроение вечером', c.eveningMood, 'плохо', 'отлично')}${slider('ee', 'Энергия вечером', c.eveningEnergy, 'пусто', 'много')}</div>
+  const dt = today(), c = day(dt).checkin || {}, tt = tasks().filter(t => t.date === dt), open = tt.filter(t => !t.done), done = tt.length - open.length;
+  const gs = goals().filter(g => !g.archived), mg = gs.filter(g => g.metric && g.metric.name), wk = gs.flatMap(g => (g.weekly || []).filter(w => (w.auto || 'manual') === 'manual').map(w => [g, w]));
+  const rate = tt.length ? done / tt.length : null;
+  return top('Вечерняя отметка') + `<div class="card"><div class="lab">ИТОГ ДНЯ</div><p style="margin:0">Выполнено <b>${done} из ${tt.length}</b>${rate != null ? ' (' + Math.round(rate * 100) + '%)' : ''}.</p>${tt.filter(t => t.done).map(t => `<p class="mu sm" style="margin:2px 0">✓ ${esc(t.title)}</p>`).join('')}</div>
+  ${wk.length ? `<div class="card"><div class="lab">СДЕЛАНО СЕГОДНЯ ПО ЦЕЛЯМ</div>${wk.map(([g, w]) => `<label class="mu sm">${esc(w.title)} <span class="src">(${esc(g.title)}; за неделю ${weekProgress(g, w, dt)} из ${w.target})</span><input type="number" min="0" step="1" id="wk_${g.id}_${w.id}" placeholder="0" inputmode="numeric"></label>`).join('')}</div>` : ''}
+  ${mg.length ? `<div class="card"><div class="lab">ПОКАЗАТЕЛИ ЦЕЛЕЙ</div>${mg.map(g => `<label class="mu sm">${esc(g.metric.name)}${g.metric.unit ? ', ' + esc(g.metric.unit) : ''} — ${esc(g.title)}<input type="number" id="gm_${g.id}" value="${g.metric.current ?? ''}" placeholder="текущее значение" inputmode="decimal"></label>`).join('')}<p class="mu sm" style="margin:0">Меняйте, только если значение изменилось.</p></div>` : ''}
+  <div class="card">${slider('dr', 'Оценка дня', c.dayRating, 'тяжёлый', 'отличный')}${slider('em', 'Настроение вечером', c.eveningMood, 'плохо', 'отлично')}${slider('ee', 'Энергия вечером', c.eveningEnergy, 'пусто', 'много')}</div>
   <label class="lab">ЧТО ПОЛУЧИЛОСЬ</label><textarea id="wins" style="min-height:70px">${esc(c.wins || '')}</textarea>
   <label class="lab">ЧЕМУ НАУЧИЛ ДЕНЬ / ЧТО ИЗМЕНИТЬ</label><textarea id="les" style="min-height:70px">${esc(c.lessons || '')}</textarea>
-  <label class="lab">ЗА ЧТО БЛАГОДАРЕН</label><input type="text" id="gr" value="${esc(c.gratitude || '')}">
   <label class="lab">ГЛАВНЫЙ ФОКУС ЗАВТРА</label><input type="text" id="tf" value="${esc(c.tomorrowFocus || '')}">
   ${chk('sl', 'Сохранить урок в память', true)}${chk('ft', 'Добавить фокус как главную задачу на завтра', true)}
-  ${open.length ? `<div class="card"><div class="lab">НЕ ВЫПОЛНЕНО — ПЕРЕНЕСТИ НА ЗАВТРА?</div>${open.map(t => chk('mv' + t.id, esc(t.title), true)).join('')}</div>` : ''}
+  ${open.length ? `<div class="card"><div class="lab">НЕ ВЫПОЛНЕНО — ПЕРЕНЕСТИ НА ЗАВТРА?</div>${open.map(t => chk('mv' + t.id, esc(t.title) + (t.action ? ' <span class="src">(ежедневное — завтра создастся заново)</span>' : ''), !t.action)).join('')}</div>` : ''}
+  <div class="card"><div class="lab">ПОПРАВКА НА ЗАВТРА</div><p style="margin:0">${rate == null ? 'Сегодня задач не было — завтра план по состоянию утром.' : rate < 0.5 && tt.length >= 3 ? 'Выполнено меньше половины — завтра ёмкость плана будет на 15% меньше, чтобы он был выполнимым.' : rate === 1 ? 'Всё выполнено — нагрузку завтра оставлю прежней.' : 'Завтрашний план учтёт перенесённые задачи и утреннее состояние.'}</p><p class="mu sm" style="margin:6px 0 0">Утром план ещё раз подстроится под сон и пульс из «Здоровья».</p></div>
   <button class="btn" data-a="saveEvening">Завершить день</button>`;
 };
-
 V.plan = () => {
-  const st = settings(), d = day(today()), s = readiness(d.checkin), mode = modeOf(s), tt = tasks().filter(t => t.date === today());
+  const st = settings(), dt = today(), d = day(dt), adj = adjustFor(dt), s = adj.s, mode = adj.mode, tt = tasks().filter(t => t.date === dt);
   const sub = S.ui.planTab || 'day';
   let body = '';
   if (sub === 'day') {
-    const p = buildPlan(tt, mode, st.dayStart, st.dayEnd, st.lunch, S.ui.planNow ?? nowMin());
-    body = `<div class="card"><div class="lab" style="color:var(--se)">${MODES[mode].t.toUpperCase()}</div><p style="margin:4px 0">${MODES[mode].h}</p><p class="mu sm" style="margin:0">Ёмкость дня: ${Math.floor(p.cap / 60)} ч ${p.cap % 60} мин · запланировано ${Math.floor(p.work / 60)} ч ${p.work % 60} мин${s == null ? '. Готовность неизвестна — пройдите утренний опрос.' : ''}</p></div>
+    const p = buildPlan(tt, mode, st.dayStart, st.dayEnd, st.lunch, S.ui.planNow ?? nowMin(), { factor: adj.factor, capMin: adj.avail, maxTasks: adj.maxTasks });
+    const cons = memory().filter(x => x.category === 'CONSTRAINT'), log = (d.planLog || []).slice(-6).reverse();
+    body = `<div class="card"><div class="lab" style="color:var(--se)">${(adj.minimum ? 'Посильный минимум' : MODES[mode].t).toUpperCase()}</div><p style="margin:4px 0">${adj.minimum ? 'Сегодня важнее восстановиться: три главных дела и короткие версии привычек.' : MODES[mode].h}</p><p class="mu sm" style="margin:0">Ёмкость дня: ${hmDur(p.cap)} · запланировано ${hmDur(p.work)}</p></div>
+    <div class="card"><div class="lab">ПОЧЕМУ ПЛАН ТАКОЙ</div>${adj.reasons.map(r => `<p style="margin:6px 0">• ${esc(r)}</p>`).join('') || '<p class="mu" style="margin:0">Состояние в норме — обычный режим.</p>'}
+    ${log.length ? `<div class="lab" style="margin-top:10px">ИЗМЕНЕНИЯ ЗА ДЕНЬ</div>${log.map(x => `<p class="sm" style="margin:4px 0"><span class="mu">${pad(new Date(x.at).getHours())}:${pad(new Date(x.at).getMinutes())}</span> ${esc(x.text)}</p>`).join('')}` : ''}
+    ${cons.length ? `<div class="lab" style="margin-top:10px">ВАШИ ОГРАНИЧЕНИЯ</div>${cons.map(x => `<p class="sm" style="margin:4px 0">• ${esc(x.content)}</p>`).join('')}` : ''}
+    <button class="btn gh sm2" data-a="syncDay">Пересчитать день по состоянию и целям</button></div>
     ${tt.length ? '' : '<p class="mu">На сегодня задач нет. Нажмите «Новая задача» или микрофон внизу и скажите «нужно…».</p>'}
     ${p.blocks.map(b => { const t = tt.find(x => x.id === b.id); return `<div class="tl"><div class="tm"><b>${hm(b.s)}</b><span>${hm(b.e)}</span></div><div class="bar ${b.k === 'task' ? (t && t.priority === 3 ? 'main' : '') : b.k}"></div><div>${t ? taskRow(t) : `<p class="mu" style="margin:10px 0">${b.t}</p>`}</div></div>`; }).join('')}
     ${tt.filter(t => t.done).length ? '<div class="lab" style="margin-top:14px">ВЫПОЛНЕНО</div>' + tt.filter(t => t.done).map(taskRow).join('') : ''}
-    ${p.over.length ? `<div class="card"><div class="lab" style="color:var(--wa)">НЕ ПОМЕЩАЕТСЯ В ДЕНЬ</div>${p.over.map(t => `<p style="margin:4px 0">• ${esc(t.title)} (~${t.estimateMin} мин)</p>`).join('')}<button class="btn gh sm2" data-a="overflow">Перенести на завтра</button></div>` : ''}
+    ${p.over.length ? `<div class="card"><div class="lab" style="color:var(--wa)">НЕ ПОМЕЩАЕТСЯ В ДЕНЬ</div>${p.over.map(t => `<p style="margin:4px 0 0">• ${esc(t.title)} (~${t.estimateMin} мин)</p><p class="why" style="margin:0 0 4px 12px">${esc(p.why[t.id] || '')}</p>`).join('')}<button class="btn gh sm2" data-a="overflow">Перенести на завтра</button></div>` : ''}
     <button class="btn gh sm2" data-a="replan">Перестроить от текущего времени</button>
     <button class="btn" data-a="accept" ${p.blocks.some(b => b.k === 'task') ? '' : 'disabled'}>Принять план</button>`;
     S.ui.lastPlan = p;
@@ -429,7 +749,7 @@ V.quick = () => {
   <button class="btn" data-a="applyQ">Подтвердить и сохранить</button><button class="btn gh sm2" data-a="resetQ">Исправить текст</button>` : '<button class="btn" data-a="parseQ">Разобрать</button>'}`;
 };
 
-V.more = () => `<h1>Ещё</h1><div class="list">${[['state','Состояние','Готовность и составляющие'],['analytics','Аналитика','Графики и закономерности'],['recovery','Восстановление', settings().recoveryEnabled ? 'Трекер включён' : 'Трекер выключен'],['goals','Цели','Горизонты и прогресс'],['assistant','ИИ-ассистент','Claude или локальный алгоритм'],['memory','Память','Что приложение знает о вас'],['settings','Профиль и настройки','Данные, ИИ, перенос из Android']].map(([r, t, s]) => `<div class="card" data-go="${r}"><div class="grow"><b>${t}</b><div class="mu sm">${s}</div></div><span class="mu" style="font-size:22px">›</span></div>`).join('')}</div>`;
+V.more = () => `<h1>Ещё</h1><div class="list">${[['health','Здоровье','Сон, шаги, тренировки, пульс — ввод и импорт'],['goals','Цели','Показатели, недели, ежедневные действия'],['state','Состояние','Готовность и составляющие'],['analytics','Аналитика','Графики и закономерности'],['recovery','Восстановление', settings().recoveryEnabled ? 'Трекер включён' : 'Трекер выключен'],['assistant', hasClaude() ? 'ИИ-ассистент' : 'Ассистент', hasClaude() ? 'Claude или локальный алгоритм' : 'Локальный алгоритм, без сети'],['memory','Память','Что приложение знает о вас'],['mimport','Импорт памяти','Цели и привычки из файла — с проверкой'],['settings','Профиль и настройки','Данные, резервная копия, перенос']].map(([r, t, s]) => `<div class="card" data-go="${r}"><div class="grow"><b>${t}</b><div class="mu sm">${s}</div></div><span class="mu" style="font-size:22px">›</span></div>`).join('')}</div>`;
 
 V.state = () => {
   const c = day(today()).checkin || {}, s = readiness(day(today()).checkin), ln = (l, v) => `<div class="row" style="padding:6px 0"><span class="grow">${l}</span><b>${v ?? '—'}</b></div>`;
@@ -461,8 +781,8 @@ V.analytics = () => {
 V.recovery = () => {
   const st = settings();
   if (!st.recoveryEnabled) return top('Восстановление') + `<p class="mu">Отмечайте тягу, триггеры и самочувствие каждый день. Видно только вам; Claude получает эти данные лишь при отдельном разрешении в настройках.</p>
-  <label class="lab">ОТ ЧЕГО ВОССТАНАВЛИВАЕТЕСЬ</label><input type="text" id="rl" value="Алкоголь"><label class="lab">СКОЛЬКО ДНЕЙ УЖЕ БЕЗ ЭТОГО</label><input type="number" id="rd" value="0" min="0">
-  <div class="card"><div class="lab" style="color:var(--wa)">ВАЖНО</div><p style="margin:0">Резкий отказ от алкоголя после длительного ежедневного употребления может быть опасен (судороги, делирий). Обсудите план с врачом. При опасных симптомах — сразу 112.</p></div><button class="btn" data-a="recOn">Включить трекер</button>`;
+  <label class="lab">ОТ ЧЕГО ВОССТАНАВЛИВАЕТЕСЬ</label><input type="text" id="rl" value="${esc(st.recoveryLabel || 'Алкоголь')}"><label class="lab">СКОЛЬКО ДНЕЙ УЖЕ БЕЗ ЭТОГО</label><input type="number" id="rd" value="0" min="0">
+  <div class="card"><div class="lab" style="color:var(--wa)">ВАЖНО</div><p style="margin:0">Резкий отказ от алкоголя после длительного ежедневного употребления может быть опасен (судороги, делирий) — обсудите план с врачом. После отказа от каннабиса первые 1–2 недели часто хуже сон, выше раздражительность и тревога; это проходит, но при тяжёлом состоянии — к врачу. При опасных симптомах — сразу 112.</p></div><button class="btn" data-a="recOn">Включить трекер</button>`;
   const r = day(today()).recovery || {}, all = days('0000').filter(d => d.recovery);
   const lastLapse = all.filter(d => d.recovery.lapse).map(d => d.date).pop();
   const from = [st.recoveryStart || today(), lastLapse ? addD(lastLapse, 1) : ''].sort().pop();
@@ -481,22 +801,84 @@ V.recovery = () => {
 };
 
 const HOR = { WEEK: 'Неделя', MONTH: 'Месяц', QUARTER: 'Квартал', YEAR: 'Год', LIFE: 'Жизнь' };
-V.goals = () => top('Цели') + `<button class="btn sm2" data-go="goal">Новая цель</button>${goals().length ? goals().map(g => `<div class="card" data-go="goal" data-id="${g.id}" style="cursor:pointer${g.archived ? ';opacity:.55' : ''}"><div class="row"><div class="lab grow" style="color:var(--se)">${HOR[g.horizon] || ''}</div><b style="color:var(--pr)">${g.progress}%</b></div><h2>${esc(g.title)}</h2>${g.description ? `<p class="mu" style="margin:0">${esc(g.description)}</p>` : ''}<div style="height:6px;background:var(--ln);border-radius:3px;margin-top:10px"><div style="height:6px;width:${g.progress}%;background:var(--pr);border-radius:3px"></div></div></div>`).join('') : '<p class="mu">Целей пока нет. Хорошая цель — конкретная и с горизонтом.</p>'}`;
+V.goals = () => {
+  const dt = today(), hb = memory().filter(m => m.category === 'HABIT'), pend = ((get('review') || {}).items || []).length;
+  const card = g => {
+    const mt = g.metric, pc = mt && mt.target ? Math.min(100, Math.round((mt.current || 0) / mt.target * 100)) : g.progress;
+    return `<div class="card" style="${g.archived ? 'opacity:.55' : ''}"><div class="row"><div class="lab grow" style="color:var(--se)">${HOR[g.horizon] || ''}${g.sensitive ? ' · личное' : ''}</div><b style="color:var(--pr)">${pc}%</b></div><h2 style="margin-bottom:2px">${esc(g.title)}</h2>${g.description ? `<p class="mu sm" style="margin:0 0 6px">${esc(g.description)}</p>` : ''}
+    ${mt && mt.name ? `<p style="margin:6px 0 0">${esc(mt.name)}: <b>${mt.current != null ? Number(mt.current).toLocaleString('ru-RU') : '—'}</b>${mt.target ? ' из ' + Number(mt.target).toLocaleString('ru-RU') : ''} ${esc(mt.unit || '')}</p><p class="src" style="margin:0">${mt.updatedAt ? 'обновлено ' + stamp(mt.updatedAt) + ', вручную' : 'ещё не заполнено — внесите в вечерней отметке или здесь'}</p>` : ''}
+    <div class="prog"><i style="width:${pc}%"></i></div>
+    ${(g.weekly || []).length ? `<div class="lab" style="margin-top:8px">НА ЭТОЙ НЕДЕЛЕ</div>${g.weekly.map(w => { const v = weekProgress(g, w, dt); return `<div class="row"><span class="grow sm">${esc(w.title)}</span><b class="sm">${v.toLocaleString('ru-RU')} / ${Number(w.target).toLocaleString('ru-RU')}</b>${(w.auto || 'manual') === 'manual' ? `<button class="chip" data-a="wkInc" data-id="${g.id}" data-w="${w.id}" aria-label="Добавить 1">+1</button>` : ''}</div><div class="src">${AUTO[w.auto || 'manual']}</div><div class="prog"><i style="width:${w.target ? Math.min(100, Math.round(v / w.target * 100)) : 0}%"></i></div>`; }).join('')}` : ''}
+    ${(g.daily || []).length ? `<div class="lab" style="margin-top:8px">КАЖДЫЙ ДЕНЬ</div>${g.daily.map(a => `<p class="sm" style="margin:3px 0">• ${esc(a.title)} <span class="mu">~${a.est || 30} мин${a.min ? '; минимум: ' + esc(a.min) : ''}</span></p>`).join('')}` : ''}
+    <button class="lk" data-go="goal" data-id="${g.id}">Изменить</button></div>`;
+  };
+  return top('Цели') + `<div class="grid3" style="grid-template-columns:1fr 1fr"><button class="btn sm2" data-go="goal">Новая цель</button><button class="btn gh sm2" data-a="proposeDirections">Предложить по направлениям</button></div>
+  <button class="btn gh sm2" data-go="mimport">Импорт из файла памяти</button>${pend ? `<button class="btn sm2" data-go="review">На проверке: ${pend} — открыть</button>` : ''}
+  ${goals().length ? goals().filter(g => !g.archived).map(card).join('') + goals().filter(g => g.archived).map(card).join('') : '<p class="mu">Целей пока нет. «Предложить по направлениям» разобьёт ваши направления на недельные и ежедневные действия — вы проверите каждое перед сохранением.</p>'}
+  ${hb.length ? `<div class="card"><div class="lab">ПРИВЫЧКИ (ИЗ ПАМЯТИ)</div>${hb.map(m => `<p class="sm" style="margin:4px 0">• ${esc(m.content)}</p>`).join('')}<button class="lk" data-go="memory">Изменить в «Памяти»</button></div>` : ''}`;
+};
 V.goal = () => {
-  const g = goals().find(x => x.id === S.arg) || { title: '', description: '', horizon: 'MONTH', progress: 0, archived: false };
-  return top(S.arg ? 'Цель' : 'Новая цель') + `<input type="text" id="gt" placeholder="Цель" value="${esc(g.title)}"><textarea id="gd" style="min-height:70px" placeholder="Зачем и как пойму, что достиг">${esc(g.description)}</textarea>
-  <label class="lab">ГОРИЗОНТ</label><select id="gh">${Object.entries(HOR).map(([k, l]) => `<option value="${k}" ${g.horizon === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-  ${slider('gp', 'Прогресс, %', g.progress, '0', '100', 0, 100).replace('type="range"', 'type="range" step="5"').replace('data-set=""', 'data-set="1"')}${S.arg ? chk('ga', 'В архиве', g.archived) : ''}
+  const g = goals().find(x => x.id === S.arg) || { title: '', description: '', horizon: 'MONTH', progress: 0, archived: false, metric: null, weekly: [], daily: [] };
+  if (!S.ui.gf || S.ui.gf._for !== S.arg) S.ui.gf = Object.assign(JSON.parse(JSON.stringify(g)), { _for: S.arg, metric: g.metric ? Object.assign({}, g.metric) : { name: '', unit: '', target: null, current: null }, weekly: (g.weekly || []).map(x => Object.assign({}, x)), daily: (g.daily || []).map(x => Object.assign({}, x)) });
+  const F = S.ui.gf, mt = F.metric;
+  return top(S.arg ? 'Цель' : 'Новая цель') + `<input type="text" id="gt" placeholder="Цель" value="${esc(F.title)}"><textarea id="gd" style="min-height:70px" placeholder="Зачем и как пойму, что достиг">${esc(F.description)}</textarea>
+  <label class="lab">ГОРИЗОНТ</label><select id="gh">${Object.entries(HOR).map(([k, l]) => `<option value="${k}" ${F.horizon === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+  <div class="card"><div class="lab">ИЗМЕРИМЫЙ ПОКАЗАТЕЛЬ (НЕОБЯЗАТЕЛЬНО)</div><input type="text" id="mn" placeholder="Например: доход в этом месяце" value="${esc(mt.name || '')}">
+  <div class="grid3"><label class="mu sm">Единица<input type="text" id="mu" value="${esc(mt.unit || '')}" placeholder="€"></label><label class="mu sm">Цель<input type="number" id="mtg" value="${mt.target ?? ''}" inputmode="decimal"></label><label class="mu sm">Сейчас<input type="number" id="mcu" value="${mt.current ?? ''}" inputmode="decimal"></label></div>
+  ${mt.target ? '' : slider('gp', 'Прогресс, % (если нет показателя)', F.progress, '0', '100', 0, 100).replace('type="range"', 'type="range" step="5"').replace('data-set=""', 'data-set="1"')}</div>
+  <div class="card"><div class="lab">НЕДЕЛЬНЫЕ ЦЕЛИ</div><p class="mu sm" style="margin:0 0 6px">Название · сколько за неделю · как считать</p>
+  ${F.weekly.map((w, i) => `<div class="rv"><div class="mrow"><input type="text" id="ww${i}" value="${esc(w.title)}" placeholder="Например: касаний с клиентами"><input type="number" id="wt${i}" value="${w.target ?? ''}" inputmode="numeric"><button class="x" data-a="gfDel" data-k="weekly" data-i="${i}" aria-label="Удалить">×</button></div><select id="wa${i}">${Object.entries(AUTO).map(([k, l]) => `<option value="${k}" ${(w.auto || 'manual') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`).join('')}
+  <button class="lk" data-a="gfAdd" data-k="weekly">+ Недельная цель</button></div>
+  <div class="card"><div class="lab">ЕЖЕДНЕВНЫЕ ДЕЙСТВИЯ</div><p class="mu sm" style="margin:0 0 6px">Попадают в план дня. Короткий вариант — для дней после плохого сна.</p>
+  ${F.daily.map((a, i) => `<div class="rv"><div class="mrow"><input type="text" id="dt${i}" value="${esc(a.title)}" placeholder="Полный вариант"><input type="number" id="de${i}" value="${a.est ?? 30}" inputmode="numeric" aria-label="Минут"><button class="x" data-a="gfDel" data-k="daily" data-i="${i}" aria-label="Удалить">×</button></div><input type="text" id="dm${i}" value="${esc(a.min || '')}" placeholder="Короткий вариант (необязательно)">${chk('dp' + i, 'Главное дело дня', a.main)}</div>`).join('')}
+  <button class="lk" data-a="gfAdd" data-k="daily">+ Ежедневное действие</button></div>
+  ${chk('gs', 'Личное (не отправлять ИИ без разрешения)', F.sensitive)}${S.arg ? chk('ga', 'В архиве', F.archived) : ''}
   <button class="btn" data-a="saveGoal">Сохранить</button>${S.arg ? '<button class="btn gh sm2" data-a="delGoal" style="color:var(--da)">Удалить</button>' : ''}`;
 };
-
+function readGF() {
+  const F = S.ui.gf; if (!F || !$('#gt')) return F;
+  F.title = val('gt'); F.description = val('gd'); F.horizon = val('gh');
+  F.metric = { name: val('mn').trim(), unit: val('mu').trim(), target: num(val('mtg')), current: num(val('mcu')), updatedAt: F.metric && F.metric.updatedAt };
+  if ($('#gp')) F.progress = Number($('#gp').value);
+  F.weekly = F.weekly.map((w, i) => Object.assign(w, { title: val('ww' + i), target: num(val('wt' + i)) ?? 1, auto: val('wa' + i) || 'manual' }));
+  F.daily = F.daily.map((a, i) => Object.assign(a, { title: val('dt' + i), min: val('dm' + i).trim(), est: Math.max(5, num(val('de' + i)) || 30), main: !!($('#dp' + i) || {}).checked }));
+  F.sensitive = !!($('#gs') || {}).checked; if ($('#ga')) F.archived = $('#ga').checked;
+  return F;
+}
+V.health = () => {
+  const H = health(), dt = today(), dd = []; for (let i = 0; i < 14; i++) dd.push(addD(dt, -i));
+  const e = S.ui.hEdit || dt, x = hday(e) || {}, syncs = H.syncs || [];
+  return top('Здоровье') + `<div class="note">Браузерная версия (PWA) не может сама читать Apple Health — так устроен iOS. Здесь — ручной ввод и импорт ваших реальных данных. Автоматическая синхронизация требует нативного приложения с HealthKit (см. README).</div>
+  <div class="card"><div class="lab">ПОСЛЕДНИЕ 14 ДНЕЙ</div>${dd.some(d => hday(d)) ? `<table class="ht"><tr><th>Дата</th><th>Сон, ч</th><th>Шаги</th><th>Трен., мин</th><th>Пульс</th><th>Покой</th></tr>${dd.filter(d => hday(d)).map(d => { const r = hday(d); return `<tr data-a="hPick" data-k="${d}" style="cursor:pointer"><td>${short(d)}</td>${HKEYS.map(([k]) => `<td${(r.src || {})[k] === 'manual' ? ' title="вручную"' : ''}>${fmtH(k, r[k])}${(r.src || {})[k] === 'manual' ? '*' : ''}</td>`).join('')}</tr>`; }).join('')}</table><p class="src">* — введено вручную. Нажмите на строку, чтобы изменить день.</p>` : '<p class="mu" style="margin:0">Данных пока нет. Ничего не подставляется за вас — план опирается только на то, что вы ввели или импортировали.</p>'}
+  ${syncs.length ? `<div class="lab" style="margin-top:10px">ПОСЛЕДНЯЯ СИНХРОНИЗАЦИЯ</div>${syncs.slice(0, 3).map(y => `<p class="sm" style="margin:3px 0">${stamp(y.at)} — ${HSRC[y.source]}: ${y.values} значений за ${y.days} дн.${y.kept ? ` Ручные значения сохранены: ${y.kept}.` : ''}${y.note ? ' ' + esc(y.note) : ''}</p>`).join('')}` : ''}</div>
+  <div class="card"><div class="lab">ВВЕСТИ ВРУЧНУЮ</div><label class="mu sm">Дата<input type="date" id="hd" value="${e}" max="${dt}"></label>
+  <div class="grid3" style="grid-template-columns:1fr 1fr">${HKEYS.map(([k, l, u]) => `<label class="mu sm">${l}${u ? ', ' + u : ''}<input type="number" id="h_${k}" value="${x[k] ?? ''}" inputmode="decimal" step="${k === 'sleepHours' ? '0.1' : '1'}"></label>`).join('')}</div>
+  <p class="mu sm" style="margin:0">Пустое поле — значение не меняется. Импорт не перезаписывает то, что введено вручную.</p><button class="btn sm2" data-a="hSave">Сохранить</button></div>
+  <div class="card"><div class="lab">ИМПОРТ ИЗ APPLE HEALTH</div><p class="mu sm" style="margin-top:0">iPhone: «Здоровье» → фото профиля → «Экспортировать все медданные» → «Сохранить в Файлы». Выберите здесь export.zip (или распакованный export.xml). Файл обрабатывается прямо на телефоне, на сервер не отправляется. Берутся последние 60 дней: сон, шаги, тренировки, пульс, пульс в покое.</p>
+  <input type="file" id="hf" accept=".zip,.xml,application/zip,text/xml"><button class="btn gh sm2" data-a="hImport" ${S.ui.hBusy ? 'disabled' : ''}>${S.ui.hBusy ? esc(S.ui.hBusy) : 'Импортировать файл'}</button></div>
+  <div class="card"><div class="lab">ИЗ «КОМАНД» ИЛИ ТАБЛИЦЫ (CSV)</div><p class="mu sm" style="margin-top:0">Строки вида <code>дата;сон;шаги;тренировки;пульс;покой</code>, например <code>2026-12-06;6,5;8400;40;72;58</code>. Так удобно вставлять текст, который собирает команда iOS (рецепт — в README).</p>
+  <textarea id="hc" style="min-height:80px" placeholder="дата;сон;шаги;тренировки;пульс;покой"></textarea><button class="btn gh sm2" data-a="hPaste">Импортировать текст</button></div>`;
+};
+V.mimport = () => top('Импорт памяти') + `<p class="mu">Вставьте текст из файла памяти или выберите файл (.txt, .md, .json). Приложение разберёт его на цели, привычки, ограничения и факты и <b>ничего не сохранит без вашей проверки</b>. Разбор идёт локально, текст никуда не отправляется. Записи про шахматы пропускаются.</p>
+  <input type="file" id="mf" accept=".txt,.md,.json,text/plain,application/json"><textarea id="mx" style="min-height:200px" placeholder="Текст памяти…"></textarea><button class="btn" data-a="mExtract">Извлечь и показать мне</button>`;
+V.review = () => {
+  const R = get('review') || { items: [] }, it = R.items || [];
+  if (!it.length) return top('Проверка') + '<p class="mu">Проверять нечего. Импортируйте файл памяти или нажмите «Предложить по направлениям» в «Целях».</p><button class="btn gh sm2" data-go="mimport">Импорт из файла памяти</button>';
+  const groups = ['goal', 'habit', 'constraint', 'fact'].map(k => [k, it.filter(x => x.kind === k)]).filter(([, l]) => l.length);
+  return top('Проверка') + `<p class="mu">Это предложения, а не сохранённые данные. Исправьте текст, смените тип или снимите отметку. Пункты, похожие на устаревшие, по умолчанию не отмечены.</p>${R.chess ? `<p class="note">Пропущено про шахматы: ${R.chess} — по вашей просьбе.</p>` : ''}
+  ${groups.map(([k, l]) => `<div class="card"><div class="lab">${({ goal: 'ЦЕЛИ', habit: 'ПРИВЫЧКИ', constraint: 'ОГРАНИЧЕНИЯ', fact: 'ФАКТЫ' })[k]} · ${l.length}</div>${l.map(x => `<div class="rv"><label class="chk" style="padding:4px 0"><input type="checkbox" data-rv="accept" data-id="${x.id}" ${x.accept ? 'checked' : ''}><span>${x.why ? `<span class="badge se">${esc(x.why)}</span>` : ''}${x.stale ? `<span class="badge wa">проверьте: ${esc(x.stale)}</span>` : ''}${x.date ? `<span class="badge">${short(x.date)}.${x.date.slice(0, 4)}</span>` : ''}${x.sensitive ? '<span class="badge">личное</span>' : ''}</span></label>
+  <textarea data-rv="text" data-id="${x.id}" aria-label="Текст">${esc(x.text)}</textarea>
+  ${x.tpl ? `<p class="mu sm" style="margin:0">${(x.tpl.weekly || []).map(w => esc(w.title) + ' — ' + Number(w.target).toLocaleString('ru-RU') + '/нед').concat((x.tpl.daily || []).map(a => 'каждый день: ' + esc(a.title))).join('; ')}. Поменять числа можно после сохранения.</p>` : ''}
+  <div class="row"><select data-rv="kind" data-id="${x.id}" aria-label="Тип">${Object.entries(KIND).map(([kk, lb]) => `<option value="${kk}" ${x.kind === kk ? 'selected' : ''}>${lb}</option>`).join('')}</select><button class="lk" style="color:var(--da)" data-a="rvDel" data-id="${x.id}">Удалить</button></div></div>`).join('')}</div>`).join('')}
+  <button class="btn" data-a="rvApply">Сохранить отмеченные (${it.filter(x => x.accept).length})</button><button class="btn gh sm2" data-a="rvClear" style="color:var(--da)">Отбросить всё</button>`;
+};
 V.assistant = () => {
   const st = settings(), ms = chat();
-  return top('ИИ-ассистент') + `<div class="note">${st.aiConsent ? 'Отвечает Claude через ваш аккаунт claude.ai. Отправляется короткий контекст' + (st.aiJournal ? ', включая дневник' : ', без дневника') + (st.aiRecovery ? ' и трекера восстановления' : '') + '.' : 'Сейчас — локальный алгоритм, данные не уходят со страницы.'}</div>
-  ${st.aiConsent ? '' : `<div class="card"><p style="margin-top:0">Подключить Claude? Ему будет отправляться короткий контекст: опросы за неделю, задачи, цели, подходящие пункты памяти. Дневник и трекер восстановления — только если включите их в настройках.</p><button class="btn sm2" data-a="consent">Согласен, подключить Claude</button></div>`}
+  return top(hasClaude() ? 'ИИ-ассистент' : 'Ассистент') + `<div class="note">${st.aiConsent && hasClaude() ? 'Отвечает Claude через ваш аккаунт claude.ai. Отправляется короткий контекст' + (st.aiJournal ? ', включая дневник' : ', без дневника') + (st.aiRecovery ? ' и трекера восстановления' : '') + '.' : 'Локальный алгоритм: отвечает по вашим данным, ничего не уходит с телефона.'}</div>
+  ${st.aiConsent || !hasClaude() ? '' : `<div class="card"><p style="margin-top:0">Подключить Claude? Ему будет отправляться короткий контекст: опросы за неделю, задачи, цели, подходящие пункты памяти. Дневник и трекер восстановления — только если включите их в настройках.</p><button class="btn sm2" data-a="consent">Согласен, подключить Claude</button></div>`}
   <div id="msgs">${ms.length ? ms.map(m => `<div class="msg ${m.role === 'user' ? 'u' : 'a'}">${esc(m.text)}${m.notice ? `<div class="sm" style="color:var(--wa);margin-top:6px">${esc(m.notice)}</div>` : ''}</div>`).join('') : '<p class="mu">Спросите о плане, состоянии, закономерностях или попросите совет. «Запомни, что …» — сохранить факт.</p>'}</div>
   ${(S.ui.memSug || []).map((x, i) => `<div class="card"><div class="lab">CLAUDE ПРЕДЛАГАЕТ ЗАПОМНИТЬ</div><p style="margin:4px 0">${esc(x)}</p><div class="chips"><button class="chip" data-a="memYes" data-i="${i}">Запомнить</button><button class="chip" data-a="memNo" data-i="${i}">Нет</button></div></div>`).join('')}
-  <div class="chips">${['План на сегодня', 'Как я?', 'Дай совет', 'Закономерности'].map(q => `<button class="chip" data-a="askq" data-q="${q}">${q}</button>`).join('')}</div>
+  <div class="chips">${['План на сегодня', 'Как я?', 'Дай совет', 'Закономерности', 'Цели'].map(q => `<button class="chip" data-a="askq" data-q="${q}">${q}</button>`).join('')}</div>
   <textarea id="aq" style="min-height:64px" placeholder="Сообщение"></textarea><button class="btn" data-a="ask" ${S.ui.asking ? 'disabled' : ''}>${S.ui.asking ? 'Думаю…' : 'Отправить'}</button>${ms.length ? '<button class="lk" style="color:var(--mu)" data-a="clearChat">Очистить диалог</button>' : ''}`;
 };
 
@@ -514,11 +896,12 @@ V.settings = () => {
   const t2 = m => hm(m);
   return top('Профиль и настройки') + `<div class="card"><div class="lab">ПРОФИЛЬ</div><input type="text" id="sn" placeholder="Имя" value="${esc(st.name)}">
   <div class="lab" style="margin-top:8px">РАБОЧИЙ ДЕНЬ</div><div class="grid3"><label class="mu sm">Начало<input type="time" id="s1" value="${t2(st.dayStart)}"></label><label class="mu sm">Конец<input type="time" id="s2" value="${t2(st.dayEnd)}"></label><label class="mu sm">Обед<input type="time" id="s3" value="${t2(st.lunch)}"></label></div><button class="btn sm2" data-a="saveProf">Сохранить</button></div>
-  <div class="card"><div class="lab">ИИ — CLAUDE</div>${chk('ac', 'Подключить Claude (через ваш аккаунт claude.ai, без API-ключа)', st.aiConsent)}${chk('aj', 'Разрешить отправлять дневник и личные факты из памяти', st.aiJournal)}${chk('ar', 'Разрешить отправлять трекер восстановления', st.aiRecovery)}<button class="btn sm2" data-a="saveAi">Применить</button></div>
-  <div class="card"><div class="lab">ПЕРЕНОС ИЗ ANDROID-ПРИЛОЖЕНИЯ</div><p class="mu sm" style="margin-top:0">В Android-версии: Настройки → Экспорт резервной копии. Выберите здесь файл .lifeos и введите его пароль. Данные этой страницы будут заменены (фото и Health Connect не переносятся).</p>
+  ${hasClaude() ? '' : '<div class="card"><div class="lab">ИИ</div><p class="mu sm" style="margin:0">На вашем сервере ИИ Claude недоступен: он работает только внутри claude.ai. Ассистент и советы используют локальный алгоритм — данные не покидают телефон.</p></div>'}
+  ${!hasClaude() ? '' : `<div class="card"><div class="lab">ИИ — CLAUDE</div>${chk('ac', 'Подключить Claude (через ваш аккаунт claude.ai, без API-ключа)', st.aiConsent)}${chk('aj', 'Разрешить отправлять дневник и личные факты из памяти', st.aiJournal)}${chk('ar', 'Разрешить отправлять трекер восстановления', st.aiRecovery)}<button class="btn sm2" data-a="saveAi">Применить</button></div>`}
+  <div class="card"><div class="lab">РЕЗЕРВНАЯ КОПИЯ И ПЕРЕНОС</div><p class="mu sm" style="margin-top:0">Файл .lifeos зашифрован паролем и совместим с Android и iOS-версией. Восстановление заменяет данные этого приложения (фото и данные «Здоровья» в копию не входят).</p>
   <input type="file" id="bf"><input type="password" id="bp" placeholder="Пароль копии"><button class="btn sm2" data-a="import">${S.ui.importing ? 'Переношу…' : 'Импортировать'}</button>
-  <div class="lab" style="margin-top:12px">КОПИЯ ДЛЯ ANDROID</div><input type="password" id="ep" placeholder="Пароль новой копии (мин. 8 символов)"><button class="btn gh sm2" data-a="export">Сохранить копию .lifeos</button></div>
-  <div class="card"><div class="lab">ДАННЫЕ</div><p class="mu sm" style="margin-top:0">${S.mode === 'db' ? 'Хранятся в приватном хранилище этой страницы в claude.ai: видны только вам, доступны с любого устройства, где вы вошли.' : 'Хранятся только в этом браузере.'}</p>
+  <div class="lab" style="margin-top:12px">СОЗДАТЬ КОПИЮ</div><input type="password" id="ep" placeholder="Пароль новой копии (мин. 8 символов)"><button class="btn gh sm2" data-a="export">Сохранить копию .lifeos</button>${hasClaude() ? '' : '<p class="mu sm" style="margin:0">Сохраняйте копию раз в неделю: данные хранятся только на этом iPhone, сервер их не получает.</p>'}</div>
+  <div class="card"><div class="lab">ДАННЫЕ</div><p class="mu sm" style="margin-top:0">${S.mode === 'db' ? 'Хранятся в приватном хранилище этой страницы в claude.ai: видны только вам, доступны с любого устройства, где вы вошли.' : 'Хранятся только на этом устройстве, внутри приложения LIFE OS на экране «Домой». Сервер отдаёт лишь файлы приложения и ваших данных не видит. Важно: в Safari и в значке на экране «Домой» хранилища разные.'}</p>
   <input type="text" id="wipe" placeholder="Для удаления всего введите УДАЛИТЬ"><button class="btn gh sm2" data-a="wipe" style="color:var(--da)">Удалить все данные</button></div>
   <p class="mu sm">LIFE OS не является медицинским диагностическим инструментом. Без рекламы и аналитики.</p>`;
 };
@@ -559,28 +942,43 @@ A.onboard = () => { if (!$('#oa').checked) return toast('Отметьте сог
 A.toggle = el => { const id = Number(el.dataset.id); setTasks(tasks().map(t => t.id === id ? Object.assign({}, t, { done: !t.done, completedAt: !t.done ? Date.now() : null }) : t)); render(); };
 A.saveMorning = () => {
   const c = Object.assign({}, day(today()).checkin || {}, { sleepHours: sv('sh'), sleepQuality: sv('sq'), energy: sv('en'), mood: sv('mo'), stress: sv('stx'), focus: sv('fo'), morningIntention: val('in').trim(), morningDone: true, updatedAt: Date.now() });
+  const av = sv('av'); c.availableMin = av != null ? Math.round(av * 60) : (c.availableMin ?? null);
   const patch = { checkin: c }; const cr = sv('cr'); if (cr != null) patch.recovery = Object.assign({}, day(today()).recovery || {}, { craving: cr });
-  setDay(today(), patch); S.stack = []; S.route = 'plan'; S.ui.planTab = 'day'; render(); window.scrollTo(0, 0);
+  setDay(today(), patch); syncGoalActions(today()); S.stack = []; S.route = 'plan'; S.ui.planTab = 'day'; render(); window.scrollTo(0, 0);
 };
 A.saveEvening = () => {
-  const c = Object.assign({}, day(today()).checkin || {}, { dayRating: sv('dr'), eveningMood: sv('em'), eveningEnergy: sv('ee'), wins: val('wins').trim(), lessons: val('les').trim(), gratitude: val('gr').trim(), tomorrowFocus: val('tf').trim(), eveningDone: true, updatedAt: Date.now() });
-  setDay(today(), { checkin: c });
-  const tm = addD(today(), 1); let items = tasks().map(t => t.date === today() && !t.done && $('#mv' + t.id)?.checked ? Object.assign({}, t, { date: tm, startMin: null }) : t);
-  if ($('#ft').checked && c.tomorrowFocus) items = items.concat([{ id: newId(), title: c.tomorrowFocus, notes: '', date: tm, priority: 3, estimateMin: 60, energy: 2, startMin: null, done: false, goalId: null, createdAt: Date.now(), completedAt: null }]);
+  const dt = today(), tm = addD(dt, 1);
+  const c = Object.assign({}, day(dt).checkin || {}, { dayRating: sv('dr'), eveningMood: sv('em'), eveningEnergy: sv('ee'), wins: val('wins').trim(), lessons: val('les').trim(), tomorrowFocus: val('tf').trim(), eveningDone: true, updatedAt: Date.now() });
+  const tt = tasks().filter(t => t.date === dt);
+  setDay(dt, { checkin: c, results: { planned: tt.length, done: tt.filter(t => t.done).length, at: Date.now() } });
+  const ws = weekStart(dt);
+  const gs = goals().map(g => {
+    const x = JSON.parse(JSON.stringify(g)); let ch = false;
+    (x.weekly || []).forEach(w => { const e = $('#wk_' + g.id + '_' + w.id); const v = e && e.value !== '' ? Number(e.value) : 0; if (v > 0) { x.weekLog = x.weekLog || {}; const o = x.weekLog[ws] = x.weekLog[ws] || {}; o[w.id] = (o[w.id] || 0) + v; ch = true; } });
+    const me = $('#gm_' + g.id); if (me && me.value !== '' && x.metric && Number(me.value) !== x.metric.current) { x.metric.current = Number(me.value); x.metric.updatedAt = Date.now(); ch = true; if (x.metric.target) x.progress = Math.min(100, Math.round(x.metric.current / x.metric.target * 100)); }
+    return ch ? x : g;
+  });
+  put('goals', { items: gs });
+  const moved = [];
+  let items = tasks().map(t => { if (t.date === dt && !t.done && $('#mv' + t.id)?.checked) { moved.push(t.title); return Object.assign({}, t, { date: tm, startMin: null, fixed: false, why: 'перенесено с ' + short(dt) + ' — не выполнено' }); } return t; });
+  if ($('#ft').checked && c.tomorrowFocus) items = items.concat([{ id: newId(), title: c.tomorrowFocus, notes: '', date: tm, priority: 3, estimateMin: 60, energy: 2, startMin: null, done: false, goalId: null, why: 'главный фокус из вечерней отметки', createdAt: Date.now(), completedAt: null }]);
   setTasks(items);
+  if (moved.length) logPlan(tm, 'Перенесено с вечера ' + short(dt) + ': ' + moved.join(', ') + ' — не выполнено.');
   if ($('#sl').checked && c.lessons) put('memory', { items: memory().concat([{ id: newId(), category: 'LESSON', content: c.lessons, source: 'EVENING', sensitive: false, pinned: false, createdAt: Date.now(), updatedAt: Date.now() }]) });
   toast('День сохранён. Хорошего отдыха.'); tab('today');
 };
 A.pt = el => { S.ui.planTab = el.dataset.k; render(); };
 A.tf = el => { S.ui.taskFilter = el.dataset.k; render(); };
 A.replan = () => { S.ui.planNow = nowMin(); render(); toast('План перестроен от ' + hm(S.ui.planNow)); };
-A.overflow = () => { const ids = S.ui.lastPlan.over.map(t => t.id), tm = addD(today(), 1); setTasks(tasks().map(t => ids.includes(t.id) ? Object.assign({}, t, { date: tm, startMin: null }) : t)); toast('Перенесено на завтра: ' + ids.length); render(); };
+A.overflow = () => { const P = S.ui.lastPlan, ids = P.over.map(t => t.id), tm = addD(today(), 1); setTasks(tasks().map(t => ids.includes(t.id) ? Object.assign({}, t, { date: tm, startMin: null, why: 'перенесено с ' + short(today()) + ': ' + (P.why[t.id] || 'не поместилось') }) : t)); P.over.forEach(t => logPlan(today(), `«${t.title}» перенесено на завтра — ${P.why[t.id] || 'не поместилось'}.`)); toast('Перенесено на завтра: ' + ids.length); render(); };
+A.syncDay = () => { const ch = syncGoalActions(today()); toast(ch.length ? 'Изменений: ' + ch.length + ' — причины в «Почему план такой»' : 'План уже соответствует состоянию и целям'); render(); };
 A.accept = () => { const m = {}; S.ui.lastPlan.blocks.forEach(b => { if (b.id) m[b.id] = b.s; }); setTasks(tasks().map(t => t.id in m && !t.fixed ? Object.assign({}, t, { startMin: m[t.id] }) : t)); toast('План принят. Время задач сохранено.'); render(); };
 A.opt = el => { const n = el.dataset.n; let v = el.dataset.v; if (n !== 'date') v = v === '' ? '' : Number(v); S.ui.form[n] = v; el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === el)); if (n === 'date' && $('#tdate')) $('#tdate').value = v; };
 A.saveTask = () => {
   const title = val('tt').trim(); if (!title) return toast('Введите название');
   const F = S.ui.form, old = tasks().find(t => t.id === S.arg), date = F.date || null;
   const t = Object.assign({ id: newId(), createdAt: Date.now(), done: false, completedAt: null, startMin: null }, old || {}, { title, notes: val('tn').trim(), date, priority: F.priority, energy: F.energy, estimateMin: Math.max(5, Number(val('te')) || 30), goalId: F.goalId === '' ? null : F.goalId });
+  if (old && old.action && (old.title !== title || old.estimateMin !== t.estimateMin)) { t.userEdited = true; t.why = 'изменено вами'; }
   const tv = val('ttime');
   if (tv) { const [h, m] = tv.split(':').map(Number); t.startMin = h * 60 + m; t.fixed = true; if (!date) t.date = today(); }
   else { if (t.fixed) t.startMin = null; t.fixed = false; if (old && old.date !== date) t.startMin = null; }
@@ -607,8 +1005,18 @@ A.an = el => { S.ui.an = Number(el.dataset.k); render(); };
 A.recOn = () => { const n = Math.max(0, Number(val('rd')) || 0); setSettings({ recoveryEnabled: true, recoveryLabel: val('rl').trim() || 'Алкоголь', recoveryStart: addD(today(), -n) }); render(); };
 A.recOff = () => { if (!S.ui.sure) { S.ui.sure = 1; toast('Нажмите ещё раз, чтобы выключить'); return; } S.ui.sure = 0; setSettings({ recoveryEnabled: false }); render(); };
 A.saveRec = () => { const sy = SYMPTOMS.map(s => s[0]).filter(k => $('#sy_' + k).checked); setDay(today(), { recovery: { craving: sv('rc'), lapse: $('#rlp').checked, triggers: val('rt').trim(), symptoms: sy, note: val('rn').trim(), updatedAt: Date.now() } }); toast('Сохранено'); render(); };
-A.saveGoal = () => { const title = val('gt').trim(); if (!title) return toast('Введите цель'); const old = goals().find(g => g.id === S.arg); const g = Object.assign({ id: newId(), createdAt: Date.now(), archived: false, targetDate: null }, old || {}, { title, description: val('gd').trim(), horizon: val('gh'), progress: Number($('#gp').value), archived: $('#ga') ? $('#ga').checked : false }); put('goals', { items: old ? goals().map(x => x.id === old.id ? g : x) : goals().concat([g]) }); back(); };
-A.delGoal = () => { if (!S.ui.sure) { S.ui.sure = 1; toast('Нажмите ещё раз, чтобы удалить'); return; } S.ui.sure = 0; put('goals', { items: goals().filter(g => g.id !== S.arg) }); back(); };
+A.gfAdd = el => { const F = readGF(); F[el.dataset.k].push(el.dataset.k === 'weekly' ? { id: newId(), title: '', target: 1, auto: 'manual' } : { id: newId(), title: '', min: '', est: 30 }); render(); };
+A.gfDel = el => { const F = readGF(); F[el.dataset.k].splice(Number(el.dataset.i), 1); render(); };
+A.saveGoal = () => {
+  const F = readGF(), title = (F.title || '').trim(); if (!title) return toast('Введите цель');
+  const old = goals().find(g => g.id === S.arg), mt = F.metric;
+  if (old && old.metric && mt && mt.current !== old.metric.current) mt.updatedAt = Date.now();
+  const g = Object.assign({ id: newId(), createdAt: Date.now(), archived: false, targetDate: null, weekLog: {} }, old || {}, { title, description: (F.description || '').trim(), horizon: F.horizon, progress: mt && mt.target ? Math.min(100, Math.round((mt.current || 0) / mt.target * 100)) : F.progress || 0, archived: !!F.archived, sensitive: !!F.sensitive, metric: mt && mt.name ? mt : null, weekly: F.weekly.filter(w => w.title.trim()), daily: F.daily.filter(a => a.title.trim()) });
+  put('goals', { items: old ? goals().map(x => x.id === old.id ? g : x) : goals().concat([g]) }); S.ui.gf = null; toast('Цель сохранена'); back();
+};
+A.delGoal = () => { if (!S.ui.sure) { S.ui.sure = 1; toast('Нажмите ещё раз, чтобы удалить'); return; } S.ui.sure = 0; put('goals', { items: goals().filter(g => g.id !== S.arg) }); S.ui.gf = null; back(); };
+A.wkInc = el => { const id = Number(el.dataset.id), wid = Number(el.dataset.w), ws = weekStart(today()); put('goals', { items: goals().map(g => { if (g.id !== id) return g; const x = JSON.parse(JSON.stringify(g)); x.weekLog = x.weekLog || {}; const o = x.weekLog[ws] = x.weekLog[ws] || {}; o[wid] = (o[wid] || 0) + 1; return x; }) }); render(); };
+A.proposeDirections = () => { const cur = (get('review') || {}).items || [], have = new Set(goals().map(g => g.title.toLowerCase()).concat(cur.map(x => x.text.toLowerCase()))); const add = directionProposals().filter(x => !have.has(x.text.toLowerCase())).map((x, i) => Object.assign({ id: newId() + i, accept: true, date: null, stale: '' }, x)); put('review', { items: cur.concat(add), chess: (get('review') || {}).chess || 0 }); go('review'); };
 A.editMem = el => { S.ui.memEdit = Number(el.dataset.id); render(); window.scrollTo(0, 0); };
 A.saveMem = () => { const content = val('mt').trim(); if (!content) return toast('Пусто'); const old = memory().find(m => m.id === S.ui.memEdit); const m = Object.assign({ id: newId(), category: 'FACT', source: 'USER', createdAt: Date.now() }, old || {}, { content, sensitive: $('#ms').checked, pinned: $('#mp').checked, updatedAt: Date.now() }); put('memory', { items: old ? memory().map(x => x.id === old.id ? m : x) : memory().concat([m]) }); S.ui.memEdit = null; toast('Сохранено'); render(); };
 A.delMem = () => { put('memory', { items: memory().filter(m => m.id !== S.ui.memEdit) }); S.ui.memEdit = null; render(); };
@@ -624,7 +1032,7 @@ async function doAsk(q) {
   add({ role: 'user', text: q });
   const rem = /^\s*запомни[,:]?\s+(.+)/i.exec(q);
   if (rem) { put('memory', { items: memory().concat([{ id: newId(), category: 'FACT', content: rem[1].trim(), source: 'USER', sensitive: false, pinned: false, createdAt: Date.now(), updatedAt: Date.now() }]) }); add({ role: 'assistant', text: 'Сохранено в память: «' + rem[1].trim() + '».' }); render(); return; }
-  if (!settings().aiConsent) { add({ role: 'assistant', text: localReply(q) }); render(); return; }
+  if (!settings().aiConsent || !hasClaude()) { add({ role: 'assistant', text: localReply(q) }); render(); return; }
   S.ui.asking = true; render();
   const hist = chat().slice(-9, -1).map(m => (m.role === 'user' ? 'Пользователь: ' : 'Ассистент: ') + m.text.slice(0, 1200)).join('\n');
   const prompt = SYS + '\n\nКонтекст пользователя:\n' + context(q) + (hist ? '\n\nНедавний диалог:\n' + hist : '') + '\n\nСообщение пользователя: ' + q;
@@ -656,6 +1064,52 @@ A.react = el => { const d = today(), recs = (day(d).recs || []).slice(), i = Num
 A.saveProf = () => { const tm = id => { const [h, m] = (val(id) || '00:00').split(':').map(Number); return h * 60 + m; }; setSettings({ name: val('sn').trim(), dayStart: tm('s1'), dayEnd: tm('s2'), lunch: tm('s3') }); toast('Сохранено'); };
 A.saveAi = () => { setSettings({ aiConsent: $('#ac').checked, aiJournal: $('#aj').checked, aiRecovery: $('#ar').checked }); toast('Настройки ИИ сохранены'); };
 A.wipe = () => { if (val('wipe').trim() !== 'УДАЛИТЬ') return toast('Введите УДАЛИТЬ для подтверждения'); Object.keys(S.docs).forEach(drop); toast('Все данные удалены'); S.stack = []; S.route = 'today'; render(); };
+
+A.hPick = el => { S.ui.hEdit = el.dataset.k; render(); const f = $('#hd'); if (f) f.scrollIntoView({ block: 'center' }); };
+A.hSave = () => {
+  const d = normDate(val('hd')); if (!d) return toast('Укажите дату'); if (d > today()) return toast('Дата в будущем');
+  const r = {}; let n = 0; HKEYS.forEach(([k]) => { const v = num(val('h_' + k)); if (v != null) { r[k] = v; n++; } });
+  if (!n) return toast('Заполните хотя бы одно поле');
+  if (r.sleepHours != null && (r.sleepHours < 0 || r.sleepHours > 16)) return toast('Сон: от 0 до 16 часов');
+  if ((r.hrAvg != null && (r.hrAvg < 25 || r.hrAvg > 220)) || (r.restingHr != null && (r.restingHr < 25 || r.restingHr > 150))) return toast('Проверьте пульс');
+  putHealth({ [d]: r }, 'manual'); if (d === today()) syncGoalActions(d); S.ui.hEdit = d; toast('Сохранено вручную: ' + short(d)); render();
+};
+async function afterHealthImport(res, label) {
+  if (res.n) { const ch = syncGoalActions(today()); toast(`${label}: ${res.n} значений${res.kept ? ', ручные сохранены' : ''}${ch.length ? '. План поправлен' : ''}`); }
+  else toast(`${label}: подходящих данных не найдено`);
+}
+A.hImport = async () => {
+  const f = $('#hf').files[0]; if (!f) return toast('Выберите export.zip или export.xml');
+  S.ui.hBusy = 'Читаю файл…'; render();
+  try {
+    const since = addD(today(), -60), { rows, records } = await parseAppleHealthFile(f, since, n => { S.ui.hBusy = 'Прочитано ' + Math.round(n / 1e6) + ' млн символов…'; const b = $('[data-a="hImport"]'); if (b) b.textContent = S.ui.hBusy; });
+    const res = putHealth(rows, 'apple-export', `файл ${f.name}, записей ${records}`);
+    S.ui.hBusy = ''; render(); await afterHealthImport(res, 'Apple Health');
+  } catch (e) { S.ui.hBusy = ''; render(); toast('Не удалось: ' + (e.message || 'ошибка чтения')); }
+};
+A.hPaste = async () => {
+  try { const rows = parseHealthText(val('hc')); const k = Object.keys(rows); if (!k.length) return toast('Не нашёл строк с датой');
+    if (k.some(d => d > today())) return toast('Есть даты в будущем — проверьте');
+    const res = putHealth(rows, 'csv'); render(); await afterHealthImport(res, 'Импорт текста');
+  } catch (e) { toast('Не удалось разобрать: ' + (e.message || 'формат')); }
+};
+A.mExtract = async () => {
+  let t = val('mx'); const f = $('#mf').files[0];
+  if (f) { if (f.size > 5e6) return toast('Файл больше 5 МБ — вставьте нужную часть текстом'); t = await f.text() + '\n' + t; }
+  if (!t.trim()) return toast('Вставьте текст или выберите файл');
+  const r = extractMemory(t), cur = get('review') || { items: [] };
+  if (!r.items.length) return toast(r.chess ? 'Нашлись только записи про шахматы — они пропущены' : 'Не нашёл утверждений для разбора');
+  put('review', { items: (cur.items || []).concat(r.items), chess: (cur.chess || 0) + r.chess, at: Date.now() }); go('review');
+};
+const rvSet = (id, patch) => { const R = get('review') || { items: [] }; put('review', Object.assign({}, R, { items: R.items.map(x => x.id === id ? Object.assign({}, x, patch) : x) })); };
+A.rvDel = el => { const R = get('review'), id = Number(el.dataset.id); put('review', Object.assign({}, R, { items: R.items.filter(x => x.id !== id) })); render(); };
+A.rvClear = () => { if (!S.ui.sure) { S.ui.sure = 1; toast('Нажмите ещё раз — все непроверенные пункты будут отброшены'); return; } S.ui.sure = 0; drop('review'); back(); };
+A.rvApply = () => {
+  const R = get('review') || { items: [] }, sel = R.items.filter(x => x.accept && x.text.trim());
+  if (!sel.length) return toast('Ничего не отмечено');
+  const { ng, nm } = applyReview(sel); drop('review'); syncGoalActions(today());
+  toast(`Сохранено: целей ${ng}, записей в память ${nm}`); S.stack = []; S.route = 'goals'; render(); window.scrollTo(0, 0);
+};
 
 // ---------- перенос с Android: AES-GCM + PBKDF2, ZIP ----------
 const MAGIC = new TextEncoder().encode('LIFEOS1');
@@ -706,7 +1160,7 @@ function zipOne(name, data) {
 }
 A.export = async () => {
   const pw = val('ep'); if (pw.length < 8) return toast('Пароль — минимум 8 символов');
-  const dl = window.claude && claude.use ? await claude.use('downloads') : null; if (!dl) return toast('Сохранение файлов недоступно в этом окне');
+  const dl = hasClaude() ? await claude.use('downloads') : null;
   const all = days('0000'), recs = [];
   all.forEach(d => (d.recs || []).forEach(r => recs.push({ id: newId() + recs.length, createdAt: Date.now(), date: d.date, text: r.text, source: r.source, reaction: r.reaction ?? null })));
   const j = { format: 1, exportedAt: Date.now(), checkins: all.filter(d => d.checkin).map(d => Object.assign({ date: d.date }, d.checkin)), tasks: tasks(), journal: journal(), goals: goals(),
@@ -714,14 +1168,21 @@ A.export = async () => {
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await deriveKey(pw, salt), zipOne('data.json', new TextEncoder().encode(JSON.stringify(j)))));
   const out = new Uint8Array(35 + ct.length); out.set(MAGIC); out.set(salt, 7); out.set(iv, 23); out.set(ct, 35);
-  try { await dl.save({ filename: 'lifeos-web-' + today() + '.lifeos', data: new Blob([out], { type: 'application/octet-stream' }) }); toast('Копия сохранена'); } catch (e) { toast('Сохранение отменено'); }
+  const name = 'lifeos-web-' + today() + '.lifeos', blob = new Blob([out], { type: 'application/octet-stream' });
+  try {
+    if (dl) await dl.save({ filename: name, data: blob });
+    else { const file = new File([blob], name, { type: 'application/octet-stream' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: 'LIFE OS — резервная копия' });
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); } }
+    setSettings({ lastBackup: Date.now() }); toast('Копия готова — сохраните её в «Файлы» или iCloud');
+  } catch (e) { toast('Сохранение отменено'); }
 };
 
 // ---------- события ----------
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-a],[data-go],[data-tab]'); if (!t) return;
   if (t.dataset.tab) { if (t.dataset.tab === 'quick') { S.ui.parsed = null; go('quick'); } else tab(t.dataset.tab); return; }
-  if (t.dataset.go) { if (t.dataset.go === 'task' || t.dataset.go === 'goal') { S.ui.form = null; S.ui.sure = 0; } go(t.dataset.go, t.dataset.id ? Number(t.dataset.id) : null); return; }
+  if (t.dataset.go) { if (t.dataset.go === 'task' || t.dataset.go === 'goal') { S.ui.form = null; S.ui.gf = null; S.ui.sure = 0; } if (t.dataset.k === 'tomorrow') { S.ui.planTab = 'all'; S.ui.taskFilter = 'tom'; } else if (t.dataset.go === 'plan') S.ui.planTab = 'day'; if (t.dataset.go === 'health') S.ui.hEdit = null; go(t.dataset.go, t.dataset.id ? Number(t.dataset.id) : null); return; }
   const fn = A[t.dataset.a]; if (fn) { if (t.dataset.a !== 'delTask' && t.dataset.a !== 'delGoal' && t.dataset.a !== 'recOff') S.ui.sure = 0; fn(t); }
 });
 document.addEventListener('input', e => {
@@ -733,9 +1194,11 @@ document.addEventListener('input', e => {
   if (t.id === 'rlp' || t.id.startsWith('sy_')) { const sy = SYMPTOMS.map(s => s[0]).filter(k => $('#sy_' + k).checked); $('#ral').innerHTML = alertHtml(safetySym(sy)); }
 });
 document.addEventListener('change', e => { const t = e.target;
+  if (t.dataset && t.dataset.rv) { const id = Number(t.dataset.id); rvSet(id, { [t.dataset.rv]: t.type === 'checkbox' ? t.checked : t.value }); if (t.type === 'checkbox') { const b = $('[data-a="rvApply"]'); if (b) b.textContent = 'Сохранить отмеченные (' + get('review').items.filter(x => x.accept).length + ')'; } return; }
   if (t.id === 'tdate' && S.ui.form) { S.ui.form.date = t.value; document.querySelectorAll('[data-n="date"]').forEach(c => c.classList.toggle('on', c.dataset.v === t.value)); } if (t.id && t.id.startsWith('sy_')) { const sy = SYMPTOMS.map(s => s[0]).filter(k => $('#sy_' + k).checked); $('#ral').innerHTML = alertHtml(safetySym(sy)); } });
 
-window.__lifeos = { parseInput, buildPlan, readiness, safetyText, zipOne, unzip, CRC, deriveKey };
+window.__lifeos = { parseInput, buildPlan, readiness, safetyText, zipOne, unzip, CRC, deriveKey, parseHealthText, parseAppleHealthFile, hkScan, hkAcc, hkFinish, extractMemory, adjustFor, weekProgress, directionProposals, S };
+if ('serviceWorker' in navigator && !hasClaude() && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 boot();
 }
 </script>

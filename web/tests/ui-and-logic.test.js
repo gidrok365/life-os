@@ -3,7 +3,7 @@ const fs = require('fs');
 const assert = require('assert');
 const { webcrypto } = require('crypto');
 
-const html = fs.readFileSync('/home/claude/lifeos-web/index.html', 'utf8');
+const html = fs.readFileSync('' + require('path').join(__dirname, '../index.html') + '', 'utf8');
 const errors = [];
 const dom = new JSDOM(html, {
   runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://example.org/',
@@ -61,7 +61,7 @@ const text = () => d.getElementById('app').textContent;
   clickText('Начать'); assert(text().includes('Личная операционная'), 'consent required');
   d.getElementById('oa').checked = true; clickText('Начать');
   assert(text().includes('Кос') && text().includes('ГЛАВНОЕ СЕГОДНЯ'), 'today screen');
-  assert(text().includes('Вы не вошли в claude.ai'), 'local note');
+  assert(!text().includes('Вы не вошли в claude.ai'), 'no claude note on self-hosted');
 
   // утренний опрос
   clickText('Утренний опрос');
@@ -97,7 +97,7 @@ const text = () => d.getElementById('app').textContent;
   assert(text().includes('Тестовая запись дня'), 'journal saved');
 
   // ещё → разделы
-  for (const [r, must] of [['state', 'СОСТАВЛЯЮЩИЕ'], ['analytics', 'САМОЧУВСТВИЕ'], ['recovery', 'ОТ ЧЕГО'], ['goals', 'Новая цель'], ['assistant', 'Подключить Claude'], ['memory', 'НОВЫЙ ФАКТ'], ['settings', 'ПЕРЕНОС ИЗ ANDROID']]) {
+  for (const [r, must] of [['state', 'СОСТАВЛЯЮЩИЕ'], ['analytics', 'САМОЧУВСТВИЕ'], ['recovery', 'ОТ ЧЕГО'], ['goals', 'Новая цель'], ['assistant', 'Локальный алгоритм'], ['memory', 'НОВЫЙ ФАКТ'], ['settings', 'РЕЗЕРВНАЯ КОПИЯ'], ['health', 'ВВЕСТИ ВРУЧНУЮ'], ['mimport', 'Извлечь и показать']]) {
     click('[data-tab="more"]'); click(`[data-go="${r}"]`); assert(text().includes(must), r);
   }
   // восстановление
