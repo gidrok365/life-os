@@ -60,7 +60,7 @@ const text = () => d.getElementById('app').textContent;
   d.getElementById('on').value = 'Кос';
   clickText('Начать'); assert(text().includes('Личная операционная'), 'consent required');
   d.getElementById('oa').checked = true; clickText('Начать');
-  assert(text().includes('Кос') && text().includes('ГЛАВНОЕ СЕГОДНЯ'), 'today screen');
+  assert(text().includes('ГЛАВНОЕ СЕЙЧАС') && text().includes('Сегодня'), 'today screen');
   assert(!text().includes('Вы не вошли в claude.ai'), 'no claude note on self-hosted');
 
   // утренний опрос
@@ -86,33 +86,33 @@ const text = () => d.getElementById('app').textContent;
   assert(d.querySelector('.task.done'), 'task toggled');
 
   // быстрый ввод
-  click('[data-tab="quick"]');
+  w.__lifeos.go('quick');
   d.getElementById('qt').value = 'Настроение 6, нужно позвонить клиенту';
   clickText('Разобрать'); assert(text().includes('Позвонить клиенту'));
   clickText('Подтвердить и сохранить'); assert(text().includes('Позвонить клиенту'), 'quick task in plan');
 
   // дневник
-  click('[data-tab="journal"]'); clickText('Новая запись');
+  w.__lifeos.tab('journal'); clickText('Новая запись');
   d.getElementById('jt').value = 'Тестовая запись дня'; clickText('Сохранить');
   assert(text().includes('Тестовая запись дня'), 'journal saved');
 
   // ещё → разделы
   for (const [r, must] of [['state', 'СОСТАВЛЯЮЩИЕ'], ['analytics', 'САМОЧУВСТВИЕ'], ['recovery', 'ОТ ЧЕГО'], ['goals', 'Новая цель'], ['assistant', 'Локальный алгоритм'], ['memory', 'НОВЫЙ ФАКТ'], ['settings', 'РЕЗЕРВНАЯ КОПИЯ'], ['health', 'ВВЕСТИ ВРУЧНУЮ'], ['mimport', 'Извлечь и показать']]) {
-    click('[data-tab="more"]'); click(`[data-go="${r}"]`); assert(text().includes(must), r);
+    w.__lifeos.tab('more'); click(`[data-go="${r}"]`); assert(text().includes(must), r);
   }
   // восстановление
-  click('[data-tab="more"]'); click('[data-go="recovery"]'); clickText('Включить трекер');
+  w.__lifeos.tab('more'); click('[data-go="recovery"]'); clickText('Включить трекер');
   assert(text().includes('дней подряд'));
   d.getElementById('sy_SEIZURE').checked = true; d.getElementById('sy_SEIZURE').dispatchEvent(new w.Event('change', { bubbles: true }));
   assert(text().includes('Сначала — медицинская помощь'), 'safety alert');
   // ассистент локально
-  click('[data-tab="more"]'); click('[data-go="assistant"]');
+  w.__lifeos.tab('more'); click('[data-go="assistant"]');
   [...d.querySelectorAll('[data-a="askq"]')][1].dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   await new Promise(r => setTimeout(r, 30));
   assert(text().includes('Индекс готовности'), 'local reply');
   d.getElementById('aq').value = 'запомни, что я не пью кофе после обеда'; clickText('Отправить');
   await new Promise(r => setTimeout(r, 30));
-  click('[data-tab="more"]'); click('[data-go="memory"]'); assert(text().includes('не пью кофе'), 'memory');
+  w.__lifeos.tab('more'); click('[data-go="memory"]'); assert(text().includes('не пью кофе'), 'memory');
 
   // персистентность в localStorage
   const saved = JSON.parse(w.localStorage.getItem('lifeos'));

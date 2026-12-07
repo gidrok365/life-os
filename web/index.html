@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LIFE OS</title>
-<meta name="theme-color" content="#0B0D12">
+<meta name="theme-color" content="#0A0D0C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,7 +17,7 @@
    PICTURE: кольцо готовности и временная шкала плана с крупными часами слева.
    COLOUR and TYPE: ночь #0B0D12, поверхности #151922, мятный #79E5AE, лавандовый #8B9CF8, янтарь #F4B860; Manrope.
    LAYOUT: одна колонка до 560px, нижняя навигация с микрофоном по центру, крупные касания 44px+. */
-:root{color-scheme:light dark;--bg:light-dark(#F4F5F8,#0B0D12);--sf:light-dark(#FFFFFF,#151922);--sf2:light-dark(#ECEEF3,#1C2130);--ln:light-dark(#DDE1E8,#262C3A);--ink:light-dark(#12151C,#F5F7FA);--mu:light-dark(#5B6475,#8C95A6);--pr:light-dark(#138A57,#79E5AE);--onpr:light-dark(#fff,#06140D);--se:light-dark(#4E5FD6,#8B9CF8);--wa:light-dark(#B7791F,#F4B860);--da:light-dark(#D64545,#FF7A7A)}
+:root{color-scheme:light dark;--bg:light-dark(#F3F5F4,#0A0D0C);--sf:light-dark(#FFFFFF,#121715);--sf2:light-dark(#E9EEEC,#18201D);--ln:light-dark(#D9E0DD,#222B28);--ink:light-dark(#0F1513,#EEF3F1);--mu:light-dark(#5A6662,#8E9A96);--pr:light-dark(#0E8A5F,#5FE3B0);--onpr:light-dark(#fff,#04140D);--se:light-dark(#4E5FD6,#8B9CF8);--wa:light-dark(#A86A12,#F2B45A);--da:light-dark(#D64545,#FF7A7A);--me:light-dark(#1F7FB0,#5BC8F5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -99,14 +99,86 @@ nav .mic svg{width:28px;height:28px;margin:0}
 .mrow input{margin:3px 0}.mrow .x{background:none;border:0;color:var(--mu);font-size:20px;min-height:40px;cursor:pointer}
 .prog{height:6px;background:var(--ln);border-radius:3px;margin:4px 0 8px}.prog i{display:block;height:6px;background:var(--pr);border-radius:3px}
 table.ht{width:100%;border-collapse:collapse;font-size:13px}table.ht th,table.ht td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--ln)}table.ht th:first-child,table.ht td:first-child{text-align:left}
+/* «Курс»: спокойная тёмная тема, выразительная типографика, просторные карточки.
+   Мятный — основные действия и подтверждённое; янтарный — важные сигналы и предположения. */
+#app{max-width:560px}
+.hdr{display:flex;align-items:center;gap:8px;margin:2px 0 0}.hdr .sp{flex:1}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.14em;font-size:13px}.brand svg{width:22px;height:22px}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:18px;position:relative;flex:none}
+.bell{color:var(--wa);font-weight:800}.bell i{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--wa);color:#1a1205;font-size:11px;font-style:normal;display:grid;place-items:center;padding:0 4px}
+.sub{color:var(--mu);font-size:14px;margin-top:18px;text-transform:capitalize}
+h1.big1{font-size:clamp(36px,10vw,52px);line-height:1;margin:2px 0 14px;font-weight:800;letter-spacing:-.035em}
+.card{border-radius:24px;padding:20px}
+.ti{width:22px;text-align:center;color:var(--mu);flex:none}.ti.big{font-size:20px;color:var(--pr);width:30px}
+.brief{background:linear-gradient(180deg,color-mix(in srgb,var(--pr) 7%,var(--sf)),var(--sf))}
+.bl{margin:6px 0 0;display:flex;gap:8px;align-items:baseline;font-size:15px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:var(--mu);transform:translateY(-1px)}
+.dot.pr{background:var(--pr)}.dot.wa{background:var(--wa)}.dot.me{background:var(--me)}.dot.se{background:var(--se)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.tile{border-radius:20px;padding:14px}.tile b{font-size:24px;letter-spacing:-.02em}.tile .src{margin-top:2px}
+.main{border-color:color-mix(in srgb,var(--wa) 45%,var(--ln));background:linear-gradient(180deg,color-mix(in srgb,var(--wa) 8%,var(--sf)),var(--sf))}
+.main h2{font-size:clamp(22px,6vw,28px);line-height:1.15;letter-spacing:-.02em;margin:4px 0 10px}
+.why2{font-size:14px;color:var(--mu)}.why2 b{color:var(--ink)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.acts button{min-height:48px;border-radius:14px;border:1px solid var(--ln);background:var(--sf2);font-weight:700;cursor:pointer;font-size:14px}
+.acts .go{grid-column:1/-1;background:var(--pr);color:var(--onpr);border:0;font-size:16px;min-height:54px}
+.ex{padding:14px 16px}.ex b{font-weight:700}
+.ask{border-color:color-mix(in srgb,var(--wa) 55%,var(--ln))}
+.chip.yes{background:var(--pr);color:var(--onpr);border-color:var(--pr);font-weight:700}
+.res{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}
+.goalhead .gt{font-size:20px;letter-spacing:-.01em}
+.pill{margin-top:12px;background:color-mix(in srgb,var(--pr) 12%,transparent);border-radius:14px;padding:10px 12px;font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:15px}.kv span{color:var(--mu)}.kv.tot{border-bottom:0;font-size:18px}.kv.tot span{color:var(--ink);font-weight:700}.kv.tot b{color:var(--pr)}
+.fun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.fs{background:var(--sf2);border-radius:14px;padding:10px}.fs b{display:block;font-size:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chain>div{border-left:2px solid var(--ln);padding:2px 0 10px 14px;position:relative}.chain>div::before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--pr)}
+.chain>div:last-child{padding-bottom:0}.chain b{display:block}
+.frow{display:flex;gap:10px;align-items:center;padding:10px 0;border:0;border-top:1px solid var(--ln);background:none;width:100%;text-align:left;cursor:pointer;min-height:44px}.frow:first-child{border-top:0}
+.src-row{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--ln)}.src-row:first-child{border-top:0;padding-top:0}
+.srcst{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.src-row input[type=file]{font-size:13px;margin-top:6px;max-width:100%}
+.sw{position:relative;width:46px;height:28px;display:inline-block;cursor:pointer}.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:14px;background:var(--ln);transition:background .2s;pointer-events:none}.sw i::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.sw input:checked+i{background:var(--pr)}.sw input:checked+i::after{transform:translateX(18px);background:var(--onpr)}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;text-align:center;font-size:12px}
+.bv{height:90px;display:flex;align-items:flex-end;background:var(--sf2);border-radius:10px;overflow:hidden}.bv i{display:block;width:100%;background:var(--pr);border-radius:10px 10px 0 0;min-height:2px}
+.bc .mn{color:var(--wa);font-weight:800;text-decoration:underline}
+.list-s{padding:6px 20px}
+.fab{position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:1px solid var(--ln);background:var(--sf2);color:var(--pr);display:grid;place-items:center;z-index:6;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+
+.seg{display:flex;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:4px;gap:4px;margin:6px 0 10px}.seg button{flex:1;border:0;background:none;border-radius:10px;min-height:40px;font-weight:700;color:var(--mu);cursor:pointer}.seg button.on{background:var(--pr);color:var(--onpr)}.seg.sm{margin:0}.seg.sm button{min-height:34px;font-size:13px;padding:0 10px}
+.hero{background:linear-gradient(180deg,color-mix(in srgb,var(--pr) 10%,var(--sf)),var(--sf));border-color:color-mix(in srgb,var(--pr) 35%,var(--ln))}
+.bignum{font-size:clamp(34px,9vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:4px 0 8px}
+.scn{background:var(--sf2);border:1px solid var(--ln);border-radius:16px;padding:10px;text-align:left;cursor:pointer;min-height:64px}.scn b{display:block;font-size:clamp(14px,4.2vw,18px);white-space:nowrap}.scn.on{border-color:var(--pr);box-shadow:inset 0 0 0 1px var(--pr)}
+.bar2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:10px;align-items:center;padding:5px 0}.bar2 i{display:block;height:8px;border-radius:4px;background:var(--sf2)}.bar2 i b{display:block;height:8px;border-radius:4px;background:var(--pr)}
+.pos{padding:10px 0;border-top:1px solid var(--ln)}.pos:first-of-type{border-top:0}
+.chip.sm{min-height:30px;padding:4px 10px;font-size:13px;cursor:default}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+.fin-t{display:block;width:100%;text-align:left;cursor:pointer;color:inherit}.mid{display:block;font-size:22px;letter-spacing:-.02em}
+nav .brandN{display:none}
+@media (min-width:900px){
+  #app{max-width:1120px;padding:32px 40px 60px 280px}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .cols>div>.card:first-child,.cols>div>.tiles:first-child{margin-top:0}
+  nav{top:0;bottom:0;right:auto;width:236px;border-top:0;border-right:1px solid var(--ln);padding:28px 16px}
+  nav .in{display:flex;flex-direction:column;align-items:stretch;gap:4px;max-width:none}
+  nav .brandN{display:flex;margin:0 10px 24px}
+  nav button{display:flex;align-items:center;gap:12px;font-size:15px;padding:10px 12px;border-radius:14px;text-align:left}
+  nav button.on{background:var(--sf2)}nav svg{margin:0}
+  
+  .hdr .brand{visibility:hidden}
+  .fab{bottom:28px;right:28px}
+  .toast{bottom:32px}
+}
 </style>
 <div id="app"><p class="mu" style="margin-top:40vh;text-align:center">LIFE OS загружается…</p></div>
-<nav id="nav" hidden><div class="in">
-<button data-tab="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Сегодня</button>
-<button data-tab="plan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/></svg>План</button>
-<button data-tab="quick" aria-label="Быстрый ввод"><span class="mic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3c0 3-2.5 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.4 2.7 6.2 6 6.7V21h2v-3.3c3.3-.5 6-3.3 6-6.7h-1.7z"/></svg></span></button>
-<button data-tab="journal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.33-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.82-1.83z"/></svg>Дневник</button>
-<button data-tab="more"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>Ещё</button>
+<nav id="nav" hidden aria-label="Разделы"><div class="in">
+<div class="brand brandN"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--pr)" d="M20 3c-8.5 0-15 4.2-15 11.5 0 1.6.4 3 1 4.2C7.6 14 11 10.6 16 8.5c-4 2.6-7 6.2-8.6 10.8 1.2.7 2.7 1.2 4.4 1.2C18.3 20.5 21 13 20 3z"/></svg>LIFE OS</div>
+<button data-tab="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4zm12.9 12.9 1.4-1.4 2.1 2.1-1.4 1.4zM1 11h3v2H1zm19 0h3v2h-3zM4.9 20.5l-1.4-1.4 2.1-2.1 1.4 1.4zM17.8 7.6l-1.4-1.4 2.1-2.1 1.4 1.4z"/></svg>Сегодня</button>
+<button data-tab="course"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 10a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>Курс</button>
+<button data-tab="finance"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 7h-1V5a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM5 5h13v2H5a1 1 0 0 1 0-2zm15 14H5a1 1 0 0 1-1-1V8.8c.3.1.6.2 1 .2h15v3h-3a2 2 0 0 0 0 4h3v3zm0-5v0h-3v-0z"/></svg>Финансы</button>
+<button data-tab="week"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9h3v11H5zm5.5-5h3v16h-3zM16 13h3v7h-3z"/></svg>Обзор</button>
+<button data-tab="sources"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7 3 3 4.8 3 7v10c0 2.2 4 4 9 4s9-1.8 9-4V7c0-2.2-4-4-9-4zm0 2c4.4 0 7 1.4 7 2s-2.6 2-7 2-7-1.4-7-2 2.6-2 7-2zm0 14c-4.4 0-7-1.4-7-2v-2.3c1.6.8 4.1 1.3 7 1.3s5.4-.5 7-1.3V17c0 .6-2.6 2-7 2zm0-5c-4.4 0-7-1.4-7-2V9.7C6.6 10.5 9.1 11 12 11s5.4-.5 7-1.3V12c0 .6-2.6 2-7 2z"/></svg>Источники</button>
 </div></nav>
 <script>
 {
@@ -134,7 +206,7 @@ const toast = t => { let e = $('.toast'); if (!e) { e = document.createElement('
 // На claude.ai — приватная база артефакта; на своём сервере (PWA) — только это устройство (localStorage).
 const hasClaude = () => !!(window.claude && window.claude.use);
 const S = { docs: {}, mode: 'loading', coll: null, q: {}, note: '', route: 'today', arg: null, stack: [], ui: {} };
-const FORMS = new Set(['morning','evening','task','jnew','quick','recovery','goal','mem','settings','assistant','health','mimport','review','memory']);
+const FORMS = new Set(['morning','evening','task','jnew','quick','recovery','goal','mem','settings','assistant','health','mimport','review','memory','courseSetup','fact','connect','server','planned','fop']);
 const get = id => S.docs[id];
 const day = d => get('day-' + d) || {};
 const tasks = () => (get('tasks') || {}).items || [];
@@ -314,6 +386,7 @@ function parseInput(input) {
 function localReply(q) {
   const t = q.toLowerCase(), d = day(today()), s = readiness(d.checkin), m = MODES[modeOf(s)];
   const sa = safetyText(q); if (sa) return sa[0] + '. ' + sa[1];
+  if (/главн|курс|воронк|прибыл|заявк/.test(t)) { const c = candidates(today())[0], g = bizGoal(); if (!g) return 'Бизнес-цель не настроена: «Курс» → «Настроить цель».'; const sm = bizSummary(g, today()); return (c ? 'Главное сейчас: ' + c.title + '\nПочему: ' + c.reasons.join('; ') + '.' : 'Действий по воронке сейчас нет.') + '\nМесяц: маржа ' + money(sm.margin, unitOf(g)) + (sm.profit != null ? ', прибыль ' + money(sm.profit, unitOf(g)) : ', расходы не указаны') + (sm.gap != null && sm.gap > 0 ? ', до цели ' + money(sm.gap, unitOf(g)) : '') + '.'; }
   if (/план|задач|что делать|сегодня/.test(t)) { const o = tasks().filter(x => x.date === today() && !x.done).sort((a, b) => b.priority - a.priority); return o.length ? m.t + '. ' + m.h + '\nГлавное сейчас:\n' + o.slice(0, 3).map(x => '• ' + x.title + ' (~' + x.estimateMin + ' мин)').join('\n') : 'На сегодня задач нет. Добавьте 1–3 главные во вкладке «План».'; }
   if (/как я|состояни|самочувств|готовност/.test(t)) return s == null ? 'Сегодняшних данных пока нет. Пройдите утренний опрос.' : 'Индекс готовности: ' + s + '/100 — ' + label(s).toLowerCase() + '. ' + m.h;
   if (/закономер|паттерн|анализ/.test(t)) { const p = patterns(); return p.length ? p.map(x => '• ' + x).join('\n') : 'Для закономерностей нужно хотя бы 7 дней опросов.'; }
@@ -405,7 +478,8 @@ async function zipEntryStream(file, re) {
   }
   throw new Error('в архиве нет export.xml');
 }
-function hkAcc() { return { steps: {}, hr: {}, rhr: {}, sleep: {}, wo: {}, records: 0 }; }
+function hkAcc() { return { steps: {}, hr: {}, rhr: {}, sleep: {}, wo: {}, names: {}, records: 0 }; }
+const hkName = (acc, k, n) => { if (!n) return; (acc.names[k] = acc.names[k] || {})[n] = 1; };
 const HK_SLEEP_ASLEEP = /Asleep/;
 function hkScan(chunk, acc, since) {
   const re = /<(Record|Workout)\s([^>]*)>/g; let m;
@@ -416,16 +490,16 @@ function hkScan(chunk, acc, since) {
       const dur = parseFloat(at('duration')), unit = at('durationUnit') || 'min', d = sd.slice(0, 10);
       const min = unit === 'min' ? dur : unit === 's' || unit === 'sec' ? dur / 60 : unit === 'hr' || unit === 'h' ? dur * 60 : dur;
       if (isFinite(min)) (acc.wo[d] = acc.wo[d] || []).push({ type: (at('workoutActivityType') || '').replace('HKWorkoutActivityType', ''), min: Math.round(min) });
-      acc.records++; continue;
+      hkName(acc, 'workout', at('sourceName')); acc.records++; continue;
     }
     const type = at('type'); if (!type) continue;
-    if (type === 'HKQuantityTypeIdentifierStepCount') { const d = sd.slice(0, 10), src = at('sourceName') || '?', o = acc.steps[d] = acc.steps[d] || {}; o[src] = (o[src] || 0) + (parseFloat(at('value')) || 0); acc.records++; }
-    else if (type === 'HKQuantityTypeIdentifierHeartRate') { const d = sd.slice(0, 10), o = acc.hr[d] = acc.hr[d] || [0, 0]; const x = parseFloat(at('value')); if (isFinite(x)) { o[0] += x; o[1]++; acc.records++; } }
-    else if (type === 'HKQuantityTypeIdentifierRestingHeartRate') { const d = sd.slice(0, 10), o = acc.rhr[d] = acc.rhr[d] || [0, 0]; const x = parseFloat(at('value')); if (isFinite(x)) { o[0] += x; o[1]++; acc.records++; } }
+    if (type === 'HKQuantityTypeIdentifierStepCount') { const d = sd.slice(0, 10), src = at('sourceName') || '?', o = acc.steps[d] = acc.steps[d] || {}; o[src] = (o[src] || 0) + (parseFloat(at('value')) || 0); hkName(acc, 'steps', src); acc.records++; }
+    else if (type === 'HKQuantityTypeIdentifierHeartRate') { const d = sd.slice(0, 10), o = acc.hr[d] = acc.hr[d] || [0, 0]; const x = parseFloat(at('value')); if (isFinite(x)) { o[0] += x; o[1]++; hkName(acc, 'hr', at('sourceName')); acc.records++; } }
+    else if (type === 'HKQuantityTypeIdentifierRestingHeartRate') { const d = sd.slice(0, 10), o = acc.rhr[d] = acc.rhr[d] || [0, 0]; const x = parseFloat(at('value')); if (isFinite(x)) { o[0] += x; o[1]++; hkName(acc, 'rhr', at('sourceName')); acc.records++; } }
     else if (type === 'HKCategoryTypeIdentifierSleepAnalysis' && HK_SLEEP_ASLEEP.test(at('value') || '')) {
       const s = hkTime(sd), e = hkTime(at('endDate') || ''); if (!isFinite(s) || !isFinite(e) || e <= s) continue;
       const d = ds(new Date(e + 6 * 3600e3)); // ночь относится к дню пробуждения
-      const src = at('sourceName') || '?', o = acc.sleep[d] = acc.sleep[d] || {}; (o[src] = o[src] || []).push([s, e]); acc.records++;
+      const src = at('sourceName') || '?', o = acc.sleep[d] = acc.sleep[d] || {}; (o[src] = o[src] || []).push([s, e]); hkName(acc, 'sleep', src); acc.records++;
     }
   }
 }
@@ -455,7 +529,7 @@ async function parseAppleHealthFile(file, since, onProgress) {
     if (onProgress && read - last > 4e6) { last = read; onProgress(read); }
   }
   hkScan(buf, acc, since);
-  return { rows: hkFinish(acc), records: acc.records };
+  return { rows: hkFinish(acc), records: acc.records, names: Object.fromEntries(Object.entries(acc.names).map(([k, o]) => [k, Object.keys(o)])) };
 }
 
 // ---------- состояние дня с учётом здоровья, вчерашних итогов и свободного времени ----------
@@ -519,15 +593,14 @@ function syncGoalActions(d) {
   if (changes.length) { setTasks(items); changes.forEach(c => logPlan(d, c)); }
   return changes;
 }
-// Направления из вашего запроса — только как предложения на проверку, с числами, которые вы можете поменять.
+// Шаблоны направлений — общие для любого человека; числа и названия вы задаёте сами при проверке.
+// Личные цели (например, бизнес и сумма прибыли) хранятся как данные профиля, а не в коде.
 function directionProposals() {
   const W = (title, target, auto) => ({ id: newId() + Math.floor(Math.random() * 1e3), title, target, auto }), D = (title, min, est, main) => ({ id: newId() + Math.floor(Math.random() * 1e3), title, min, est, main: !!main });
   return [
-    { kind: 'goal', text: 'Доход от 20 000 € в месяц', why: 'из вашего запроса', tpl: { horizon: 'YEAR', description: '≈ 4 650 € в неделю. Обновляйте показатель вечером, когда приходят деньги.', metric: { name: 'Доход в этом месяце', unit: '€', target: 20000, current: null }, weekly: [W('Обновить доход за неделю', 1, 'manual')], daily: [] } },
-    { kind: 'goal', text: 'GIDROK: развитие и продажи', why: 'из вашего запроса', tpl: { horizon: 'QUARTER', description: 'Продажи — главный рычаг дохода. Числа — стартовые, поправьте под свою воронку.', metric: { name: 'Сделок закрыто в этом месяце', unit: 'шт', target: null, current: null }, weekly: [W('Касаний с потенциальными клиентами', 20, 'manual'), W('Коммерческих предложений', 5, 'manual'), W('Созвонов и встреч', 3, 'manual')], daily: [D('4 касания с потенциальными клиентами', '1 касание с клиентом', 60, true), D('Обновить воронку продаж GIDROK', '', 10)] } },
-    { kind: 'goal', text: 'Сон и физическая форма', why: 'из вашего запроса', tpl: { horizon: 'QUARTER', description: 'Сон, шаги и тренировки берутся из раздела «Здоровье» (импорт Apple Health или ручной ввод).', metric: null, weekly: [W('Ночей со сном ≥ 7 ч', 5, 'sleep7'), W('Тренировок', 3, 'workouts'), W('Шагов в день в среднем', 8000, 'steps')], daily: [D('Тренировка или быстрая прогулка 45 мин', 'Прогулка 15 мин', 45), D('Отбой до 23:30, экран убрать за 30 мин', '', 5)] } },
-    { kind: 'goal', text: 'Без каннабиса', why: 'из вашего запроса', sensitive: true, recovery: 'Каннабис', tpl: { horizon: 'QUARTER', description: 'Первые 1–2 недели после отказа нередко хуже сон и выше раздражительность — план в эти дни будет бережнее. При тяжёлом состоянии — врач.', metric: null, weekly: [W('Дней без употребления', 7, 'clean')], daily: [D('Вечером отметить тягу и триггеры', '', 5)] } },
-    { kind: 'goal', text: 'Устойчивый режим дня', why: 'из вашего запроса', tpl: { horizon: 'MONTH', description: 'Цикл: утренний план → задачи → вечерняя отметка → поправка завтра.', metric: null, weekly: [W('Утренних опросов', 6, 'morning'), W('Вечерних отметок', 6, 'evening')], daily: [] } },
+    { kind: 'goal', text: 'Личный доход в месяц', why: 'шаблон: впишите сумму и валюту', tpl: { horizon: 'YEAR', description: 'Личный доход считается отдельно от прибыли бизнеса. Обновляйте показатель, когда приходят деньги.', metric: { name: 'Личный доход в этом месяце', unit: '', target: null, current: null }, weekly: [W('Обновить доход за неделю', 1, 'manual')], daily: [] } },
+    { kind: 'goal', text: 'Сон и активность', why: 'шаблон', tpl: { horizon: 'QUARTER', description: 'Сон, шаги и тренировки берутся из «Источников» (экспорт Apple Health, CSV или ручной ввод).', metric: null, weekly: [W('Ночей со сном ≥ 7 ч', 5, 'sleep7'), W('Дней с тренировкой', 3, 'workouts'), W('Шагов в день в среднем', 8000, 'steps')], daily: [D('Прогулка или тренировка 30 мин', 'Прогулка 10 мин', 30), D('Экран убрать за 30 мин до сна', '', 5)] } },
+    { kind: 'goal', text: 'Устойчивый режим дня', why: 'шаблон', tpl: { horizon: 'MONTH', description: 'Цикл: утро → главное действие → вечерняя отметка → поправка завтра.', metric: null, weekly: [W('Утренних опросов', 6, 'morning'), W('Вечерних отметок', 6, 'evening')], daily: [] } },
   ];
 }
 
@@ -584,6 +657,453 @@ function applyReview(items) {
   return { ng, nm };
 }
 
+// ---------- курс: факты, воронка, главное действие ----------
+// Цели, воронка и суммы — данные профиля пользователя, а не код. Код знает только общие типы событий.
+const STAGES_DEFAULT = [['lead', 'Заявка'], ['contact', 'Контакт'], ['calc', 'Расчёт'], ['kp', 'КП'], ['order', 'Заказ'], ['production', 'Производство'], ['payment', 'Оплата'], ['margin', 'Фактическая маржа']];
+const STAGE_RANK = Object.fromEntries(STAGES_DEFAULT.map(([k], i) => [k, i]));
+const FTYPE = Object.assign(Object.fromEntries(STAGES_DEFAULT), { lost: 'Отказ', expense: 'Расход', work: 'Сделано вне плана', note: 'Заметка' });
+const FSTATUS = { source: 'получено из источника', assumed: 'предположено', confirmed: 'подтверждено мной' };
+const FSRC = { manual: 'вручную', quick: 'быстрый ввод', ics: 'календарь (.ics)', csv: 'CSV', 'apple-export': 'экспорт Apple Health', import: 'импорт', action: 'кнопка «Сделано»' };
+const MONEY = new Set(['order', 'payment', 'margin', 'expense']);
+const facts = () => Object.keys(S.docs).filter(k => k.startsWith('facts-')).flatMap(k => S.docs[k].items || []);
+const srcOff = () => (get('sources') || {}).off || {};
+const srcKey = s => ({ quick: 'manual', action: 'manual' })[s] || s;
+const liveFacts = () => facts().filter(f => !f.ignored && !srcOff()[srcKey(f.source)]);
+const bizGoal = () => goals().find(g => !g.archived && g.funnel) || null;
+const stageList = g => ((g && g.funnel && g.funnel.stages) || STAGES_DEFAULT.map(([key, title]) => ({ key, title }))).filter(s => s.key in STAGE_RANK);
+const stageTitle = (g, k) => (stageList(g).find(s => s.key === k) || {}).title || FTYPE[k] || k;
+const money = (v, u) => v == null ? '—' : Math.round(v).toLocaleString('ru-RU') + (u ? ' ' + u : '');
+const unitOf = g => (g && g.metric && g.metric.unit) || '';
+
+function saveFact(f) {
+  const k = 'facts-' + f.date.slice(0, 7);
+  Object.keys(S.docs).filter(x => x.startsWith('facts-') && x !== k && (S.docs[x].items || []).some(y => y.id === f.id)).forEach(x => put(x, { items: S.docs[x].items.filter(y => y.id !== f.id) }));
+  const cur = (get(k) || {}).items || [];
+  put(k, { items: cur.some(y => y.id === f.id) ? cur.map(y => y.id === f.id ? f : y) : cur.concat([f]) });
+  return f;
+}
+function addFact(p) {
+  const g = bizGoal();
+  return saveFact(Object.assign({ id: newId(), type: 'note', date: today(), at: Date.now(), amount: null, lead: null, client: '', goalId: g ? g.id : null, text: '', raw: '', source: 'manual', status: 'confirmed', ignored: false, history: [], createdAt: Date.now(), updatedAt: Date.now() }, p));
+}
+// Исправление не стирает исходную запись: старые значения уходят в history, raw остаётся.
+function updateFact(id, patch, note) {
+  const f = facts().find(x => x.id === id); if (!f) return null;
+  const was = {}; Object.keys(patch).forEach(k => { if (JSON.stringify(f[k]) !== JSON.stringify(patch[k])) was[k] = f[k]; });
+  const n = Object.assign({}, f, patch, { updatedAt: Date.now(), history: (f.history || []).concat(Object.keys(was).length ? [{ at: Date.now(), was, note: note || '' }] : []).slice(-20) });
+  return saveFact(n);
+}
+function delFact(id) { Object.keys(S.docs).filter(k => k.startsWith('facts-')).forEach(k => { const it = S.docs[k].items || []; if (it.some(x => x.id === id)) put(k, { items: it.filter(x => x.id !== id) }); }); dropAsks(id); }
+
+// Заявки собираются из фактов: исправили факт — заявка пересчиталась.
+function leads(fs) {
+  const L = {};
+  (fs || liveFacts()).filter(f => f.lead != null).forEach(f => {
+    const x = L[f.lead] = L[f.lead] || { no: f.lead, facts: [], stage: null, rank: -1, at: {}, last: 0, first: Infinity, client: '', sums: {}, lost: false };
+    x.facts.push(f); x.last = Math.max(x.last, f.at); x.first = Math.min(x.first, f.at);
+    if (f.client) x.client = f.client;
+    if (f.type === 'lost') x.lost = true;
+    const r = STAGE_RANK[f.type];
+    if (r != null) { if (r > x.rank) { x.rank = r; x.stage = f.type; } x.at[f.type] = Math.min(x.at[f.type] ?? Infinity, f.at); if (f.amount != null) x.sums[f.type] = (x.sums[f.type] || 0) + f.amount; }
+  });
+  return Object.values(L).sort((a, b) => b.last - a.last);
+}
+const nextLeadNo = () => Math.max(0, ...facts().map(f => f.lead || 0)) + 1;
+const reached = (l, k) => l.rank >= STAGE_RANK[k];
+
+function funnel(from, to, fs) {
+  const inP = (fs || liveFacts()).filter(f => f.date >= from && f.date <= to), c = {}, seen = {}, sum = {};
+  inP.forEach(f => {
+    if (f.type in STAGE_RANK) { const key = f.lead != null ? 'L' + f.lead : 'F' + f.id; seen[f.type] = seen[f.type] || new Set(); seen[f.type].add(key); }
+    if (f.amount != null) { const o = sum[f.type] = sum[f.type] || { conf: 0, pend: 0 }; if (f.status === 'assumed') o.pend += f.amount; else o.conf += f.amount; }
+  });
+  Object.keys(seen).forEach(k => c[k] = seen[k].size);
+  return { c, sum, n: inP.length, pend: inP.filter(f => f.status === 'assumed').length };
+}
+// Прибыль месяца = подтверждённая маржа − подтверждённые расходы − постоянные расходы из профиля.
+function bizSummary(g, d) {
+  d = d || today(); const ms = d.slice(0, 8) + '01', fs = liveFacts().filter(f => f.goalId == null || f.goalId === g.id), F = funnel(ms, d, fs);
+  const costs = g.funnel.costs ?? null, margin = (F.sum.margin || {}).conf || 0, exp = (F.sum.expense || {}).conf || 0;
+  const profit = costs != null ? margin - exp - costs : null, target = g.metric && g.metric.target != null ? g.metric.target : null;
+  return { F, margin, exp, costs, profit, target, gap: target != null && profit != null ? target - profit : null, pendMoney: ((F.sum.margin || {}).pend || 0), ms, any: fs.length > 0 };
+}
+// Узкое место — только при достаточном объёме данных, и подаётся как предположение.
+function bottleneck(g) {
+  const keys = stageList(g).map(s => s.key), now = Date.now(), all = leads().filter(l => now - l.first < 56 * 864e5), old = all.filter(l => now - l.first >= 14 * 864e5);
+  if (old.length < 8) return { need: `Для узкого места нужно хотя бы 8 заявок старше двух недель за последние 8 недель с отмеченными этапами — сейчас ${old.length}.` };
+  let worst = null;
+  for (let i = 0; i < keys.length - 1; i++) {
+    const base = old.filter(l => reached(l, keys[i])).length, next = old.filter(l => reached(l, keys[i + 1])).length;
+    if (base >= 3) { const conv = next / base; if (!worst || conv < worst.conv) worst = { from: keys[i], to: keys[i + 1], conv, base, next }; }
+  }
+  const rt = all.filter(l => l.at.lead != null && l.at.contact != null).map(l => (l.at.contact - l.at.lead) / 36e5);
+  return { worst, resp: rt.length >= 3 ? avg(rt) : null, respN: rt.length, n: old.length };
+}
+function forecast(g) {
+  const fs = liveFacts(), first = Math.min(...fs.map(f => f.at)), now = Date.now(), need = [];
+  const weeks = isFinite(first) ? (now - first) / (7 * 864e5) : 0, ls = leads().filter(l => now - l.first < 56 * 864e5), old = ls.filter(l => now - l.first >= 14 * 864e5);
+  const ord = old.filter(l => reached(l, 'order')), mg = ls.filter(l => l.facts.some(f => f.type === 'margin' && f.status !== 'assumed' && f.amount != null));
+  if (weeks < 4) need.push(`история фактов хотя бы 4 недели (сейчас ${Math.max(0, Math.floor(weeks))})`);
+  if (ls.length < 10) need.push(`минимум 10 заявок за 8 недель (сейчас ${ls.length})`);
+  if (mg.length < 3) need.push(`фактическая маржа минимум по 3 заказам (сейчас ${mg.length})`);
+  if (g.funnel.costs == null) need.push('постоянные расходы в месяц (настройка цели)');
+  if (need.length) return { need };
+  const perWeek = ls.length / Math.min(8, weeks), p = old.length ? ord.length / old.length : 0;
+  const avgM = avg(mg.map(l => l.facts.filter(f => f.type === 'margin' && f.status !== 'assumed').reduce((a, f) => a + f.amount, 0)));
+  return { value: perWeek * 4.33 * p * avgM - g.funnel.costs, perWeek, p, avgM };
+}
+
+// ---------- календарь: импорт .ics (встречи занимают время, но не считаются сделанной работой) ----------
+function parseICS(text) {
+  const lines = String(text || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').split(/\r?\n/), out = []; let ev = null;
+  const tm = (k, v) => {
+    const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/.exec(v); if (!m) return null;
+    if (!m[4]) return { date: m[1] + '-' + m[2] + '-' + m[3], min: null, allDay: true };
+    let dt = m[7] ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5])) : new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]);
+    return { date: ds(dt), min: dt.getHours() * 60 + dt.getMinutes(), allDay: false };
+  };
+  lines.forEach(l => {
+    if (l === 'BEGIN:VEVENT') ev = {}; else if (l === 'END:VEVENT') { if (ev && ev.s) out.push(ev); ev = null; }
+    else if (ev) { const i = l.indexOf(':'); if (i < 0) return; const key = l.slice(0, i).split(';')[0].toUpperCase(), v = l.slice(i + 1);
+      if (key === 'DTSTART') ev.s = tm(key, v); else if (key === 'DTEND') ev.e = tm(key, v); else if (key === 'SUMMARY') ev.title = v.replace(/\\,/g, ',').replace(/\\n/g, ' ').trim(); else if (key === 'UID') ev.uid = v; else if (key === 'STATUS') ev.status = v; else if (key === 'RRULE') ev.rrule = true; }
+  });
+  return out.filter(e => e.status !== 'CANCELLED').map(e => ({ uid: e.uid || (e.s.date + (e.s.min ?? '') + (e.title || '')), date: e.s.date, s: e.s.min, e: e.e && !e.s.allDay && e.e.date === e.s.date ? e.e.min : e.s.allDay ? null : (e.s.min + 60), title: e.title || 'Событие', allDay: !!e.s.allDay, repeat: !!e.rrule }));
+}
+const calendar = () => get('calendar') || { events: [], syncs: [] };
+const eventsOn = d => srcOff().ics ? [] : (calendar().events || []).filter(e => e.date === d && !e.allDay).sort((a, b) => a.s - b.s);
+const eventTasks = d => eventsOn(d).map((e, i) => ({ id: 'ev' + i, title: '📅 ' + e.title, fixed: true, startMin: e.s, estimateMin: Math.max(5, (e.e ?? e.s + 60) - e.s), priority: 2, energy: 1, done: false, event: true }));
+function importICS(text, name) {
+  const ev = parseICS(text), from = addD(today(), -14), to = addD(today(), 60), keep = ev.filter(e => e.date >= from && e.date <= to);
+  const prev = eventsOn(today()), C = calendar();
+  put('calendar', { events: keep, syncs: [{ at: Date.now(), file: name || '', total: ev.length, kept: keep.length, repeat: ev.filter(e => e.repeat).length }].concat(C.syncs || []).slice(0, 10) });
+  const now = eventsOn(today()), key = e => e.uid + '@' + e.s, pk = new Set(prev.map(key)), nk = new Set(now.map(key));
+  const add = now.filter(e => !pk.has(key(e))), rem = prev.filter(e => !nk.has(key(e)));
+  if ((C.syncs || []).length && (add.length || rem.length)) logPlan(today(), 'Календарь изменился' + (add.length ? ': добавлено ' + add.map(e => `«${e.title}» ${hm(e.s)}`).join(', ') : '') + (rem.length ? (add.length ? '; ' : ': ') + 'убрано ' + rem.map(e => `«${e.title}»`).join(', ') : '') + ' — план перестроен.');
+  return { total: ev.length, kept: keep.length, today: now.length, repeat: ev.filter(e => e.repeat).length };
+}
+function freeWindow(d) { if (d !== today()) return null; const n = nowMin(), nx = eventsOn(d).find(e => e.e > n); if (!nx) return null; return nx.s <= n ? { min: 0, ev: nx } : { min: nx.s - n, ev: nx }; }
+
+// ---------- быстрый ввод: события бизнеса, работа вне плана, срочное ----------
+const MULT = s => !s ? 1 : /^(тыс|тысяч|к$|k$)/i.test(s) ? 1000 : /^(млн|миллион)/i.test(s) ? 1e6 : 1;
+function parseBiz(input) {
+  const out = [];
+  input.split(/(?<=[.!?;\n])\s*|\n+/).map(s => s.trim()).filter(Boolean).forEach(src => {
+    const s = src.toLowerCase().replace(/ё/g, 'е');
+    let type = null;
+    if (/маржа|маржинальн|заработал[иа]? на (заказ|заявк)/.test(s)) type = 'margin';
+    else if (/потратил|расход[ыа]?\b|оплатил[иа]? (аренд|зарплат|материал|поставщ|налог|комисс|рекламу)/.test(s)) type = 'expense';
+    else if (/(пред)?оплат|аванс|пришл[иа] деньги|поступил[иа]? (деньги|оплата)|заплатил[иа]? нам|получил[иа]? (деньги|оплату)/.test(s)) type = 'payment';
+    else if (/(в|запустил[иа]?|передал[иа]?) (в )?производств/.test(s)) type = 'production';
+    else if (/(подписал[иа]?|подтвердил[иа]?|оформил[иа]?|согласовал[иа]?|получил[иа]?|нов(ый|ого)) (\S+ )?(заказ|договор)|договор подписан|заказ подтвержд/.test(s)) type = 'order';
+    else if (/(отправил|выслал|скинул|направил|сделал|подготовил)\S*\s+(\S+\s+){0,2}(кп|коммерческ)|кп (отправлен|ушл)/.test(s)) type = 'kp';
+    else if (/(сделал|подготовил|посчитал|отправил)\S*\s+(\S+\s+){0,2}(расч[её]т|смет)|посчитал[аи]? (заказ|заявк|модул)/.test(s)) type = 'calc';
+    else if (/отказ|отказал|передумал|не будут заказывать/.test(s) && /(заявк|клиент|кп|заказчик|№)/.test(s)) type = 'lost';
+    else if (/(связал(ся|ась)|созвонил|позвонил|дозвонил|переписал|ответил|написал)\S*.*(клиент|заявк|заказчик|№)/.test(s)) type = 'contact';
+    else if (/(нов(ая|ую|ые|ых)|пришл[аио]|поступил[аио]?|получил[аи]?)\s+(\S+\s+)?заявк|заявк\S* от /.test(s)) type = 'lead';
+    if (!type) return;
+    const nm = /(?:заявк\S*|заказ\S*|кп|клиент\S*)\s*(?:№|#|номер)\s*(\d{1,6})|№\s*(\d{1,6})|(?:заявк\S*|заказ\S*|кп)\s+(\d{1,4})(?!\s*(?:тыс|к(?!\p{L})|k\b|грн|₴|€|\$|\d))/u.exec(s);
+    const lead = nm ? Number(nm[1] || nm[2] || nm[3]) : null;
+    let amount = null; const re = /(\d[\d\s]*(?:[.,]\d+)?)\s*(тыс\S*|млн|миллион\S*|к(?!\p{L})|k\b)?\s*(грн|гривен\S*|₴|uah|€|евро|eur|\$|usd|доллар\S*)?/gu; let m;
+    while ((m = re.exec(s))) { const v = parseFloat(m[1].replace(/\s/g, '').replace(',', '.')) * MULT(m[2]); if (!isFinite(v) || v === lead) continue; if (m[2] || m[3] || v >= 1000) { amount = v; break; } }
+    const cnt = type === 'lead' ? /(\d+)\s+(?:нов\S+\s+)?заяв/.exec(s) : null;
+    const cl = /(?:(?<!\p{L})от|(?<!\p{L})для|клиент[ау]?)\s+([А-ЯЁA-Z][\p{L}-]+(?:\s+[А-ЯЁA-Z][\p{L}-]+)?)/u.exec(src);
+    const n = cnt ? Math.min(20, Number(cnt[1])) : 1;
+    for (let i = 0; i < n; i++) out.push({ type, lead: n > 1 ? null : lead, amount: MONEY.has(type) ? amount : type === 'kp' ? amount : null, client: cl ? cl[1] : '', text: src });
+  });
+  return out;
+}
+function parseExtra(input) {
+  const work = [], urgent = [];
+  input.split(/(?<=[.!?;\n])\s*|\n+/).map(s => s.trim()).filter(Boolean).forEach(src => {
+    const s = src.toLowerCase().replace(/ё/g, 'е');
+    const w = /^(?:сегодня\s+|уже\s+)?(сделал|сделала|закончил|закончила|выполнил|выполнила|провел|провела|подготовил|подготовила|разобрал|разобрала)\s+(.+)/.exec(s);
+    if (w && !parseBiz(src).length) work.push(src.replace(/[.!;]+$/, ''));
+    const u = /срочно\s*(?:нужно|надо)?\s*[:,—-]?\s*(.+)/i.exec(src);
+    if (u) urgent.push(u[1].replace(/[.!;]+$/, '').replace(/^./, c => c.toUpperCase()));
+  });
+  return { work, urgent };
+}
+
+// ---------- вопросы: только о важных неоднозначных фактах ----------
+const asks = () => ((get('asks') || {}).items || []).filter(a => !a.later || a.later <= today());
+const allAsks = () => (get('asks') || {}).items || [];
+function addAsk(a) { put('asks', { items: allAsks().concat([Object.assign({ id: newId() + allAsks().length, createdAt: Date.now() }, a)]) }); }
+function dropAsks(factId, askId) { put('asks', { items: allAsks().filter(a => a.factId !== factId && a.id !== askId) }); }
+const LINK_FROM = { contact: ['lead'], calc: ['contact', 'lead'], kp: ['calc', 'contact', 'lead'], order: ['kp', 'calc'], production: ['order'], payment: ['order', 'production', 'kp'], margin: ['payment', 'production', 'order'], lost: ['lead', 'contact', 'calc', 'kp'] };
+function linkCandidates(type) { const p = LINK_FROM[type] || []; return leads().filter(l => !l.lost && p.includes(l.stage)); }
+const factLabel = f => FTYPE[f.type] + (f.amount != null ? ' на ' + money(f.amount, unitOf(bizGoal())) : '') + (f.client ? ' (' + f.client + ')' : '');
+// Сохраняет факты из быстрого ввода. Подсчётные события подтверждены вами на экране проверки;
+// денежные — «предположено», пока вы не подтвердите сумму; привязку к заявке спрашиваем, если она неочевидна.
+function commitBiz(list, raw) {
+  list.forEach(x => {
+    let lead = x.lead;
+    if (lead == null && x.type === 'lead') lead = nextLeadNo();
+    const f = addFact({ type: x.type, lead, amount: x.amount, client: x.client, text: x.text, raw, source: 'quick', status: MONEY.has(x.type) && x.amount != null ? 'assumed' : 'confirmed' });
+    if (lead == null && x.type !== 'expense') { const c = linkCandidates(x.type); if (c.length) addAsk({ kind: 'link', factId: f.id, suggest: c[0].no, q: `Найдено: ${factLabel(f).toLowerCase()}. Связать с заявкой №${c[0].no}${c[0].client ? ' (' + c[0].client + ')' : ''}?` }); }
+    else if (f.status === 'assumed') addAsk({ kind: 'amount', factId: f.id, q: `Распознано: ${factLabel(f).toLowerCase()}${lead != null ? ' по заявке №' + lead : ''}. Сумма верна?` });
+  });
+}
+
+// ---------- главное действие дня ----------
+const ago = ms => { const h = Math.max(0, Math.round((Date.now() - ms) / 36e5)); return h < 24 ? h + ' ч' : Math.round(h / 24) + ' дн.'; };
+function focusLog(d) { return day(d).focusLog || []; }
+function logFocus(d, e) { setDay(d, { focusLog: focusLog(d).concat([Object.assign({ at: Date.now() }, e)]).slice(-60) }); }
+const snoozed = () => (get('snooze') || {}).items || {};
+function candidates(d) {
+  const adj = adjustFor(d), g = bizGoal(), out = [], sn = snoozed(), lg = focusLog(d);
+  const off = new Set(lg.filter(x => x.state === 'blocked' || x.state === 'moved' || x.state === 'done').map(x => x.key));
+  if (g) leads().filter(l => !l.lost && l.rank < STAGE_RANK.payment).forEach(l => {
+    const H = k => (Date.now() - l.at[k]) / 36e5, who = l.client ? ' (' + l.client + ')' : '', st = k => stageTitle(g, k).toLowerCase();
+    let c = null;
+    if (l.stage === 'lead') c = { next: 'contact', title: `Связаться по заявке №${l.no}${who}`, est: 15, base: 60, why: `заявка ждёт ответа ${ago(l.at.lead)}` };
+    else if (l.stage === 'contact' && H('contact') >= 4) c = { next: 'calc', title: `Сделать расчёт по заявке №${l.no}${who}`, est: 45, base: 66, why: `контакт был ${ago(l.at.contact)} назад, этапа «${st('calc')}» ещё нет` };
+    else if (l.stage === 'calc') c = { next: 'kp', title: `Отправить КП по заявке №${l.no}${who}`, est: 30, base: 78, why: `расчёт готов ${ago(l.at.calc)} назад, КП не отправлено` };
+    else if (l.stage === 'kp' && H('kp') >= 48) c = { next: 'order', title: `Созвониться по КП №${l.no}${who}`, est: 15, base: 84, why: `КП отправлено ${short(ds(new Date(l.at.kp)))}, ответа нет ${ago(l.at.kp)} — это ближайший к деньгам этап` };
+    else if ((l.stage === 'order' || l.stage === 'production') && H(l.stage) >= 72) c = { next: 'payment', title: `Напомнить об оплате по заказу №${l.no}${who}`, est: 10, base: 74, why: `заказ без отмеченной оплаты ${ago(l.at.order)}` };
+    if (c) out.push(Object.assign(c, { key: `lead:${l.no}:${c.next}`, lead: l.no, goalId: g.id, kind: 'funnel' }));
+  });
+  tasks().filter(t => t.date === d && !t.done).forEach(t => {
+    const gl = t.goalId ? goals().find(x => x.id === t.goalId) : null;
+    out.push({ key: 'task:' + t.id, taskId: t.id, kind: 'task', title: t.title, est: t.estimateMin || 30, goalId: t.goalId || null, base: (t.priority === 3 ? 70 : t.priority === 2 ? 45 : 30) + (t.urgent ? 40 : 0) + (gl ? 8 : 0),
+      why: t.urgent ? 'срочная работа, добавленная сегодня' : t.why ? t.why : t.priority === 3 ? 'отмечена вами как главная' : gl ? 'задача цели «' + gl.title + '»' : 'задача на сегодня' });
+  });
+  const fw = freeWindow(d), sum = g ? bizSummary(g, d) : null;
+  out.forEach(c => {
+    let s = c.base; const R = [c.why];
+    if (g && c.goalId === g.id && sum.gap != null && sum.gap > 0) { s += 6; R.push(`цель «${g.title}»: до цели ${money(sum.target, unitOf(g))} не хватает ${money(sum.gap, unitOf(g))}`); }
+    if (adj.minimum) { if (c.est <= 30) { s += 8; R.push('сегодня посильный минимум, действие короткое'); } else { s -= 15; R.push('сегодня посильный минимум — длинное действие отодвинуто'); } }
+    if (fw && c.est > fw.min && fw.min < 30) { s -= 12; R.push(`до «${fw.ev.title}» в ${hm(fw.ev.s)} осталось ${fw.min} мин`); }
+    c.score = (off.has(c.key) || (sn[c.key] && sn[c.key] > d)) ? -999 : s; c.reasons = R;
+  });
+  const pin = day(d).pin;
+  return out.filter(c => c.score > -999).sort((a, b) => (b.key === pin) - (a.key === pin) || b.score - a.score);
+}
+
+// ---------- что изменилось с прошлого раза ----------
+function brief(dt) {
+  const since = S.ui.prevSeen || Date.now() - 864e5, L = [];
+  const nf = liveFacts().filter(f => f.createdAt > since && f.type !== 'work'), byT = {};
+  nf.forEach(f => byT[f.type] = (byT[f.type] || 0) + 1);
+  if (nf.length) L.push(['pr', 'Новые факты: ' + Object.entries(byT).map(([k, n]) => FTYPE[k].toLowerCase() + ' ×' + n).join(', ')]);
+  const hs = (health().syncs || []).filter(y => y.at > since && y.source !== 'manual');
+  if (hs.length) L.push(['pr', `Загружены данные здоровья: ${hs[0].values} значений (${HSRC[hs[0].source]}, ${stamp(hs[0].at)})`]);
+  const ev = eventsOn(dt); if ((calendar().syncs || []).length && !srcOff().ics) L.push(['se', ev.length ? `В календаре сегодня ${ev.length}: ${ev.slice(0, 2).map(e => hm(e.s) + ' ' + e.title).join(', ')}${ev.length > 2 ? '…' : ''}` : 'В календаре на сегодня событий нет']);
+  (day(dt).planLog || []).filter(x => x.at > since).slice(-2).forEach(x => L.push(['se', x.text]));
+  const y = addD(dt, -1), yl = focusLog(y).filter(x => x.main), last = yl[yl.length - 1];
+  if (last) L.push([last.state === 'done' ? 'pr' : 'wa', `Вчера главное «${last.title}»: ${last.state === 'done' ? 'сделано' : last.state === 'blocked' ? 'помешало — ' + (last.reason || '') : last.state === 'moved' ? 'перенесено' : 'начато'}`]);
+  const adj = adjustFor(dt); if (adj.minimum) L.push(['wa', adj.reasons[0]]);
+  const ex = experiment(dt); if (ex) L.push(['se', 'Эксперимент недели: ' + ex]);
+  return L;
+}
+
+// ---------- недельный обзор: факты отдельно от предположений ----------
+const REASONS = [['urgent', 'Срочная работа'], ['time', 'Не хватило времени'], ['state', 'Самочувствие'], ['wait', 'Жду других'], ['other', 'Другое']];
+function weekReport(ws) {
+  const dd = []; for (let i = 0; i < 7; i++) dd.push(addD(ws, i)); const we = dd[6], dt = today(), past = dd.filter(x => x <= dt);
+  const finals = {}; dd.forEach(x => focusLog(x).forEach(e => { finals[x + '|' + e.key] = Object.assign({ date: x }, e, { main: e.main || (finals[x + '|' + e.key] || {}).main }); }));
+  const ent = Object.values(finals), mains = ent.filter(e => e.main);
+  const tw = tasks().filter(t => t.date >= ws && t.date <= we), planned = tw.filter(t => !t.outOfPlan), outp = tw.filter(t => t.outOfPlan);
+  const blocks = {}; ent.filter(e => e.state === 'blocked').forEach(e => blocks[e.reason || 'other'] = (blocks[e.reason || 'other'] || 0) + 1);
+  const g = bizGoal(), F = funnel(ws, we), P = funnel(addD(ws, -7), addD(ws, -1));
+  const sleep = past.map(x => { const c = (day(x).checkin || {}).sleepHours; return c != null ? c : (hday(x) || {}).sleepHours ?? null; });
+  const perDay = dd.map(x => ({ d: x, done: tasks().filter(t => t.date === x && t.done).length, main: mains.some(e => e.date === x && e.state === 'done') }));
+  const facts = [], hyp = [];
+  if (mains.length) facts.push(`Главных действий: выбрано ${new Set(mains.map(e => e.key)).size}, сделано ${mains.filter(e => e.state === 'done').length}, помешало ${mains.filter(e => e.state === 'blocked').length}, перенесено ${mains.filter(e => e.state === 'moved').length}.`);
+  if (planned.length) facts.push(`Задач по плану: выполнено ${planned.filter(t => t.done).length} из ${planned.length}.`);
+  if (outp.length) facts.push(`Сделано вне плана: ${outp.length} — ${outp.slice(0, 3).map(t => '«' + t.title + '»').join(', ')}.`);
+  Object.entries(blocks).forEach(([k, n]) => facts.push(`Помешало: ${(REASONS.find(r => r[0] === k) || [0, k])[1].toLowerCase()} ×${n}.`));
+  if (g && (F.n || P.n)) facts.push('Воронка за неделю: ' + stageList(g).filter(s => F.c[s.key] || P.c[s.key]).map(s => `${s.title.toLowerCase()} ${F.c[s.key] || 0}${P.n ? ' (было ' + (P.c[s.key] || 0) + ')' : ''}`).join(', ') + '.');
+  const sv = sleep.filter(v => v != null); if (sv.length) facts.push(`Сон: в среднем ${f1(avg(sv))} ч за ${sv.length} дн., ночей ≥ 7 ч — ${sv.filter(v => v >= 7).length}.`);
+  // предположения: только при минимальном объёме данных и с оговоркой
+  const both = past.map((x, i) => ({ s: sleep[i], m: mains.filter(e => e.date === x) })).filter(o => o.s != null && o.m.length);
+  const hi = both.filter(o => o.s >= 7), lo = both.filter(o => o.s < 7), rate = a => a.flatMap(o => o.m).filter(e => e.state === 'done').length / Math.max(1, a.flatMap(o => o.m).length);
+  if (hi.length >= 2 && lo.length >= 2) hyp.push(`В дни со сном ≥ 7 ч главное сделано в ${Math.round(rate(hi) * 100)}% случаев, при меньшем сне — в ${Math.round(rate(lo) * 100)}% (дней: ${hi.length} и ${lo.length}). Это совпадение за неделю, а не доказанная причина.`);
+  if ((blocks.urgent || 0) >= 2) hyp.push(`Срочная работа помешала главному ${blocks.urgent} раза — возможно, ей нужен отдельный резерв времени.`);
+  if (g && F.c.kp && !ent.some(e => /:order$/.test(e.key) && e.state === 'done')) hyp.push('КП отправлялись, но созвонов после КП не отмечено — возможно, часть заказов теряется на этом шаге.');
+  let prop = null;
+  if ((blocks.urgent || 0) >= 2) prop = 'Оставлять 1 час в начале дня под срочное, главное — сразу после него';
+  else if (mains.length >= 3 && mains.filter(e => e.state === 'done').length / mains.length < 0.5) prop = 'Выбирать главное короче — до 30 минут — и делать его первым, до почты и мессенджеров';
+  else if (g && F.c.kp && !ent.some(e => /:order$/.test(e.key) && e.state === 'done')) prop = 'Через 2 дня после каждого КП — звонок клиенту';
+  else if (sv.length >= 4 && sv.filter(v => v >= 7).length < sv.length / 2) prop = 'Отбой на 30 минут раньше хотя бы 4 дня из 7';
+  return { ws, we, dd, mains, planned, outp, blocks, F, P, perDay, facts, hyp, prop, enough: mains.length + planned.length + F.n > 0 };
+}
+const reviews = () => (get('reviews') || {}).items || {};
+function experiment(dt) { const r = reviews()[addD(weekStart(dt), -7)]; return r && r.accepted ? r.proposal : null; }
+
+function parseAll(t) {
+  const p = parseInput(t), x = parseExtra(t), lo = s => s.toLowerCase();
+  p.biz = parseBiz(t); p.urgent = x.urgent; p.work = x.work;
+  p.tasks = p.tasks.filter(k => !x.urgent.some(u => lo(u).includes(lo(k)) || lo(k).includes(lo(u))));
+  return p;
+}
+
+// ---------- финансы: данные приходят с вашего сервера (/api), ключи банков и бирж туда не возвращаются ----------
+// Ключ доступа к серверу и кэш финансов лежат отдельно от остальных данных: в экспорт и копию они не попадают.
+const API_K = 'lifeos.api', FIN_K = 'lifeos.fin';
+const apiToken = () => { try { return localStorage.getItem(API_K) || ''; } catch (e) { return ''; } };
+const FIN = { data: null, at: 0, err: '', busy: false, loaded: false };
+try { const c = JSON.parse(localStorage.getItem(FIN_K) || 'null'); if (c && c.data) { FIN.data = c.data; FIN.at = c.at; FIN.cached = true; } } catch (e) {}
+async function api(p, opt = {}) {
+  const r = await fetch('/api' + p, Object.assign({}, opt, { headers: Object.assign({ Authorization: 'Bearer ' + apiToken() }, opt.body ? { 'Content-Type': 'application/json' } : {}) }));
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const e = new Error((j && j.error) || ('сервер ответил ' + r.status)); e.status = r.status; e.body = j; throw e; }
+  return j;
+}
+async function finLoad(silent) {
+  if (!apiToken()) { FIN.err = ''; return; }
+  FIN.busy = true; if (!silent) render();
+  try { FIN.data = await api('/finance'); FIN.at = Date.now(); FIN.err = ''; FIN.cached = false; try { localStorage.setItem(FIN_K, JSON.stringify({ at: FIN.at, data: FIN.data })); } catch (e) {} }
+  catch (e) { FIN.err = e.status === 401 ? 'Сервер не принял ключ доступа' : 'Сервер недоступен: ' + e.message; }
+  FIN.busy = false; FIN.loaded = true; render();
+}
+
+// ---- валюты: исходная валюта хранится всегда; пересчёт — с курсом, источником и датой ----
+const CRYPTO_USD = new Set(['USDT', 'USDC', 'FDUSD', 'TUSD', 'DAI']);
+function conv(v, from, to, R) {
+  if (v == null) return null; if (from === to) return v;
+  const T = (R && R.toUAH) || { UAH: 1 }, f = CRYPTO_USD.has(from) ? 'USD' : from, t = CRYPTO_USD.has(to) ? 'USD' : to;
+  if (f === t) return v; if (T[f] == null || T[t] == null) return null;
+  return v * T[f] / T[t];
+}
+const rateNote = (R, a, b) => { const T = (R && R.toUAH) || {}; if (a === b || T[a] == null || T[b] == null) return ''; return `1 ${a} = ${f2(T[a] / T[b])} ${b}`; };
+const f2 = v => (Math.round(v * 100) / 100).toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+const SYM = { PLN: 'zł', UAH: '₴', EUR: '€', USD: '$', USDT: 'USDT' };
+const mny = (v, c) => v == null || !isFinite(v) ? '—' : (v < 0 ? '−' : '') + Math.round(Math.abs(v)).toLocaleString('ru-RU') + ' ' + (SYM[c] || c || '');
+
+// ---- категории: MCC и ключевые слова → предложение; ваше исправление важнее ----
+const CATS = ['Продукты', 'Кафе и рестораны', 'Транспорт', 'Жильё', 'Коммунальные и связь', 'Подписки', 'Здоровье', 'Покупки', 'Путешествия', 'Развлечения', 'Наличные', 'Налоги и сборы', 'Бизнес', 'Другое', 'Зарплата', 'Поступление', 'Возврат', 'Перевод между своими'];
+const MCC = [[[5411, 5412, 5422, 5441, 5451, 5462, 5499], 'Продукты'], [[5812, 5813, 5814], 'Кафе и рестораны'], [[4111, 4112, 4121, 4131, 4784, 5541, 5542, 7523], 'Транспорт'], [[5912, 8011, 8021, 8031, 8041, 8042, 8043, 8049, 8050, 8062, 8071, 8099], 'Здоровье'], [[4900, 4814, 4816], 'Коммунальные и связь'], [[4899, 5815, 5816, 5817, 5818], 'Подписки'], [[5311, 5331, 5651, 5655, 5661, 5691, 5699, 5712, 5722, 5732, 5734, 5940, 5941, 5942, 5945, 5977, 5999, 5200, 5251, 5261], 'Покупки'], [[4511, 4722, 7011, 3000], 'Путешествия'], [[6010, 6011], 'Наличные'], [[7832, 7922, 7991, 7997, 7994, 7995], 'Развлечения'], [[9311, 9222, 9399], 'Налоги и сборы']];
+const KW = [[/biedronka|lidl|[żz]abka|auchan|carrefour|kaufland|netto|dino|stokrotka|lewiatan|сільпо|атб|новус|фора|varus|metro/i, 'Продукты'], [/uber|bolt|jakdojade|pkp|intercity|orlen|\bbp\b|shell|circle k|okko|wog|укрзалізниц|metro warszaw|ztm|mpk/i, 'Транспорт'], [/netflix|spotify|youtube|apple\.com|icloud|google \*|chatgpt|openai|anthropic|claude|adobe|github|notion|disney|hbo|max\.com/i, 'Подписки'], [/czynsz|najem|wynajem|\brent\b|оренд|квартплат/i, 'Жильё'], [/wynagrodzenie|salary|payroll|зарплат|заробітн/i, 'Зарплата'], [/\bzus\b|urz[ąa]d skarbowy|podatek|податок|\bєсв\b|\bпдфо\b/i, 'Налоги и сборы'], [/apteka|аптек|lekarz|medicover|luxmed|enel-med/i, 'Здоровье'], [/play\b|orange|t-mobile|plus gsm|київстар|vodafone|lifecell|pge|tauron|innogy|e\.on|pgnig/i, 'Коммунальные и связь'], [/zwrot|refund|повернення|возврат/i, 'Возврат']];
+const TRANSFER_RE = /власн|між сво|своїми рахун|own account|przelew w[łl]asny|na w[łl]asne konto|między rachunkami|з гривнев|на гривнев|обм[іи]н валют|купівля валют|продаж валют|exchange|wymiana walut|kantor|переказ на картку .*monobank|поповнення .*банк|з банки|на банку/i;
+const opKey = o => (o.counterparty || o.desc || '').toLowerCase().replace(/\d{3,}/g, '').replace(/\s+/g, ' ').trim();
+function categorize(o, D) {
+  const ov = (D.overrides || {})[o.id] || {};
+  if (ov.category) return { cat: ov.category, by: 'вы' };
+  const k = opKey(o), rule = (D.rules || []).find(r => r.key === k); if (rule) return { cat: rule.category, by: 'ваше правило' };
+  const text = (o.desc || '') + ' ' + (o.counterparty || '');
+  for (const [re, c] of KW) if (re.test(text)) { if (c === 'Зарплата' && o.amount < 0) continue; return { cat: c, by: 'по описанию' }; }
+  if (o.mcc) { if (o.mcc >= 3000 && o.mcc <= 3999) return { cat: 'Путешествия', by: 'MCC ' + o.mcc }; for (const [l, c] of MCC) if (l.includes(o.mcc)) return { cat: c, by: 'MCC ' + o.mcc }; }
+  return { cat: o.amount > 0 ? 'Поступление' : 'Другое', by: 'нет признаков' };
+}
+
+// ---- переводы между своими счетами: не доход и не расход ----
+function transfers(D) {
+  const out = {}, own = new Set(Object.values(D.accounts || {}).map(a => (a.iban || '').replace(/\s/g, '')).filter(Boolean));
+  const ops = D.ops || [], R = D.rates;
+  ops.forEach(o => {
+    const ov = (D.overrides || {})[o.id] || {};
+    if (ov.transfer === true) out[o.id] = { st: 'confirmed', why: 'отмечено вами' };
+    else if (ov.transfer === false) return;
+    else if (o.counterIban && own.has(o.counterIban.replace(/\s/g, ''))) out[o.id] = { st: 'source', why: 'IBAN получателя — ваш счёт' };
+    else if (TRANSFER_RE.test((o.desc || '') + ' ' + (o.counterparty || ''))) out[o.id] = { st: 'assumed', why: 'описание похоже на перевод между своими счетами' };
+  });
+  // пары: списание на одном вашем счёте и зачисление на другом в пределах 3 дней на ту же сумму (±2%)
+  const cand = ops.filter(o => !out[o.id] && ((D.overrides || {})[o.id] || {}).transfer !== false && !o.hold);
+  const neg = cand.filter(o => o.amount < 0), pos = cand.filter(o => o.amount > 0), used = new Set();
+  neg.forEach(a => {
+    const va = conv(-a.amount, a.currency, 'UAH', R); if (va == null) return;
+    const b = pos.find(b => !used.has(b.id) && b.acc !== a.acc && Math.abs(b.time - a.time) <= 3 * DAYMS && (() => { const vb = conv(b.amount, b.currency, 'UAH', R); return vb != null && Math.abs(vb - va) <= va * 0.02 + 1; })());
+    if (b && ((D.overrides || {})[a.id] || {}).transfer !== false && ((D.overrides || {})[b.id] || {}).transfer !== false) { used.add(b.id); out[a.id] = out[b.id] = { st: 'assumed', why: 'найдена встречная операция на другом вашем счёте', pair: true }; }
+  });
+  return out;
+}
+const DAYMS = 864e5;
+
+// ---- нормализация: каждая операция с категорией, флагами и источником ----
+function finOps(D) {
+  if (!D) return [];
+  const T = transfers(D), acc = D.accounts || {};
+  return (D.ops || []).map(o => { const ov = (D.overrides || {})[o.id] || {}, a = acc[o.acc] || {}, c = categorize(o, D), t = T[o.id];
+    return Object.assign({}, o, { cat: t ? 'Перевод между своими' : c.cat, catBy: t ? (t.st === 'confirmed' ? 'вы' : t.why) : c.by, transfer: t || null, business: ov.business != null ? ov.business : a.kind === 'business', ignore: !!ov.ignore, accName: a.label || a.name || o.accLabel || o.acc }); });
+}
+
+// ---- регулярные платежи и поступления (подписки, аренда, зарплата) ----
+function recurring(ops) {
+  const G = {};
+  ops.filter(o => !o.transfer && !o.ignore && !o.business && !o.hold).forEach(o => { const k = (o.amount < 0 ? '-' : '+') + opKey(o); if (k.length < 4) return; (G[k] = G[k] || []).push(o); });
+  const out = [];
+  Object.values(G).forEach(L => {
+    if (L.length < 2) return; L.sort((a, b) => a.time - b.time);
+    const gaps = []; for (let i = 1; i < L.length; i++) gaps.push((L[i].time - L[i - 1].time) / DAYMS);
+    const md = gaps.slice().sort((a, b) => a - b)[Math.floor(gaps.length / 2)];
+    if (md < 25 || md > 35 || gaps.some(g => g < 20 || g > 40)) return;
+    const am = L.map(o => o.amount), mean = am.reduce((a, b) => a + b, 0) / am.length, sd = Math.sqrt(am.reduce((a, b) => a + (b - mean) ** 2, 0) / am.length);
+    if (Math.abs(sd / mean) > 0.15) return;
+    const last = L[L.length - 1];
+    out.push({ key: opKey(last), title: last.counterparty || last.desc, amount: mean, currency: last.currency, every: Math.round(md), next: last.time + md * DAYMS, n: L.length, cat: last.cat, income: mean > 0, ids: L.map(o => o.id) });
+  });
+  return out.sort((a, b) => a.next - b.next);
+}
+
+// ---- что есть сейчас: личное, бизнес, инвестиции — раздельно ----
+function finNow(D) {
+  const base = (D && D.settings && D.settings.base) || 'PLN', R = D && D.rates, out = { base, personal: 0, business: 0, byCur: {}, accounts: [], missing: [], stale: [] };
+  if (!D) return out;
+  Object.values(D.accounts || {}).filter(a => !a.hidden).forEach(a => {
+    const v = a.balance == null ? null : conv(a.balance, a.currency, base, R), age = a.balanceDate ? (Date.now() - Date.parse(a.balanceDate)) : (Date.now() - (a.at || 0));
+    const x = Object.assign({}, a, { v, stale: age > (a.src === 'millennium' ? 3 : 1) * DAYMS, ageMs: age }); out.accounts.push(x);
+    if (a.balance == null) { out.missing.push(a.name); return; } if (v == null) { out.missing.push(a.name + ' (нет курса ' + a.currency + ')'); return; }
+    if (x.stale) out.stale.push(a.label || a.name);
+    if (a.kind === 'business') out.business += v; else if (a.kind !== 'savings') { out.personal += v; out.byCur[a.currency] = (out.byCur[a.currency] || 0) + a.balance; }
+  });
+  return out;
+}
+
+// ---- прогноз движения денег: три сценария, только по личным счетам ----
+function forecast30(D, days) {
+  const N = finNow(D), base = N.base, R = D.rates, ops = finOps(D), now = Date.now(), need = [], assume = [];
+  const pers = ops.filter(o => !o.transfer && !o.ignore && !o.business && !o.hold);
+  const first = Math.min(...ops.map(o => o.time)), histDays = isFinite(first) ? (now - first) / DAYMS : 0;
+  if (!N.accounts.some(a => a.balance != null && a.kind !== 'business')) need.push('остаток хотя бы одного личного счёта (monobank или выписка Millennium с колонкой «Saldo»)');
+  if (histDays < 30) need.push(`история операций хотя бы 30 дней (сейчас ${Math.floor(Math.max(0, histDays))})`);
+  const rec = recurring(ops), recIds = new Set(rec.flatMap(r => r.ids));
+  const win = Math.min(60, Math.max(1, histDays)), varOut = pers.filter(o => o.amount < 0 && !recIds.has(o.id) && o.time >= now - win * DAYMS).reduce((a, o) => a + (conv(-o.amount, o.currency, base, R) || 0), 0) / win;
+  const planned = (D.planned || []).filter(p => !p.done && p.kind !== 'business');
+  const events = []; // {t, v, sure}
+  rec.forEach(r => { let t = r.next; while (t < now) t += r.every * DAYMS; for (; t <= now + days * DAYMS; t += r.every * DAYMS) events.push({ t, v: conv(r.amount, r.currency, base, R) || 0, sure: !r.income, inc: r.income, title: r.title, kind: 'rec' }); });
+  planned.forEach(p => { let t = Date.parse(p.date + 'T12:00:00'); if (!isFinite(t)) return; const step = p.repeat === 'monthly' ? 30.4 * DAYMS : 0; do { if (t >= now - DAYMS && t <= now + days * DAYMS) events.push({ t, v: (p.amount < 0 ? -1 : 1) * Math.abs(conv(p.amount, p.currency, base, R) || 0), sure: p.status === 'guaranteed', inc: p.amount > 0, title: p.title, kind: 'plan', id: p.id }); t += step; } while (step && t <= now + days * DAYMS); });
+  assume.push(`переменные расходы — в среднем ${mny(varOut, base)} в день за последние ${Math.round(win)} дн. (без регулярных платежей и переводов между своими)`);
+  if (rec.length) assume.push(`регулярные платежи и поступления найдены по истории: ${rec.length}`);
+  assume.push('курсы валют — текущие (' + ((R && R.source) || 'нет данных') + ')');
+  assume.push('деньги бизнеса, инвестиции и брокерские счета в прогноз не входят');
+  const sc = { cautious: { mult: 1.15, inc: e => e.sure }, base: { mult: 1, inc: e => e.sure || (e.kind === 'rec' && e.inc) }, optimistic: { mult: 0.9, inc: () => true } }, res = {};
+  Object.entries(sc).forEach(([k, s]) => {
+    let bal = N.personal; const series = [bal]; let gap = null;
+    for (let d = 1; d <= days; d++) {
+      const t0 = now + (d - 1) * DAYMS, t1 = now + d * DAYMS;
+      bal -= varOut * s.mult; events.filter(e => e.t >= t0 && e.t < t1 && (e.v < 0 || s.inc(e))).forEach(e => bal += e.v);
+      series.push(bal); if (gap == null && bal < 0) gap = d;
+    }
+    res[k] = { end: bal, series, gap: gap != null ? ymd(new Date(now + gap * DAYMS)) : null };
+  });
+  const inSure = events.filter(e => e.inc && e.sure).reduce((a, e) => a + e.v, 0), inExp = events.filter(e => e.inc && !e.sure).reduce((a, e) => a + e.v, 0), outFix = events.filter(e => e.v < 0).reduce((a, e) => a + e.v, 0);
+  return { ok: !need.length, need, assume, base, start: N.personal, res, events: events.sort((a, b) => a.t - b.t), inSure, inExp, outFix, varOut, rec };
+}
+const ymd = d => ds(d);
+
+// ---- прошлое: остаток по дням назад от текущего (для графика) ----
+function history(D, days) {
+  const N = finNow(D), base = N.base, R = D.rates, ops = finOps(D).filter(o => !o.business && !o.hold && (D.accounts[o.acc] || {}).kind !== 'savings' && (D.accounts[o.acc] || {}).balance != null), now = Date.now(), s = [];
+  let bal = N.personal;
+  for (let d = 0; d <= days; d++) { s.unshift(bal); const t1 = now - d * DAYMS, t0 = t1 - DAYMS; ops.filter(o => o.time >= t0 && o.time < t1).forEach(o => bal -= conv(o.amount, o.currency, base, R) || 0); }
+  return s;
+}
+
+// ---- инвестиции: отдельно от бюджета ----
+function portfolio(D) {
+  const base = (D && D.settings && D.settings.base) || 'PLN', R = D && D.rates, I = (D && D.invest) || {}, rows = [], cash = [];
+  const F = I.freedom24, B = I.binance;
+  if (F) {
+    (F.pos || []).forEach(p => rows.push({ src: 'Freedom24', kind: 'Акции и фонды', name: p.name, tk: p.ticker, qty: p.qty, cur: p.currency, price: p.price, value: p.value, avg: p.avg, cost: p.cost, unreal: p.unrealized, at: F.at, priceSrc: F.priceSource, v: conv(p.value, p.currency, base, R) }));
+    (F.cash || []).forEach(c => cash.push({ src: 'Freedom24', cur: c.currency, amount: c.amount, v: conv(c.amount, c.currency, base, R), at: F.at }));
+  }
+  if (B) (B.pos || []).forEach(p => rows.push({ src: 'Binance', kind: CRYPTO_USD.has(p.asset) ? 'Стейблкоины' : 'Криптоактивы', name: p.asset, tk: p.asset, qty: p.qty, cur: 'USDT', price: p.price, value: p.value, avg: p.avg, cost: p.cost, unreal: p.avg != null && p.value != null ? p.value - p.cost : null, realized: p.realized, fees: p.fees, coverage: p.coverage, trades: p.trades, where: p.where, at: B.at, priceSrc: B.priceSource, v: conv(p.value, 'USDT', base, R) }));
+  const total = rows.concat(cash).reduce((a, r) => a + (r.v || 0), 0), byKind = {};
+  rows.forEach(r => byKind[r.kind] = (byKind[r.kind] || 0) + (r.v || 0)); if (cash.length) byKind['Деньги у брокера'] = cash.reduce((a, c) => a + (c.v || 0), 0);
+  const realF = {}, feeF = {}; ((F && F.trades) || []).forEach(t => { realF[t.currency] = (realF[t.currency] || 0) + (t.profit || 0); feeF[t.feeCurrency] = (feeF[t.feeCurrency] || 0) + (t.fee || 0); });
+  return { base, rows: rows.sort((a, b) => (b.v || 0) - (a.v || 0)), cash, total, byKind, realF, feeF, F, B, unpriced: rows.filter(r => r.v == null) };
+}
+
 // ---------- ИИ (Claude через аккаунт claude.ai) ----------
 const SYS = 'Ты — личный ассистент приложения LIFE OS. Отвечай по-русски, коротко и конкретно, без мотивационных клише. Опирайся только на данные из контекста; если данных нет — скажи об этом, ничего не выдумывай. Ты не врач и не ставишь диагнозы. Если есть признаки опасных симптомов, мыслей о самоповреждении или тяжёлой абстиненции — первым делом посоветуй немедленно обратиться за помощью (112), потом всё остальное. Рекомендации — списком из 2–5 пунктов, каждый — одно действие на сегодня. Если узнал устойчивый факт о пользователе, добавь в конце строку [[ЗАПОМНИТЬ: факт]].';
 function context(q) {
@@ -610,9 +1130,9 @@ const memTag = /\[\[ЗАПОМНИТЬ:\s*([^\]]+)\]\]/g;
 
 // ---------- навигация ----------
 function go(r, arg) { if (r !== S.route) S.stack.push([S.route, S.arg]); S.route = r; S.arg = arg ?? null; render(); window.scrollTo(0, 0); }
-function tab(r) { S.stack = []; S.route = r; S.arg = null; render(); window.scrollTo(0, 0); }
+function tab(r) { S.stack = []; S.route = r; S.arg = null; render(); window.scrollTo(0, 0); if (['finance', 'sources', 'today'].includes(r) && apiToken() && !FIN.busy && Date.now() - FIN.at > 120e3) finLoad(true); }
 function back() { const p = S.stack.pop() || ['today', null]; S.route = p[0]; S.arg = p[1]; render(); }
-const top = t => `<div class="top"><button class="back" data-a="back" aria-label="Назад">‹</button><h1>${esc(t)}</h1></div>`;
+const top = t => `<div class="top"><button class="back" data-a="back" aria-label="Назад">‹</button><h1 class="grow" style="flex:1">${esc(t)}</h1>${S.route !== 'assistant' ? `<button class="ib" data-go="assistant" aria-label="Помощник">${CHAT_ICO}</button>` : ''}</div>`;
 const slider = (id, lbl, v, lo, hi, min = 1, max = 10) => `<div class="sl"><div class="row"><span class="grow">${lbl}</span><b id="${id}-v" class="${v == null ? 'unset' : ''}">${v ?? '—'}</b></div><input type="range" id="${id}" min="${min}" max="${max}" value="${v ?? Math.round((min + max) / 2)}" data-set="${v == null ? '' : 1}"><div class="hint"><span>${lo}</span><span>${hi}</span></div></div>`;
 const sv = id => { const e = document.getElementById(id); return e && e.dataset.set ? Number(e.value) : null; };
 const chk = (id, txt, on) => `<label class="chk"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><span>${txt}</span></label>`;
@@ -620,38 +1140,334 @@ const val = id => (document.getElementById(id) || {}).value || '';
 
 // ---------- экраны ----------
 const V = {};
+// ---------- экраны: Сегодня, Курс, Обзор, Источники ----------
+const LEAF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--pr)" d="M20 3c-8.5 0-15 4.2-15 11.5 0 1.6.4 3 1 4.2C7.6 14 11 10.6 16 8.5c-4 2.6-7 6.2-8.6 10.8 1.2.7 2.7 1.2 4.4 1.2C18.3 20.5 21 13 20 3z"/></svg>';
+const CHAT_ICO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 6v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2z"/></svg>';
+const hdr = (title, sub) => `<div class="hdr"><div class="brand">${LEAF}LIFE OS</div><span class="sp"></span>${asks().length ? `<button class="ib bell" data-go="asks" aria-label="Требует внимания: ${asks().length}">!<i>${asks().length}</i></button>` : ''}<button class="ib" data-go="assistant" aria-label="Помощник">${CHAT_ICO}</button></div>${sub ? `<div class="sub">${sub}</div>` : ''}<h1 class="big1">${esc(title)}</h1>`;
+const DOWC = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+const longDate = s => { const [y, m, d] = s.split('-').map(Number); return DOWC[new Date(y, m - 1, d).getDay()] + ', ' + d + ' ' + MON[m - 1]; };
+const dot = k => `<i class="dot ${k}"></i>`;
+const stDot = s => s === 'assumed' ? dot('wa') : s === 'confirmed' ? dot('me') : dot('pr');
+
 V.today = () => {
-  const st = settings(), dt = today(), d = day(dt), c = d.checkin, adj = adjustFor(dt), s = adj.s, m = MODES[adj.mode], n = nowMin(), h = adj.h;
-  const tt = tasks().filter(t => t.date === dt), open = tt.filter(t => !t.done).sort((a, b) => (a.startMin ?? 9999) - (b.startMin ?? 9999) || b.priority - a.priority);
-  const greet = n < 240 || n >= 1380 ? 'Доброй ночи' : n < 720 ? 'Доброе утро' : n < 1020 ? 'Добрый день' : 'Добрый вечер';
-  const C = 2 * Math.PI * 50, frac = (s ?? 0) / 100 * 0.83;
-  const recs = d.recs && d.recs.length ? d.recs : recommendations(d).map(t => ({ text: t, source: 'LOCAL' }));
+  const st = settings(), dt = today(), d = day(dt), c = d.checkin, adj = adjustFor(dt), n = nowMin();
+  const md = !!(c && c.morningDone), ed = !!(c && c.eveningDone), tt = tasks().filter(t => t.date === dt), open = tt.filter(t => !t.done);
   const al = safetySym((d.recovery || {}).symptoms || []) || safetyText(c && c.morningIntention);
-  const md = !!(c && c.morningDone), ed = !!(c && c.eveningDone), tmN = tasks().filter(t => t.date === addD(dt, 1)).length;
+  const B = brief(dt), C = candidates(dt), main = C[0], extra = C.slice(1, 3), focus = d.focus && main && d.focus.key === main.key ? d.focus : null;
+  const g = bizGoal(), ev = eventsOn(dt), calOn = (calendar().syncs || []).length && !srcOff().ics, wk = g ? funnel(addD(dt, -6), dt) : null;
+  const sleep = adj.c.sleepHours, AK = asks();
   const stage = !md ? 0 : ed ? 3 : n >= 1080 || (tt.length && !open.length) ? 2 : 1;
-  const cyc = [['Утро', md ? 'план готов' : 'опрос', 'morning', md], ['Задачи', tt.filter(t => t.done).length + ' из ' + tt.length, 'plan', tt.length && !open.length], ['Вечер', ed ? 'отмечено' : 'итоги', 'evening', ed], ['Завтра', tmN ? tmN + ' задач' : 'поправка', 'plan', ed && tmN > 0]];
-  const hs = h ? HKEYS.filter(([k]) => h[k] != null) : [];
-  const lastSync = (health().syncs || [])[0];
-  return `<h1>${greet}${st.name ? ', ' + esc(st.name) : ''}</h1><div class="mu">${pretty(dt)}</div>${alertHtml(al)}
-  <div class="cycle" aria-label="Цикл дня">${cyc.map(([t, sub, go, ok], i) => `<button class="${ok ? 'ok' : ''} ${i === stage ? 'now' : ''}" data-go="${go}"${go === 'plan' && i === 3 ? ' data-k="tomorrow"' : ''}>${ok ? '✓ ' : ''}${t}<b>${sub}</b></button>`).join('')}</div>
-  <div class="card"><div class="row"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--ln)" stroke-width="10" stroke-dasharray="${C * .83} ${C}" transform="rotate(120 60 60)" stroke-linecap="round"/>${s != null ? `<circle cx="60" cy="60" r="50" fill="none" stroke="${s >= 75 ? 'var(--pr)' : s >= 50 ? 'var(--se)' : 'var(--wa)'}" stroke-width="10" stroke-dasharray="${C * frac} ${C}" transform="rotate(120 60 60)" stroke-linecap="round"/>` : ''}</svg><div><div><b>${s ?? '—'}</b><span>готовность</span></div></div></div>
-  <div class="grow"><div class="lab">СОСТОЯНИЕ</div><h2>${label(s)}</h2><div style="color:var(--se)">${adj.minimum ? 'Посильный минимум' : m.t}</div></div></div><p class="mu" style="margin:10px 0 0">${s == null ? 'Пройдите утренний опрос — план подстроится под ваше состояние.' : adj.minimum ? adj.reasons[0] : m.h}</p></div>
-  ${!md ? '<button class="btn" data-go="morning">Утренний опрос · 1 минута</button>' : n >= 1080 && !ed ? '<button class="btn" data-go="evening">Вечерняя отметка</button>' : ''}
-  <div class="grid3"><div class="tile"><span class="mu sm">Сон</span><b>${adj.c.sleepHours != null ? f1(adj.c.sleepHours) + ' ч' : '—'}</b></div><div class="tile"><span class="mu sm">Энергия</span><b style="color:var(--pr)">${c?.energy ?? '—'}</b></div><div class="tile"><span class="mu sm">Настроение</span><b style="color:var(--se)">${c?.mood ?? '—'}</b></div></div>
-  <div class="card" data-go="health" style="cursor:pointer"><div class="row"><div class="lab grow">ЗДОРОВЬЕ СЕГОДНЯ</div><span class="mu" style="font-size:20px">›</span></div>
-  ${hs.length ? `<p style="margin:4px 0">${hs.map(([k, l, u]) => `${l}: <b>${fmtH(k, h[k])}</b>${u ? ' ' + u : ''}`).join(' · ')}</p><p class="src" style="margin:0">Источник: ${[...new Set(hs.map(([k]) => HSRC[(h.src || {})[k]] || '—'))].join(', ')}${lastSync ? ' · синхронизация ' + stamp(lastSync.at) : ''}</p>` : `<p class="mu" style="margin:4px 0">Данных за сегодня нет. Добавьте сон и пульс вручную или импортируйте из Apple Health — план это учтёт.</p>`}</div>
-  <div class="card"><div class="row"><div class="lab grow">ГЛАВНОЕ СЕГОДНЯ</div><span class="mu">${tt.filter(t => t.done).length}/${tt.length}</span></div>
-  ${open.length ? open.slice(0, 3).map(taskRow).join('') : `<p class="mu">${tt.length ? 'Все задачи выполнены.' : 'Задач нет. Добавьте 1–3 главные — план подстроится под ваше состояние.'}</p>`}
-  <button class="lk" data-tab="plan">Открыть план дня →</button></div>
+  const cyc = [['Утро', md ? 'отмечено' : 'опрос', 'morning', md], ['План дня', tt.filter(t => t.done).length + ' из ' + tt.length, 'plan', tt.length && !open.length], ['Вечер', ed ? 'отмечено' : 'итоги', 'evening', ed], ['Завтра', 'задачи', 'plan', false]];
+  const tile = (ico, lab, v, sub, k) => `<div class="tile"><div class="row"><span class="ti">${ico}</span><span class="mu sm grow">${lab}</span>${k ? dot(k) : ''}</div><b>${v}</b>${sub ? `<div class="src">${sub}</div>` : ''}</div>`;
+  const doneFor = S.ui.doneFor && main && S.ui.doneFor === main.key, blockFor = S.ui.blockFor && main && S.ui.blockFor === main.key;
+  const resultForm = !doneFor ? '' : main.kind === 'funnel' ? `<div class="res"><div class="lab">ЧТО ПОЛУЧИЛОСЬ</div>${main.next === 'order' ? `<div class="chips">${[['order', 'Заказ'], ['wait', 'Думают'], ['lost', 'Отказ']].map(([k, l]) => `<button class="chip" data-a="fRes" data-k="${k}">${l}</button>`).join('')}</div>` : MONEY.has(main.next) || main.next === 'kp' ? `<input type="number" id="fa" inputmode="decimal" placeholder="Сумма, ${esc(unitOf(g) || 'необязательно')}"><button class="btn sm2" data-a="fRes" data-k="${main.next}">Сохранить: ${esc(stageTitle(g, main.next).toLowerCase())}</button>` : `<button class="btn sm2" data-a="fRes" data-k="${main.next}">Отметить: ${esc(stageTitle(g, main.next).toLowerCase())} по заявке №${main.lead}</button>`}<button class="lk" data-a="fCancel">Отмена</button></div>` : '';
+  const blockForm = !blockFor ? '' : `<div class="res"><div class="lab">ЧТО ПОМЕШАЛО</div><div class="chips">${REASONS.map(([k, l]) => `<button class="chip" data-a="fBlockR" data-k="${k}">${l}</button>`).join('')}</div><button class="lk" data-a="fCancel">Отмена</button></div>`;
+  return hdr('Сегодня', longDate(dt)) + alertHtml(al) + `
+  <div class="cols"><div>
+  <div class="card brief"><div class="row"><span class="ti big">✦</span><div class="grow"><b>${B.length ? 'Что изменилось' : 'С прошлого раза без изменений'}</b>${B.length ? B.slice(0, 5).map(([k, t]) => `<p class="bl">${dot(k)}${esc(t)}</p>`).join('') : '<p class="mu sm" style="margin:2px 0 0">Новых данных нет. Добавьте событие ниже или загрузите данные в «Источниках».</p>'}</div></div>
+  ${AK.length ? `<button class="lk" data-go="asks" style="color:var(--wa)">Требует ответа: ${AK.length} ›</button>` : ''}</div>
+  ${main ? `<div class="card main"><div class="lab" style="color:var(--wa)">◎ ГЛАВНОЕ СЕЙЧАС</div><h2>${esc(main.title)}</h2>
+  <div class="why2"><b>Почему:</b> ${main.reasons.map(esc).join('; ')}.</div>
+  ${focus ? `<p class="mu sm" style="margin:6px 0 0">В работе с ${hm(Math.round((focus.startedAt - new Date(new Date().setHours(0, 0, 0, 0))) / 6e4))}</p>` : ''}
+  ${resultForm}${blockForm}
+  ${doneFor || blockFor ? '' : `<div class="acts">${focus ? '' : `<button class="go" data-a="fStart">▶ Начать · ~${main.est} мин</button>`}<button data-a="fDone">✓ Сделано</button><button data-a="fBlock">Помешало</button><button data-a="fMove">Перенести</button></div>`}</div>`
+  : `<div class="card main"><div class="lab" style="color:var(--wa)">◎ ГЛАВНОЕ СЕЙЧАС</div><h2>${tt.length ? 'Всё на сегодня сделано' : 'Главное пока не выбрано'}</h2><p class="mu" style="margin:0">${g ? 'По воронке нет заявок, которые ждут действия, и задач на сегодня нет.' : 'Настройте цель в «Курсе» — тогда главное действие будет выбираться из воронки и целей.'} Добавьте задачу или событие ниже.</p>${g ? '' : '<button class="btn sm2" data-go="courseSetup">Настроить цель</button>'}</div>`}
+  ${extra.map(x => `<div class="card ex"><div class="row"><div class="grow"><b>${esc(x.title)}</b><div class="mu sm">~${x.est} мин · ${esc(x.reasons[0])}</div></div><button class="ib" data-a="fPin" data-k="${esc(x.key)}" aria-label="Сделать главным">↑</button></div></div>`).join('')}
+  ${AK.slice(0, 2).map(askCard).join('')}
+  </div><div>
+  ${finTodayCard()}
+  <div class="tiles">
+  ${tile('☾', 'Сон', sleep != null ? hmDur(Math.round(sleep * 60)) : '—', sleep != null ? adj.sleepSrc : 'нет данных', sleep != null ? 'pr' : '')}
+  ${tile('⚡', 'Готовность', adj.s != null ? adj.s + '/100' : '—', adj.s != null ? (adj.minimum ? 'посильный минимум' : MODES[adj.mode].t.toLowerCase()) : md ? 'опрос без шкал' : 'утренний опрос не пройден', adj.s != null ? (adj.minimum ? 'wa' : 'pr') : '')}
+  ${tile('▦', 'Календарь', calOn ? (ev.length ? ev.length + ' ' + (ev.length === 1 ? 'событие' : ev.length < 5 ? 'события' : 'событий') : 'свободно') : '—', calOn ? (ev[0] ? 'первое в ' + hm(ev[0].s) : 'импорт ' + stamp(calendar().syncs[0].at)) : 'не подключён', calOn ? 'pr' : '')}
+  ${tile('◈', 'Заявки за 7 дней', g ? (wk.c.lead ? '+' + wk.c.lead : '0') : '—', g ? (wk.c.kp ? 'КП: ' + wk.c.kp : 'КП не отмечены') : 'бизнес-цель не настроена', g && wk.n ? 'pr' : '')}
+  </div>
+  <div class="cycle" aria-label="Цикл дня">${cyc.map(([t, sub, go, ok], i) => `<button class="${ok ? 'ok' : ''} ${i === stage ? 'now' : ''}" data-go="${go}"${i === 3 ? ' data-k="tomorrow"' : ''}>${ok ? '✓ ' : ''}${t}<b>${sub}</b></button>`).join('')}</div>
+  <div class="card"><div class="lab">МЫСЛЬ ИЛИ СОБЫТИЕ</div><textarea id="qt0" style="min-height:64px" placeholder="Например: отправил КП по заявке 24 на 180 тыс; срочно перезвонить поставщику"></textarea><button class="btn sm2" data-a="quickGo">Разобрать</button><p class="src" style="margin:0">Голосом — микрофон на клавиатуре iPhone. Ничего не сохранится без вашей проверки.</p></div>
+  ${!md ? '<button class="btn gh sm2" data-go="morning">Утренний опрос · 1 минута</button>' : n >= 1080 && !ed ? '<button class="btn gh sm2" data-go="evening">Вечерняя отметка</button>' : ''}
   ${goalsDigest(dt)}
-  <div class="card"><div class="row"><div class="lab grow">РЕКОМЕНДАЦИИ</div>${hasClaude() ? `<button class="lk" data-a="aiRecs">${S.ui.recBusy ? 'Анализирую…' : 'ИИ-анализ'}</button>` : ''}</div>
-  ${S.ui.recNote ? `<p class="sm" style="color:var(--wa)">${esc(S.ui.recNote)}</p>` : ''}
-  ${recs.map((r, i) => `<p style="margin:8px 0">${esc(r.text)}</p>${d.recs && d.recs.length ? `<div class="chips"><span class="mu sm" style="align-self:center">${r.source === 'LOCAL' ? 'локально' : 'Claude'}</span>${[['HELPFUL','Полезно'],['DONE','Сделал'],['USELESS','Не подходит']].map(([k, l]) => `<button class="chip ${r.reaction === k ? 'on' : ''}" data-a="react" data-i="${i}" data-k="${k}">${l}</button>`).join('')}</div>` : ''}`).join('')}
-  ${d.recs && d.recs.length ? '' : `<p class="mu sm">Советы локального алгоритма по вашим данным.${hasClaude() ? ' «ИИ-анализ» — персональные советы от Claude.' : ''}</p>`}</div>
-  <div class="grid3"><button class="btn gh sm2" data-go="jnew">Запись</button><button class="btn gh sm2" data-go="assistant">Ассистент</button><button class="btn gh sm2" data-go="${st.recoveryEnabled ? 'recovery' : 'analytics'}">${st.recoveryEnabled ? 'Трезвость' : 'Аналитика'}</button></div>`;
+  </div></div>`;
 };
+const askCard = a => { const f = facts().find(x => x.id === a.factId); return `<div class="card ask"><div class="row"><span class="ti" style="color:var(--wa)">?</span><p class="grow" style="margin:0">${esc(a.q)}</p></div>${f && f.raw ? `<p class="src" style="margin:4px 0 0 30px">из текста: «${esc(f.raw.slice(0, 120))}»</p>` : ''}
+  ${S.ui.askOther === a.id ? `<div class="row" style="margin-top:8px"><input type="number" id="ao" inputmode="numeric" placeholder="${a.kind === 'amount' ? 'Верная сумма' : 'Номер заявки'}"><button class="btn sm2" style="width:auto;padding:0 18px" data-a="askSet" data-id="${a.id}">OK</button></div>` : `<div class="chips" style="margin-top:8px"><button class="chip yes" data-a="askYes" data-id="${a.id}">Да</button><button class="chip" data-a="askOther" data-id="${a.id}">${a.kind === 'amount' ? 'Другая сумма' : 'Другая заявка'}</button><button class="chip" data-a="askNo" data-id="${a.id}">Не учитывать</button><button class="chip" data-a="askLater" data-id="${a.id}">Позже</button></div>`}</div>`; };
+V.asks = () => top('Требует ответа') + (asks().length ? `<p class="mu">Только неоднозначные факты, которые влияют на расчёт курса.</p>${asks().map(askCard).join('')}` : '<p class="mu">Вопросов нет.</p>');
+
+V.course = () => {
+  const dt = today(), gs = goals().filter(x => !x.archived), g = bizGoal(), others = gs.filter(x => x !== g);
+  if (!g) return hdr('Курс', 'цель → неделя → действие → результат') + `<div class="card main"><div class="lab" style="color:var(--wa)">ЦЕЛЬ НЕ НАСТРОЕНА</div><h2>Задайте измеримую бизнес-цель</h2><p class="mu">Название направления, сумма прибыли в месяц и этапы воронки. Всё хранится в вашем профиле на этом устройстве — затем «Сегодня» будет выбирать главное действие из воронки.</p><button class="btn" data-go="courseSetup">Настроить цель</button></div>${others.map(goalCard).join('')}<button class="btn gh sm2" data-go="goals">Все цели и шаблоны</button>`;
+  const U = unitOf(g), sum = bizSummary(g, dt), fc = forecast(g), bn = bottleneck(g), stages = stageList(g), main = candidates(dt)[0];
+  const ws = weekStart(dt), wf = funnel(ws, dt), pw = funnel(addD(ws, -7), addD(ws, -1)), mtd = sum.F;
+  const W = []; for (let i = 7; i >= 0; i--) W.push(addD(ws, -7 * i));
+  const act = W.map(w => { const f = funnel(w, addD(w, 6)); return f.n ? (f.c.lead || 0) + (f.c.kp || 0) : null; }), res = W.map(w => { const f = funnel(w, addD(w, 6)); return f.n ? (f.c.order || 0) : null; });
+  S.charts = { fun: { series: [['Активность: заявки + КП', 'var(--pr)', act], ['Результат: заказы', 'var(--wa)', res]], labels: W.map(short), min: 0, max: Math.max(4, ...act.filter(v => v != null), ...res.filter(v => v != null)) } };
+  const days90 = g.targetDate ? Math.round((Date.parse(g.targetDate) - Date.parse(dt)) / 864e5) : null;
+  const proj = g.projects || [];
+  return hdr('Курс', 'цель → неделя → действие → результат') + `
+  <div class="card goalhead"><div class="row"><span class="ti big">▣</span><div class="grow"><b class="gt">${esc(g.title)}</b><div class="mu sm">${g.metric && g.metric.name ? esc(g.metric.name) + ': цель ' + money(sum.target, U) : 'показатель не задан'}${days90 != null ? ' · срок ' + short(g.targetDate) + (days90 >= 0 ? ` (${days90} дн.)` : ' — прошёл') : ''}</div></div><button class="lk" data-go="courseSetup">Изменить</button></div>
+  ${fc.value != null ? `<div class="pill">Прогноз месяца: ${money(fc.value, U)} <span class="mu sm">— оценка: ${f1(fc.perWeek)} заявок/нед × ${Math.round(fc.p * 100)}% в заказ × ${money(fc.avgM, U)} маржи − постоянные расходы</span></div>` : `<p class="src" style="margin:8px 0 0">Прогноза нет — не хватает: ${fc.need.map(esc).join('; ')}.</p>`}</div>
+  <div class="cols"><div>
+  <div class="card"><div class="lab">РЕЗУЛЬТАТ МЕСЯЦА (С ${short(sum.ms)})</div>
+  ${sum.any ? `<div class="kv"><span>Фактическая маржа (подтверждено)</span><b>${money(sum.margin, U)}</b></div>${sum.exp ? `<div class="kv"><span>Расходы (факты)</span><b>−${money(sum.exp, U)}</b></div>` : ''}<div class="kv"><span>Постоянные расходы</span><b>${sum.costs != null ? '−' + money(sum.costs, U) : 'не указаны'}</b></div>
+  <div class="kv tot"><span>Чистая прибыль</span><b>${sum.profit != null ? money(sum.profit, U) : '—'}</b></div>${sum.gap != null ? `<div class="kv"><span>Разрыв с целью</span><b style="color:${sum.gap > 0 ? 'var(--wa)' : 'var(--pr)'}">${sum.gap > 0 ? money(sum.gap, U) : 'цель достигнута'}</b></div><div class="prog"><i style="width:${sum.target ? Math.max(0, Math.min(100, Math.round(sum.profit / sum.target * 100))) : 0}%"></i></div>` : ''}
+  ${sum.pendMoney ? `<p class="src">${dot('wa')}Ждёт подтверждения маржа ${money(sum.pendMoney, U)} — в расчёт не входит.</p>` : ''}${sum.costs == null ? '<p class="src">Прибыль = маржа − расходы. Укажите постоянные расходы в настройке цели.</p>' : ''}`
+  : `<p class="mu" style="margin:0">Фактов пока нет. Отмечайте события воронки кнопкой ниже или текстом на «Сегодня»: «новая заявка от Иванова», «отправил КП по заявке 3 на 180 тыс», «оплата по заказу 3 — 90 000».</p>`}</div>
+  <div class="card"><div class="lab">ВОРОНКА · ЭТОТ МЕСЯЦ / НЕДЕЛЯ</div><div class="fun">${stages.map(s => `<div class="fs"><span class="mu sm">${esc(s.title)}</span><b>${mtd.c[s.key] || 0}</b><span class="src">нед.: ${wf.c[s.key] || 0}${pw.n ? (((wf.c[s.key] || 0) - (pw.c[s.key] || 0)) >= 0 ? ' ↑' : ' ↓') + Math.abs((wf.c[s.key] || 0) - (pw.c[s.key] || 0)) : ''}</span></div>`).join('')}</div>
+  ${mtd.pend ? `<p class="src">${dot('wa')}Предположено и не подтверждено: ${mtd.pend}</p>` : ''}
+  <div class="grid2"><button class="btn sm2" data-go="fact">+ Факт</button><button class="btn gh sm2" data-go="leads">Заявки (${leads().length})</button></div></div>
+  </div><div>
+  <div class="card"><div class="lab">АКТИВНОСТЬ И РЕЗУЛЬТАТ ПО НЕДЕЛЯМ</div>${act.some(v => v != null) ? '<div class="fig" data-chart="fun"><svg></svg></div>' : '<p class="mu" style="margin:0">График появится после первых отмеченных заявок и КП.</p>'}</div>
+  <div class="card ${bn.worst ? 'ask' : ''}"><div class="lab" style="color:var(--wa)">ВЕРОЯТНОЕ УЗКОЕ МЕСТО · ПРЕДПОЛОЖЕНИЕ</div>${bn.worst ? `<p style="margin:0"><b>${esc(stageTitle(g, bn.worst.from))} → ${esc(stageTitle(g, bn.worst.to))}</b>: доходит ${Math.round(bn.worst.conv * 100)}% (${bn.worst.next} из ${bn.worst.base} заявок старше 2 недель).</p>${bn.resp != null ? `<p class="mu sm" style="margin:4px 0 0">Среднее время до первого контакта: ${f1(bn.resp)} ч (по ${bn.respN} заявкам).</p>` : ''}<p class="src">Самая низкая конверсия по вашим данным; это не доказывает причину.</p>` : `<p class="mu" style="margin:0">${esc(bn.need)}</p>`}</div>
+  <div class="card"><div class="lab">ЦЕПОЧКА</div>
+  <div class="chain"><div><span class="src">цель ${g.targetDate ? 'до ' + short(g.targetDate) : '(90 дней)'}</span><b>${esc(g.title)}${sum.target != null ? ' — ' + money(sum.target, U) + '/мес' : ''}</b></div>
+  <div><span class="src">проекты</span><b>${proj.length ? proj.map(p => esc(p.title)).join(' · ') : '<span class="mu">не заданы</span>'}</b></div>
+  <div><span class="src">план недели</span>${(g.weekly || []).length ? g.weekly.map(w => `<b class="sm">${esc(w.title)}: ${weekProgress(g, w, dt).toLocaleString('ru-RU')} / ${Number(w.target).toLocaleString('ru-RU')}</b>`).join('') : '<b class="mu">не задан — добавьте недельные цели</b>'}</div>
+  <div><span class="src">действие сегодня</span><b>${main ? esc(main.title) : '<span class="mu">нет</span>'}</b></div>
+  <div><span class="src">измеримый результат</span><b>${sum.profit != null ? 'прибыль ' + money(sum.profit, U) : 'маржа ' + money(sum.margin, U)}</b></div></div>
+  <button class="lk" data-go="goal" data-id="${g.id}">План недели и ежедневные действия ›</button></div>
+  </div></div>
+  ${others.length ? `<div class="lab" style="margin-top:18px">ДРУГИЕ ЦЕЛИ — СЧИТАЮТСЯ ОТДЕЛЬНО</div>${others.map(goalCard).join('')}` : ''}<button class="btn gh sm2" data-go="goals">Все цели и шаблоны</button>`;
+};
+const goalCard = g => { const mt = g.metric, dt = today(); return `<div class="card" data-go="goal" data-id="${g.id}" style="cursor:pointer"><div class="row"><b class="grow">${esc(g.title)}</b><span class="mu" style="font-size:20px">›</span></div>${mt && mt.name ? `<p class="sm" style="margin:4px 0 0">${esc(mt.name)}: <b>${mt.current != null ? money(mt.current) : '—'}</b>${mt.target ? ' из ' + money(mt.target) : ''} ${esc(mt.unit || '')} <span class="src">${mt.updatedAt ? '· ' + stamp(mt.updatedAt) + ', вручную' : '· не заполнено'}</span></p>` : ''}${(g.weekly || []).slice(0, 3).map(w => `<p class="sm" style="margin:2px 0">${esc(w.title)}: ${weekProgress(g, w, dt).toLocaleString('ru-RU')} / ${Number(w.target).toLocaleString('ru-RU')}</p>`).join('')}</div>`; };
+
+V.courseSetup = () => {
+  const g = bizGoal() || { title: '', metric: { name: 'Чистая прибыль за месяц', unit: '', target: null }, funnel: { stages: STAGES_DEFAULT.map(([key, title]) => ({ key, title })), costs: null }, projects: [], targetDate: addD(today(), 90) };
+  const on = new Set(stageList(g).map(s => s.key)), T = Object.fromEntries(stageList(g).map(s => [s.key, s.title]));
+  return top('Бизнес-цель') + `<p class="mu">Это данные вашего профиля: другой человек задаст свои. Пустые поля — «нет данных», ничего не подставляется.</p>
+  <label class="lab">НАПРАВЛЕНИЕ / БИЗНЕС</label><input type="text" id="cs_t" value="${esc(g.title)}" placeholder="Например: моя компания">
+  <div class="grid3"><label class="mu sm">Показатель<input type="text" id="cs_m" value="${esc((g.metric || {}).name || '')}"></label><label class="mu sm">Цель в месяц<input type="number" id="cs_v" inputmode="decimal" value="${(g.metric || {}).target ?? ''}"></label><label class="mu sm">Валюта<input type="text" id="cs_u" value="${esc((g.metric || {}).unit || '')}" placeholder="грн"></label></div>
+  <div class="grid3" style="grid-template-columns:1fr 1fr"><label class="mu sm">Постоянные расходы в месяц<input type="number" id="cs_c" inputmode="decimal" value="${g.funnel.costs ?? ''}" placeholder="не знаю"></label><label class="mu sm">Срок цели<input type="date" id="cs_d" value="${esc(g.targetDate || addD(today(), 90))}"></label></div>
+  <div class="card"><div class="lab">ЭТАПЫ ВОРОНКИ</div><p class="mu sm" style="margin:0 0 6px">Снимите лишние, переименуйте под себя.</p>${STAGES_DEFAULT.map(([k, t]) => `<div class="row">${chk('cs_on_' + k, '', on.has(k)).replace('<span></span>', '')}<input type="text" id="cs_n_${k}" value="${esc(T[k] || t)}"></div>`).join('')}</div>
+  <label class="lab">ПРОЕКТЫ (ПО ОДНОМУ В СТРОКЕ, НЕОБЯЗАТЕЛЬНО)</label><textarea id="cs_p" style="min-height:64px">${esc((g.projects || []).map(p => p.title).join('\n'))}</textarea>
+  <button class="btn" data-a="saveCourse">Сохранить</button>`;
+};
+
+V.leads = () => {
+  const g = bizGoal(), U = unitOf(g), L = leads(facts().filter(f => !srcOff()[srcKey(f.source)]));
+  return top('Заявки') + `<button class="btn sm2" data-go="fact">+ Факт</button>${L.length ? L.map(l => `<div class="card"><div class="row"><b class="grow">№${l.no}${l.client ? ' · ' + esc(l.client) : ''}</b><span class="badge ${l.lost ? '' : 'pr'}">${l.lost ? 'отказ' : esc(stageTitle(g, l.stage) || '—')}</span></div>
+  ${l.facts.slice().sort((a, b) => a.at - b.at).map(f => `<div class="frow" data-go="fact" data-id="${f.id}">${stDot(f.status)}<span class="grow">${short(f.date)} · ${esc(FTYPE[f.type])}${f.amount != null ? ' · ' + money(f.amount, U) : ''}${f.ignored ? ' · не учитывается' : ''}</span><span class="src">${FSRC[f.source] || f.source}</span></div>`).join('')}</div>`).join('') : '<p class="mu">Заявок пока нет. Они появляются из фактов: «новая заявка от …» на «Сегодня» или кнопка «+ Факт».</p>'}
+  <p class="src">${dot('pr')} получено из источника · ${dot('wa')} предположено · ${dot('me')} подтверждено мной</p>`;
+};
+
+V.fact = () => {
+  const f = facts().find(x => x.id === S.arg) || { type: 'lead', lead: null, amount: null, client: '', date: today(), text: '' }, g = bizGoal();
+  const types = stageList(g).map(s => [s.key, s.title]).concat([['lost', 'Отказ'], ['expense', 'Расход'], ['note', 'Заметка']]);
+  return top(S.arg ? 'Факт' : 'Новый факт') + `${S.arg ? `<p class="src">${stDot(f.status)}${FSTATUS[f.status]} · ${FSRC[f.source] || f.source} · записано ${stamp(f.createdAt)}${f.updatedAt !== f.createdAt ? ' · изменено ' + stamp(f.updatedAt) : ''}</p>${f.raw ? `<div class="note">Исходный текст: «${esc(f.raw)}»</div>` : ''}` : ''}
+  <label class="lab">ЧТО ПРОИЗОШЛО</label><select id="ft_t">${types.map(([k, l]) => `<option value="${k}" ${f.type === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+  <div class="grid3"><label class="mu sm">Заявка №<input type="number" id="ft_l" inputmode="numeric" value="${f.lead ?? ''}" placeholder="${S.arg ? '' : 'новая: ' + nextLeadNo()}"></label><label class="mu sm">Сумма${unitOf(g) ? ', ' + esc(unitOf(g)) : ''}<input type="number" id="ft_a" inputmode="decimal" value="${f.amount ?? ''}"></label><label class="mu sm">Дата<input type="date" id="ft_d" value="${f.date}" max="${today()}"></label></div>
+  <input type="text" id="ft_c" placeholder="Клиент (необязательно)" value="${esc(f.client || '')}"><input type="text" id="ft_x" placeholder="Комментарий" value="${esc(f.text || '')}">
+  <button class="btn" data-a="saveFact">${S.arg ? 'Исправить и подтвердить' : 'Сохранить'}</button>
+  ${S.arg ? `${f.ignored ? '<button class="btn gh sm2" data-a="factUse">Снова учитывать</button>' : '<button class="btn gh sm2" data-a="factIgnore">Не учитывать (оставить в истории)</button>'}<button class="btn gh sm2" data-a="delFact" style="color:var(--da)">Удалить</button>
+  ${(f.history || []).length ? `<div class="card"><div class="lab">ИСТОРИЯ ИСПРАВЛЕНИЙ</div>${f.history.map(h => `<p class="sm" style="margin:3px 0">${stamp(h.at)}: было ${esc(Object.entries(h.was).map(([k, v]) => k + '=' + (v ?? '—')).join(', '))}${h.note ? ' — ' + esc(h.note) : ''}</p>`).join('')}</div>` : ''}` : ''}`;
+};
+V.facts = () => {
+  const all = facts().sort((a, b) => b.at - a.at).slice(0, 80), U = unitOf(bizGoal());
+  return top('Все факты') + `<p class="mu">Каждый факт — с источником, временем и статусом. Нажмите, чтобы исправить; исходная запись сохраняется.</p><p class="src">${dot('pr')} получено из источника · ${dot('wa')} предположено · ${dot('me')} подтверждено мной</p>
+  ${all.length ? `<div class="card">${all.map(f => `<div class="frow" data-go="fact" data-id="${f.id}" style="${f.ignored || srcOff()[srcKey(f.source)] ? 'opacity:.5' : ''}">${stDot(f.status)}<span class="grow">${short(f.date)} · ${esc(FTYPE[f.type] || f.type)}${f.lead != null ? ' №' + f.lead : ''}${f.amount != null ? ' · ' + money(f.amount, U) : ''}</span><span class="src">${FSRC[f.source] || f.source}</span></div>`).join('')}</div>` : '<p class="mu">Фактов пока нет.</p>'}`;
+};
+
+V.week = () => {
+  const dt = today(), off = S.ui.wk || 0, ws = addD(weekStart(dt), -7 * off), R = weekReport(ws), rv = reviews()[ws], g = bizGoal();
+  const mx = Math.max(1, ...R.perDay.map(x => x.done));
+  return hdr('Обзор', `неделя ${short(R.ws)}–${short(R.we)}`) + `<div class="chips"><button class="chip ${off === 0 ? 'on' : ''}" data-a="wk" data-k="0">Эта неделя</button><button class="chip ${off === 1 ? 'on' : ''}" data-a="wk" data-k="1">Прошлая</button></div>
+  <div class="cols"><div>
+  <div class="card"><div class="lab">ПЛАН И ФАКТ ПО ДНЯМ</div><div class="bars">${R.perDay.map(x => `<div class="bc"><div class="bv"><i style="height:${Math.round(x.done / mx * 100)}%"></i></div><span class="${x.main ? 'mn' : ''}">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'][R.dd.indexOf(x.d)]}</span><span class="src">${x.d > dt ? '' : x.done}</span></div>`).join('')}</div><p class="src">Столбик — выполненные задачи; подчёркнут день, когда сделано главное.</p></div>
+  <div class="card"><div class="lab">НАБЛЮДАЕМЫЕ ФАКТЫ</div>${R.facts.length ? R.facts.map(t => `<p class="bl">${dot('pr')}${esc(t)}</p>`).join('') : '<p class="mu" style="margin:0">За эту неделю данных нет: отмечайте главное действие кнопками на «Сегодня» — обзор соберётся сам.</p>'}</div>
+  ${g ? `<div class="card"><div class="lab">КУРС: ${esc(g.title.toUpperCase())}</div>${(g.weekly || []).map(w => { const v = weekProgress(g, w, R.we < dt ? R.we : dt); return `<div class="kv"><span>${esc(w.title)}</span><b>${v.toLocaleString('ru-RU')} / ${Number(w.target).toLocaleString('ru-RU')}</b></div>`; }).join('') || '<p class="mu sm" style="margin:0">Недельный план не задан.</p>'}</div>` : ''}
+  </div><div>
+  <div class="card"><div class="lab" style="color:var(--wa)">ПРЕДПОЛОЖЕНИЯ — НЕ ДОКАЗАНО</div>${R.hyp.length ? R.hyp.map(t => `<p class="bl">${dot('wa')}${esc(t)}</p>`).join('') : '<p class="mu" style="margin:0">Данных мало для предположений — нужно хотя бы по 2 дня в каждом сравнении.</p>'}</div>
+  <div class="card main"><div class="lab" style="color:var(--wa)">ПРЕДЛАГАЕМОЕ ИЗМЕНЕНИЕ НА СЛЕДУЮЩУЮ НЕДЕЛЮ</div>${R.prop ? `<h2 style="font-size:20px">${esc(R.prop)}</h2>${rv && rv.accepted ? '<p class="mu sm" style="margin:0">Принято — будет в брифе «Сегодня» как эксперимент недели.</p>' : `<div class="grid2"><button class="btn sm2" data-a="propYes" data-k="${ws}">Попробовать</button><button class="btn gh sm2" data-a="propNo" data-k="${ws}">Не сейчас</button></div>`}` : '<p class="mu" style="margin:0">Явных проблем по данным недели нет — менять режим не предлагаю.</p>'}</div>
+  </div></div>
+  <div class="grid2"><button class="btn gh sm2" data-go="analytics">Самочувствие и сон</button><button class="btn gh sm2" data-go="journal">Дневник</button></div>`;
+};
+
+V.sources = () => {
+  const H = health(), hs = (H.syncs || []).filter(y => y.source !== 'manual'), ex = hs.find(y => y.source === 'apple-export'), cs = hs.find(y => y.source === 'csv'), cal = calendar(), off = srcOff();
+  const names = ex && ex.names ? ex.names : null, band = names ? Object.entries(names).filter(([, v]) => v.some(n => /mi fitness|xiaomi|zepp|mi fit/i.test(n))).map(([k]) => k) : [];
+  const row = (key, ico, t, sub, state, k, extra) => `<div class="src-row"><span class="ti big">${ico}</span><div class="grow"><b>${t}</b><div class="mu sm">${sub}</div>${extra || ''}</div><div class="srcst"><span class="badge ${k}">${state}</span>${key ? `<label class="sw"><input type="checkbox" data-a="srcTog" data-k="${key}" ${off[key] ? '' : 'checked'} aria-label="Учитывать «${t}»"><i></i></label>` : ''}</div></div>`;
+  return hdr('Источники', 'откуда приходят данные и что из них учитывается') + `
+  <div class="cols"><div>
+  ${finSourcesCard()}
+  <div class="card">${row('manual', '✎', 'Ручной и быстрый ввод', 'текст на «Сегодня», формы, голос — через диктовку клавиатуры iPhone', 'работает', 'pr')}
+  ${row('apple-export', '♥', 'Apple Health — файл экспорта', ex ? `последний импорт ${stamp(ex.at)}: ${ex.values} значений за ${ex.days} дн.` : 'ещё не загружался', ex ? 'импорт файла' : 'не подключено', ex ? 'pr' : '', `<button class="lk" data-go="health">Загрузить или ввести вручную ›</button>`)}
+  ${row('ics', '▦', 'Календарь — файл .ics', cal.syncs && cal.syncs.length ? `импорт ${stamp(cal.syncs[0].at)}: ${cal.syncs[0].kept} событий${cal.syncs[0].repeat ? `, из них ${cal.syncs[0].repeat} повторяющихся (повторы не разворачиваются)` : ''}` : 'встречи занимают время в плане, но не считаются сделанной работой', cal.syncs && cal.syncs.length ? 'импорт файла' : 'не подключено', cal.syncs && cal.syncs.length ? 'pr' : '', `<input type="file" id="icf" accept=".ics,text/calendar"><button class="lk" data-a="icsImport">Загрузить .ics ›</button>`)}
+  ${row('csv', '≡', 'Таблица или «Команды» (CSV)', cs ? 'последний импорт ' + stamp(cs.at) : 'строки «дата;сон;шаги;тренировки;пульс;покой»', cs ? 'импорт' : 'не подключено', cs ? 'pr' : '')}
+  </div>
+  <div class="card"><div class="lab">XIAOMI SMART BAND 8</div><p style="margin:0 0 6px">Путь: браслет → Mi Fitness → Apple Health → LIFE OS.</p>
+  ${names ? `<p class="sm" style="margin:0">В последнем экспорте найдены источники: ${Object.entries(names).map(([k, v]) => `<b>${({ steps: 'шаги', sleep: 'сон', hr: 'пульс', rhr: 'пульс в покое', workout: 'тренировки' })[k]}</b> — ${v.map(esc).join(', ') || '—'}`).join('; ')}.</p><p class="src">${band.length ? 'Данные браслета приходят.' : 'Записей Mi Fitness в экспорте нет — проверьте разрешения Mi Fitness в «Здоровье».'}</p>` : '<p class="mu sm" style="margin:0">Проверка станет точной после первой загрузки экспорта: приложение покажет, какие показатели действительно пришли от Mi Fitness.</p>'}
+  <p class="mu sm">Mi Fitness обычно передаёт в «Здоровье» шаги, сон, пульс, тренировки и активные калории. HRV, SpO₂ и стадии сна могут не передаваться; пульс в покое iPhone сам не считает без Apple Watch.</p>
+  <p class="src">Включить: Mi Fitness → Профиль → Сторонние данные / Apple Health; затем «Здоровье» → Профиль → Приложения → Mi Fitness → разрешить запись.</p></div>
+  </div><div>
+  <div class="card"><div class="lab">ТРЕБУЕТ ОТДЕЛЬНОГО КОМПОНЕНТА</div>
+  ${row('', '⟳', 'Автоматическое чтение Apple Health', 'веб-приложение не может читать «Здоровье» — это ограничение iOS. Нужен iOS-компонент с HealthKit и вашим разрешением.', 'не подключено', '')}
+  ${row('', '✉', 'Почта и CRM', 'нужен серверный компонент с вашим доступом; сейчас данные на сервер не уходят', 'не подключено', '')}
+  <button class="lk" data-go="bridge">Как устроено подключение ›</button></div>
+  <div class="card"><div class="lab">ФАКТЫ И ДАННЫЕ</div><div class="grid2"><button class="btn gh sm2" data-go="facts">Все факты (${facts().length})</button><button class="btn gh sm2" data-a="exportJson">Экспорт JSON</button></div>
+  <p class="src">Выключенный источник не учитывается в расчётах, но его данные сохраняются. JSON не зашифрован; зашифрованная копия — в «Настройках».</p></div>
+  <div class="card list-s">${[['settings', 'Профиль, копия и перенос'], ['goals', 'Цели и шаблоны'], ['memory', 'Память'], ['mimport', 'Импорт памяти'], ['journal', 'Дневник'], ['recovery', 'Восстановление'], ['more', 'Все разделы']].map(([r, t]) => `<button class="frow" data-go="${r}"><span class="grow">${t}</span><span class="mu">›</span></button>`).join('')}</div>
+  </div></div>`;
+};
+// ---------- экраны: Финансы (Бюджет · Инвестиции · Операции) и подключение источников ----------
+const ago2 = ms => { const m = Math.round((Date.now() - ms) / 6e4); return m < 1 ? 'только что' : m < 60 ? m + ' мин назад' : m < 1440 ? Math.round(m / 60) + ' ч назад' : Math.round(m / 1440) + ' дн. назад'; };
+const finFresh = () => FIN.data ? `<p class="src" style="margin:0">${FIN.busy ? 'обновляю…' : FIN.cached ? `${dot('wa')}показаны сохранённые данные от ${stamp(FIN.at)} — сервер ещё не ответил` : 'данные сервера: ' + ago2(FIN.at)}${FIN.err ? ` · <span style="color:var(--wa)">${esc(FIN.err)}</span>` : ''}</p>` : '';
+const noServer = () => `<div class="card main"><div class="lab" style="color:var(--wa)">СЕРВЕР ДАННЫХ НЕ ПОДКЛЮЧЁН</div><h2>Финансы приходят с вашего сервера</h2><p class="mu">Ключи monobank, Binance и Freedom24 хранятся только на сервере в зашифрованном виде. Это устройство получает от сервера уже готовые операции и остатки по ключу доступа.</p>${FIN.err ? `<p style="color:var(--wa)">${esc(FIN.err)}</p>` : ''}<button class="btn" data-go="server">Ввести ключ доступа к серверу</button></div>`;
+function finTabs(k) { return `<div class="seg">${[['budget', 'Бюджет'], ['invest', 'Инвестиции'], ['ops', 'Операции']].map(([x, l]) => `<button class="${k === x ? 'on' : ''}" data-a="finTab" data-k="${x}">${l}</button>`).join('')}</div>`; }
+
+V.finance = () => {
+  const k = S.ui.finTab || 'budget';
+  if (!apiToken()) return hdr('Финансы', 'бюджет · инвестиции · операции') + noServer();
+  if (!FIN.data) return hdr('Финансы', 'бюджет · инвестиции · операции') + (FIN.err ? noServer() : '<p class="mu">Загружаю данные с сервера…</p>');
+  return hdr('Финансы', 'бюджет · инвестиции · операции') + finTabs(k) + finFresh() + (k === 'invest' ? finInvest() : k === 'ops' ? finOpsView() : finBudget());
+};
+
+function finBudget() {
+  const D = FIN.data, N = finNow(D), base = N.base, hz = S.ui.hz || 30, P = forecast30(D, hz), ops = finOps(D), now = Date.now();
+  const sc = S.ui.sc || 'base', cur = P.res[sc], hist = history(D, 30);
+  const month = ops.filter(o => o.date >= ds(new Date()).slice(0, 8) + '01' && !o.transfer && !o.ignore && !o.business && !o.hold);
+  const cats = {}; month.filter(o => o.amount < 0).forEach(o => cats[o.cat] = (cats[o.cat] || 0) + (conv(-o.amount, o.currency, base, D.rates) || 0));
+  const top = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = top.length ? top[0][1] : 1;
+  const inc = month.filter(o => o.amount > 0).reduce((a, o) => a + (conv(o.amount, o.currency, base, D.rates) || 0), 0), out = month.filter(o => o.amount < 0).reduce((a, o) => a + (conv(-o.amount, o.currency, base, D.rates) || 0), 0);
+  const tr = ops.filter(o => o.transfer && o.transfer.st === 'assumed'), exp = (D.planned || []).filter(p => !p.done && p.status === 'expected');
+  if (P.ok) S.charts = Object.assign(S.charts || {}, { cash: { series: [['Факт', 'var(--pr)', hist.concat(Array(hz).fill(null))], ['Осторожный', 'var(--wa)', Array(30).fill(null).concat(P.res.cautious.series)], ['Базовый', 'var(--ink)', Array(30).fill(null).concat(P.res.base.series)], ['Оптимистичный', 'var(--mu)', Array(30).fill(null).concat(P.res.optimistic.series)]], dash: [false, true, true, true], labels: Array.from({ length: 31 + hz }, (_, i) => i === 30 ? 'сегодня' : short(ds(new Date(now + (i - 30) * DAYMS)))), min: Math.min(0, ...hist, ...P.res.cautious.series), max: Math.max(...hist, ...P.res.optimistic.series, 1) } });
+  return `<div class="row" style="margin:0 0 6px"><span class="mu sm grow">Валюта отчёта</span><div class="seg sm">${['PLN', 'UAH', 'EUR', 'USD'].map(c => `<button class="${base === c ? 'on' : ''}" data-a="finBase" data-k="${c}">${c}</button>`).join('')}</div></div>
+  <div class="cols"><div>
+  <div class="card hero"><div class="row"><span class="ti big">◫</span><span class="mu grow">Доступно сейчас · личные счета</span></div><div class="bignum">${N.accounts.some(a => a.balance != null && a.kind !== 'business') ? mny(N.personal, base) : '—'}</div>
+  <div class="chips">${Object.entries(N.byCur).map(([c, v]) => `<span class="chip sm">${c} ${Math.round(v).toLocaleString('ru-RU')}</span>`).join('') || '<span class="mu sm">Остатков нет — подключите monobank или загрузите выписку Millennium в «Источниках».</span>'}</div>
+  ${N.stale.length ? `<p class="src">${dot('wa')}Устарело: ${N.stale.map(esc).join(', ')} — обновите источник.</p>` : ''}${N.missing.length ? `<p class="src">${dot('wa')}Без остатка: ${N.missing.map(esc).join(', ')}</p>` : ''}
+  <div class="kv"><span>Деньги бизнеса (отдельно)</span><b>${N.accounts.some(a => a.kind === 'business') ? mny(N.business, base) : 'счета не отмечены'}</b></div>
+  <div class="kv"><span>Инвестиции (отдельно)</span><b>${(D.invest.binance || D.invest.freedom24) ? mny(portfolio(D).total, base) : 'не подключены'}</b></div>
+  <button class="lk" data-go="accounts">Счета: личные, бизнес, накопления ›</button></div>
+  <div class="card"><div class="row"><div class="lab grow">ПРОГНОЗ</div><div class="seg sm">${[30, 90].map(d => `<button class="${hz === d ? 'on' : ''}" data-a="finHz" data-k="${d}">${d} дней</button>`).join('')}</div></div>
+  ${P.ok ? `<div class="grid3">${[['cautious', 'Осторожный'], ['base', 'Базовый'], ['optimistic', 'Оптимист.']].map(([k, l]) => `<button class="scn ${sc === k ? 'on' : ''}" data-a="finSc" data-k="${k}"><span class="mu sm">${l}</span><b>${mny(P.res[k].end, base)}</b>${P.res[k].gap ? `<span class="src" style="color:var(--da)">разрыв ${short(P.res[k].gap)}</span>` : ''}</button>`).join('')}</div>
+  <div class="fig" data-chart="cash"><svg></svg></div>
+  ${cur.gap ? `<div class="ask card" style="margin:10px 0 0"><b style="color:var(--wa)">Возможный кассовый разрыв: ${short(cur.gap)}</b><p class="mu sm" style="margin:4px 0 0">В сценарии «${({ cautious: 'осторожный', base: 'базовый', optimistic: 'оптимистичный' })[sc]}» остаток личных счетов уходит ниже нуля.</p></div>` : ''}
+  <div class="kv"><span>Гарантированные поступления</span><b style="color:var(--pr)">${mny(P.inSure, base)}</b></div><div class="kv"><span>Ожидаемые, не подтверждены</span><b style="color:var(--wa)">${mny(P.inExp, base)}</b></div><div class="kv"><span>Обязательные и регулярные платежи</span><b>${mny(P.outFix, base)}</b></div>
+  <details><summary class="lk">Допущения прогноза</summary>${P.assume.map(a => `<p class="sm" style="margin:4px 0">• ${esc(a)}</p>`).join('')}<p class="src">Осторожный: только гарантированные поступления, расходы +15%. Базовый: гарантированные и регулярные поступления по истории. Оптимистичный: все ожидаемые, расходы −10%.</p></details>`
+  : `<p class="mu" style="margin:0">Прогноза пока нет — не хватает: ${P.need.map(esc).join('; ')}.</p>`}
+  </div></div><div>
+  ${tr.length || exp.length ? `<div class="card ask"><div class="lab" style="color:var(--wa)">ТРЕБУЕТ ПОДТВЕРЖДЕНИЯ</div>${tr.slice(0, 3).map(o => `<div class="frow" data-go="fop" data-id="${esc(o.id)}">${dot('wa')}<span class="grow sm">Перевод между своими? ${esc(o.accName)} · ${mny(o.amount, o.currency)} · ${short(o.date)}</span><span class="mu">›</span></div>`).join('')}${tr.length > 3 ? `<p class="src">и ещё ${tr.length - 3}</p>` : ''}${exp.map(p => `<div class="frow" data-go="planned">${dot('wa')}<span class="grow sm">Ожидается: ${esc(p.title)} ${mny(p.amount, p.currency)} · ${short(p.date)}</span><span class="mu">›</span></div>`).join('')}</div>` : ''}
+  <div class="card"><div class="row"><div class="lab grow">ПОСТУПЛЕНИЯ И ПЛАТЕЖИ · ${hz} ДН.</div><button class="lk" data-go="planned">+ Добавить</button></div>
+  ${P.events.length ? P.events.slice(0, 10).map(e => `<div class="frow"><span class="ti">${e.v > 0 ? '↓' : '↑'}</span><span class="grow sm">${esc(e.title)}<span class="src"> · ${short(ds(new Date(e.t)))} · ${e.kind === 'rec' ? 'регулярно, по истории' : e.sure ? 'гарантировано' : 'ожидается'}</span></span><b class="sm" style="color:${e.v > 0 ? (e.sure ? 'var(--pr)' : 'var(--wa)') : 'var(--ink)'}">${e.v > 0 ? '+' : ''}${mny(e.v, base)}</b></div>`).join('') : '<p class="mu" style="margin:0">Предстоящих платежей не найдено. Добавьте аренду, подписки или ожидаемую оплату — или они найдутся сами по повторам в истории.</p>'}</div>
+  <div class="card"><div class="lab">КУДА УХОДЯТ ДЕНЬГИ · ЭТОТ МЕСЯЦ</div>${top.length ? top.map(([c, v]) => `<div class="bar2"><span class="sm">${esc(c)}</span><i><b style="width:${Math.round(v / mx * 100)}%"></b></i><span class="sm">${mny(v, base)}</span></div>`).join('') + `<div class="kv"><span>Поступления (без переводов между своими)</span><b>${mny(inc, base)}</b></div><div class="kv"><span>Расходы</span><b>${mny(out, base)}</b></div>` : '<p class="mu" style="margin:0">Операций за месяц нет.</p>'}
+  <p class="src">${dot('se')}Переводы между своими счетами и бизнес-счета исключены из доходов и расходов.</p></div>
+  </div></div>`;
+}
+
+function finInvest() {
+  const D = FIN.data, P = portfolio(D), base = P.base;
+  if (!P.F && !P.B) return `<div class="card"><p class="mu" style="margin:0">Инвестиционные счета не подключены. Freedom24 и Binance подключаются в «Источниках» ключами только для чтения — тогда здесь появятся позиции, средняя цена и результат.</p><button class="btn gh sm2" data-tab="sources">Открыть «Источники»</button></div>`;
+  const tot = Object.entries(P.byKind).filter(([, v]) => v > 0);
+  return `<div class="cols"><div>
+  <div class="card hero"><div class="mu">Стоимость портфеля · отдельно от бюджета</div><div class="bignum">${mny(P.total, base)}</div>
+  ${tot.map(([k, v]) => `<div class="bar2"><span class="sm">${esc(k)}</span><i><b style="width:${Math.round(v / P.total * 100)}%"></b></i><span class="sm">${Math.round(v / P.total * 100)}%</span></div>`).join('')}
+  <p class="src">${P.F ? 'Freedom24: цены брокера на ' + stamp(P.F.at) : ''}${P.F && P.B ? ' · ' : ''}${P.B ? 'Binance: цены на ' + stamp(P.B.at) : ''}. Пересчёт в ${base} — ${esc((D.rates || {}).source || 'нет курсов')}${P.B ? '; ' + esc(P.B.note) : ''}</p>
+  ${P.unpriced.length ? `<p class="src">${dot('wa')}Без цены: ${P.unpriced.map(r => esc(r.tk)).join(', ')} — в сумму не вошли.</p>` : ''}
+  <p class="src">${dot('se')}Рост цены не означает денег на расходы: бюджет считается только по счетам.</p></div>
+  ${P.F ? `<div class="card"><div class="lab">FREEDOM24 · РЕЗУЛЬТАТ ПО ДАННЫМ БРОКЕРА</div>${P.cash.map(c => `<div class="kv"><span>Деньги на счёте, ${c.cur}</span><b>${mny(c.amount, c.cur)}</b></div>`).join('')}
+  ${Object.keys(P.realF).length ? Object.entries(P.realF).map(([c, v]) => `<div class="kv"><span>Реализованный результат, ${c}</span><b>${mny(v, c)}</b></div>`).join('') : '<p class="mu sm">Закрытых сделок нет.</p>'}${Object.entries(P.feeF).filter(([, v]) => v).map(([c, v]) => `<div class="kv"><span>Комиссии, ${c}</span><b>${f2(v)} ${c}</b></div>`).join('')}
+  ${P.F.tradeError ? `<p class="src" style="color:var(--wa)">История сделок не получена: ${esc(P.F.tradeError)}</p>` : `<p class="src">Сделок в истории: ${(P.F.trades || []).length}</p>`}</div>` : ''}
+  </div><div>
+  <div class="card"><div class="lab">ПОЗИЦИИ</div>${P.rows.map(r => `<div class="pos"><div class="row"><b class="grow">${esc(r.tk)}${r.name !== r.tk ? ` <span class="mu sm">${esc(r.name)}</span>` : ''}</b><b>${mny(r.value, r.cur)}</b></div>
+  <div class="src">${esc(r.src)} · ${f2(r.qty)} шт. × ${f2(r.price)} ${r.cur}${r.v != null && P.total ? ' · доля ' + Math.round(r.v / P.total * 100) + '%' : ''}${r.where ? ' · ' + Object.keys(r.where).join(', ') : ''}</div>
+  <div class="sm">${r.avg != null ? `средняя ${f2(r.avg)} ${r.cur} · нереализ. <b style="color:${r.unreal >= 0 ? 'var(--pr)' : 'var(--da)'}">${r.unreal >= 0 ? '+' : ''}${f2(r.unreal)} ${r.cur}</b>${r.src === 'Freedom24' ? ' <span class="src">(брокер)</span>' : ''}` : `<span class="mu">средняя цена неизвестна${r.coverage != null ? ` — сделки к USDT покрывают ${Math.round(r.coverage * 100)}% количества (переводы, Earn или другие пары)` : r.src === 'Binance' ? ' — нет сделок к USDT' : ''}</span>`}${r.realized ? ` · реализ. ${f2(r.realized)} USDT` : ''}</div></div>`).join('') || '<p class="mu">Позиций нет.</p>'}</div>
+  </div></div>`;
+}
+
+function finOpsView() {
+  const D = FIN.data, all = finOps(D), F = S.ui.fo || { src: '', acc: '', per: 30, q: '' }, since = F.per ? Date.now() - F.per * DAYMS : 0;
+  const L = all.filter(o => (!F.src || o.src === F.src) && (!F.acc || o.acc === F.acc) && o.time >= since && (!F.q || ((o.desc || '') + ' ' + (o.counterparty || '') + ' ' + o.cat).toLowerCase().includes(F.q.toLowerCase())));
+  const accs = Object.values(D.accounts || {});
+  return `<div class="card"><div class="grid3"><select id="fo_src" data-fo="src"><option value="">Все источники</option>${['monobank', 'millennium'].map(s => `<option value="${s}" ${F.src === s ? 'selected' : ''}>${s === 'monobank' ? 'monobank' : 'Bank Millennium'}</option>`).join('')}</select>
+  <select id="fo_acc" data-fo="acc"><option value="">Все счета</option>${accs.map(a => `<option value="${esc(a.id)}" ${F.acc === a.id ? 'selected' : ''}>${esc(a.label || a.name)}</option>`).join('')}</select>
+  <select id="fo_per" data-fo="per">${[[7, '7 дней'], [30, '30 дней'], [90, '90 дней'], [0, 'всё время']].map(([v, l]) => `<option value="${v}" ${Number(F.per) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+  <input type="text" id="fo_q" data-fo="q" placeholder="Поиск по описанию или категории" value="${esc(F.q)}"></div>
+  <p class="src">${L.length} операций · ${dot('pr')} получено из источника · ${dot('wa')} предложено автоматически · ${dot('me')} исправлено вами</p>
+  <div class="card">${L.slice(0, 200).map(o => `<button class="frow" data-go="fop" data-id="${esc(o.id)}" style="${o.ignore ? 'opacity:.5' : ''}">${o.catBy === 'вы' || o.catBy === 'ваше правило' ? dot('me') : o.transfer && o.transfer.st === 'assumed' ? dot('wa') : dot('pr')}<span class="grow"><span class="sm">${esc(o.counterparty || o.desc || '—')}</span><span class="src" style="display:block">${short(o.date)} · ${esc(o.cat)}${o.business ? ' · бизнес' : ''}${o.hold ? ' · в обработке' : ''} · ${esc(o.accName)}</span></span><b class="sm" style="color:${o.amount > 0 ? 'var(--pr)' : 'var(--ink)'}">${o.amount > 0 ? '+' : ''}${mny(o.amount, o.currency)}</b></button>`).join('') || '<p class="mu" style="margin:0">Операций нет за выбранный период.</p>'}${L.length > 200 ? `<p class="src">Показаны первые 200 — сузьте фильтр.</p>` : ''}</div>`;
+}
+
+V.fop = () => {
+  const D = FIN.data, o = D && finOps(D).find(x => x.id === S.arg); if (!o) return top('Операция') + '<p class="mu">Операция не найдена.</p>';
+  const ov = (D.overrides || {})[o.id] || {};
+  return top('Операция') + `<div class="card"><div class="bignum" style="color:${o.amount > 0 ? 'var(--pr)' : 'var(--ink)'}">${o.amount > 0 ? '+' : ''}${mny(o.amount, o.currency)}</div>
+  ${o.origCurrency && o.origCurrency !== o.currency ? `<p class="sm" style="margin:0">Исходная сумма: ${f2(o.origAmount)} ${esc(o.origCurrency)}</p>` : ''}
+  <div class="kv"><span>Дата</span><b>${esc(o.date)}${o.time ? ' ' + hm(new Date(o.time).getHours() * 60 + new Date(o.time).getMinutes()) : ''}</b></div><div class="kv"><span>Счёт</span><b>${esc(o.accName)}</b></div><div class="kv"><span>Источник</span><b>${o.src === 'monobank' ? 'monobank API' : 'выписка Millennium (CSV)'}</b></div>
+  <div class="note">Исходное описание: «${esc(o.desc || '—')}»${o.counterparty ? `<br>Контрагент: ${esc(o.counterparty)}` : ''}${o.mcc ? `<br>MCC: ${o.mcc}` : ''}${o.comment ? `<br>Комментарий: ${esc(o.comment)}` : ''}</div></div>
+  <div class="card"><div class="lab">КАТЕГОРИЯ · ${o.catBy === 'вы' ? 'выбрано вами' : 'предложено: ' + esc(o.catBy)}</div><div class="chips">${CATS.filter(c => c !== 'Перевод между своими').map(c => `<button class="chip ${o.cat === c ? 'on' : ''}" data-a="opCat" data-k="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  ${chk('op_rule', 'Применять ко всем операциям «' + esc((o.counterparty || o.desc || '').slice(0, 40)) + '»', false)}</div>
+  <div class="card"><div class="lab">ПЕРЕВОД МЕЖДУ СВОИМИ СЧЕТАМИ</div>${o.transfer ? `<p class="sm" style="margin:0 0 6px">${o.transfer.st === 'assumed' ? dot('wa') + 'Предположено: ' : dot('me')}${esc(o.transfer.why)}. Не считается доходом или расходом.</p>` : '<p class="mu sm" style="margin:0 0 6px">Сейчас считается доходом или расходом.</p>'}
+  <div class="grid2"><button class="btn sm2 ${ov.transfer === true ? '' : 'gh'}" data-a="opTr" data-k="1">Да, перевод между своими</button><button class="btn gh sm2" data-a="opTr" data-k="0">Нет, это не перевод</button></div></div>
+  <div class="card">${chk('op_biz', 'Деньги бизнеса (не входят в личный бюджет)', o.business)}${chk('op_ign', 'Не учитывать в расчётах', o.ignore)}<button class="btn gh sm2" data-a="opFlags">Сохранить отметки</button></div>`;
+};
+
+V.accounts = () => {
+  const D = FIN.data; if (!D) return top('Счета') + noServer();
+  const N = finNow(D);
+  return top('Счета') + `<p class="mu">Отметьте, какие счета личные, какие принадлежат бизнесу, а какие — накопления. Доступные деньги считаются только по личным.</p>${N.accounts.map(a => `<div class="card"><div class="row"><b class="grow">${esc(a.label || a.name)}</b><b>${a.balance != null ? mny(a.balance, a.currency) : '—'}</b></div>
+  <p class="src" style="margin:2px 0 6px">${a.src === 'monobank' ? 'monobank API' : 'выписка Millennium'} · ${a.balanceDate ? 'остаток на ' + short(a.balanceDate) + (a.balanceManual ? ', введён вами' : ', из колонки «Saldo»') : a.at ? 'обновлено ' + stamp(a.at) : 'остаток неизвестен'}${a.stale ? ' · ' + '<span style="color:var(--wa)">устарело</span>' : ''}${a.creditLimit ? ' · кредитный лимит ' + mny(a.creditLimit, a.currency) + ' не считается своими деньгами' : ''}</p>
+  <div class="seg sm">${[['personal', 'Личный'], ['business', 'Бизнес'], ['savings', 'Накопления']].map(([k, l]) => `<button class="${(a.kind || 'personal') === k ? 'on' : ''}" data-a="accKind" data-id="${esc(a.id)}" data-k="${k}">${l}</button>`).join('')}</div>
+  ${a.src === 'millennium' ? `<div class="row" style="margin-top:8px"><input type="number" inputmode="decimal" id="ab_${esc(a.id)}" placeholder="Остаток сейчас, ${esc(a.currency)}"><button class="btn sm2" style="width:auto;padding:0 16px" data-a="accBal" data-id="${esc(a.id)}">OK</button></div>` : ''}</div>`).join('') || '<p class="mu">Счетов пока нет.</p>'}`;
+};
+
+V.planned = () => {
+  const D = FIN.data; if (!D) return top('Платежи') + noServer();
+  const L = D.planned || [];
+  return top('Предстоящие платежи и поступления') + `<p class="mu">Только то, что не находится само по истории: аренда, налоги, ожидаемая оплата от клиента. «Ожидается» не входит в осторожный и базовый прогноз, пока вы не подтвердите.</p>
+  ${L.map(p => `<div class="card"><div class="row"><b class="grow">${esc(p.title)}</b><b style="color:${p.amount > 0 ? 'var(--pr)' : 'var(--ink)'}">${p.amount > 0 ? '+' : ''}${mny(p.amount, p.currency)}</b></div><p class="src" style="margin:2px 0 6px">${short(p.date)}${p.repeat === 'monthly' ? ' · каждый месяц' : ''} · ${p.status === 'guaranteed' ? 'гарантировано' : 'ожидается, не подтверждено'}${p.kind === 'business' ? ' · бизнес' : ''}</p>
+  <div class="chips">${p.status !== 'guaranteed' ? `<button class="chip yes" data-a="plSure" data-id="${p.id}">Подтвердить</button>` : ''}<button class="chip" data-a="plDone" data-id="${p.id}">Прошло</button><button class="chip" data-a="plDel" data-id="${p.id}">Удалить</button></div></div>`).join('')}
+  <div class="card"><div class="lab">ДОБАВИТЬ</div><input type="text" id="pl_t" placeholder="Например: аренда, оплата заказа №24"><div class="grid3"><label class="mu sm">Сумма (− платёж)<input type="number" id="pl_a" inputmode="decimal"></label><label class="mu sm">Валюта<select id="pl_c">${['PLN', 'UAH', 'EUR', 'USD'].map(c => `<option>${c}</option>`).join('')}</select></label><label class="mu sm">Дата<input type="date" id="pl_d" value="${addD(today(), 7)}"></label></div>
+  ${chk('pl_r', 'Повторять каждый месяц', false)}${chk('pl_s', 'Гарантировано (иначе — ожидается)', false)}${chk('pl_b', 'Это деньги бизнеса', false)}<button class="btn" data-a="plAdd">Добавить</button></div>`;
+};
+
+// ---- источники с сервера ----
+function srcState(s) {
+  if (!s || !s.configured) return ['не подключено', ''];
+  if (s.running) return ['синхронизация…', 'se'];
+  if (s.error) return ['ошибка', 'wa'];
+  if (s.lastSync && Date.now() - s.lastSync > 26 * 3600e3) return ['устарело', 'wa'];
+  if (s.lastSync) return ['данные получены', 'pr'];
+  return ['ключ сохранён, данных ещё нет', 'wa'];
+}
+function finSourcesCard() {
+  const st = FIN.data && FIN.data.status, so = (st && st.sources) || {};
+  const row = (k, ico, t, sub) => { const s = so[k], [lab, cls] = k === 'millennium' ? (s && s.lastSync ? ['импорт ' + short(ds(new Date(s.lastSync))), 'pr'] : ['не загружено', '']) : srcState(s);
+    return `<button class="src-row frow" data-go="connect" data-id="${k}"><span class="ti big">${ico}</span><span class="grow"><b>${t}</b><span class="mu sm" style="display:block">${sub}${s && s.lastSync ? ' · обновлено ' + ago2(s.lastSync) : ''}${s && s.progress ? ' · ' + esc(s.progress) : ''}</span>${s && s.error ? `<span class="src" style="display:block;color:var(--wa)">${esc(s.error)}</span>` : ''}</span><span class="badge ${cls}">${lab}</span></button>`; };
+  return `<div class="card"><div class="lab">ФИНАНСЫ · ЧЕРЕЗ ВАШ СЕРВЕР</div>
+  ${apiToken() ? (st ? row('monobank', 'М', 'monobank', 'личный токен, счета и выписки') + row('millennium', 'B', 'Bank Millennium', 'CSV-выписка из Millenet') + row('freedom24', 'F', 'Freedom24', 'Tradernet API, только чтение') + row('binance', '₿', 'Binance', 'ключ только на чтение')
+    : `<p class="mu sm">${FIN.err ? esc(FIN.err) : 'Связываюсь с сервером…'}</p>`) + `<button class="lk" data-go="server">Ключ доступа к серверу ›</button>` : `<p class="mu sm" style="margin:0">monobank, Bank Millennium, Freedom24 и Binance подключаются через ваш сервер: ключи хранятся там зашифрованными и на телефон не возвращаются.</p><button class="btn sm2" data-go="server">Подключить сервер данных</button>`}</div>`;
+}
+V.server = () => top('Сервер данных') + `<p class="mu">Ключ доступа выдаёт ваш сервер (переменная LIFEOS_API_TOKEN). Он хранится только на этом устройстве, не попадает в экспорт и резервную копию. Это не пароль банка.</p>
+  <input type="password" id="sv_t" autocomplete="off" placeholder="${apiToken() ? 'Ключ сохранён — введите новый, чтобы заменить' : 'Ключ доступа'}"><button class="btn" data-a="srvSave">Проверить и сохранить</button>
+  ${apiToken() ? '<button class="btn gh sm2" data-a="srvForget" style="color:var(--da)">Забыть ключ на этом устройстве</button>' : ''}${FIN.err ? `<p style="color:var(--wa)">${esc(FIN.err)}</p>` : ''}`;
+
+V.connect = () => {
+  const k = S.arg, s = ((FIN.data && FIN.data.status && FIN.data.status.sources) || {})[k] || {}, sec = (FIN.data && FIN.data.status && FIN.data.status.sections) || {};
+  const del = s.configured ? `<button class="btn gh sm2" data-a="srcDel" data-k="${k}" style="color:var(--da)">Отключить и удалить ключ с сервера</button>` : '';
+  const sync = s.configured ? `<button class="btn gh sm2" data-a="srcSync" data-k="${k}">${s.running ? 'Синхронизация идёт…' : 'Обновить сейчас'}</button>` : '';
+  const stat = `<p class="src">${srcState(s)[0]}${s.lastSync ? ' · последнее обновление ' + stamp(s.lastSync) : ''}${s.lastResult ? ' · ' + esc(Object.entries(s.lastResult).map(([a, b]) => a + ': ' + b).join(', ')) : ''}${s.error ? ` · <span style="color:var(--wa)">${esc(s.error)}</span>` : ''}</p>`;
+  if (k === 'monobank') return top('monobank') + stat + `<div class="card"><p class="sm" style="margin:0">Личный API monobank — только для вашей личной версии. Токен даёт чтение счетов и выписок; платежей через него нет.</p>
+  <p class="sm">1. Откройте <b>api.monobank.ua</b> на компьютере, войдите через QR-код в приложении monobank.<br>2. Скопируйте токен и вставьте ниже. Сервер проверит его запросом списка счетов и только потом сохранит в зашифрованном виде.</p>
+  <p class="src">Лимит monobank — один запрос в минуту, поэтому первая загрузка 90 дней по нескольким счетам идёт несколько минут. Дубли не создаются: у каждой операции свой номер.</p></div>
+  <input type="password" id="cn_t" autocomplete="off" placeholder="${s.configured ? 'Токен сохранён — вставьте новый, чтобы заменить' : 'Токен monobank'}"><button class="btn" data-a="srcSave" data-k="monobank">Проверить и сохранить</button>${sync}${del}`;
+  if (k === 'binance') return top('Binance') + stat + `<div class="card"><p class="sm" style="margin:0">Создайте отдельный ключ: Binance → Профиль → Управление API → «Создать API» (системный, HMAC). Оставьте только <b>Enable Reading</b>. Не включайте торговлю, вывод и переводы — сервер откажется сохранять ключ с такими правами и перепроверяет их при каждой синхронизации.</p><p class="src">Желательно ограничить ключ IP-адресом сервера.</p></div>
+  <input type="text" id="cn_k" autocomplete="off" placeholder="API Key"><input type="password" id="cn_s" autocomplete="off" placeholder="Secret Key"><button class="btn" data-a="srcSave" data-k="binance">Проверить права и сохранить</button>
+  <div class="card"><div class="lab">РАЗДЕЛЫ АККАУНТА</div><p class="mu sm" style="margin:0">Spot читается всегда. Остальное — только если включите:</p>${chk('bn_earn', 'Earn (Simple Earn: гибкие и фиксированные)', !!(sec.binance || {}).earn)}${chk('bn_fund', 'Funding (кошелёк финансирования)', !!(sec.binance || {}).funding)}<button class="btn gh sm2" data-a="bnSec">Сохранить разделы</button></div>${sync}${del}`;
+  if (k === 'freedom24') return top('Freedom24') + stat + `<div class="card"><p class="sm" style="margin:0">Ключ API создаётся в Кабинете Freedom24 → Tradernet API («Ключ API»): открытый и закрытый ключ. Сервер вызывает только два метода чтения — портфель (getPositionJson) и историю сделок (getTradesHistory). Торговые команды в коде запрещены.</p><p class="src">Пароль от брокера не нужен и не хранится. В документации нет отдельного ключа «только для чтения» — храните пару ключей как пароль.</p></div>
+  <input type="text" id="cn_k" autocomplete="off" placeholder="Открытый ключ (public)"><input type="password" id="cn_s" autocomplete="off" placeholder="Закрытый ключ (private)"><input type="text" id="cn_h" value="${esc(s.host || 'https://tradernet.com')}" placeholder="Адрес API"><button class="btn" data-a="srcSave" data-k="freedom24">Проверить и сохранить</button>${sync}${del}`;
+  const pv = S.ui.milPrev;
+  return top('Bank Millennium') + stat + `<div class="card"><p class="sm" style="margin:0">Прямой синхронизации нет — это честный импорт файла. Millenet → Счета → История → выберите период → «Экспорт» → CSV. Загружайте хоть каждый день: повторные строки не дублируются.</p><p class="src">Для будущей версии для других людей автоматическое подключение польских банков делается через лицензированного провайдера открытого банкинга (PSD2/AIS) с согласием клиента в банке — не через пароли.</p></div>
+  <input type="file" id="mil_f" accept=".csv,text/csv,text/plain"><input type="text" id="mil_a" placeholder="Название счёта, если в файле нет номера (необязательно)"><button class="btn gh sm2" data-a="milPreview">Проверить файл</button>
+  ${pv ? pv.error ? `<div class="card ask"><b style="color:var(--wa)">${esc(pv.error)}</b>${pv.headers ? `<p class="sm">Заголовки в файле: ${pv.headers.map(esc).join(' | ')}</p>` : ''}</div>` : `<div class="card"><div class="lab">ПРЕДПРОСМОТР</div><p class="sm" style="margin:0">Строк: ${pv.count}, из них уже загружено ранее: ${pv.dup}${pv.bad.length ? `, не разобрано: ${pv.bad.length} (строки ${pv.bad.slice(0, 5).join(', ')})` : ''}.</p>${pv.sample.map(o => `<div class="frow"><span class="grow sm">${esc(o.date)} · ${esc(o.counterparty || o.desc).slice(0, 60)}</span><b class="sm">${mny(o.amount, o.currency)}</b></div>`).join('')}<button class="btn" data-a="milImport">Загрузить ${pv.count - pv.dup} новых</button></div>` : ''}`;
+};
+
+V.bridge = () => top('Подключение Apple Health') + `<div class="card"><div class="lab">СЕЙЧАС РАБОТАЕТ</div><p style="margin:0">Экспорт «Здоровья» (export.zip) → загрузка в «Источники». Файл читается на телефоне, наружу не уходит. Плюс ручной ввод и CSV из «Команд».</p></div>
+  <div class="card"><div class="lab">МИНИМАЛЬНЫЙ iOS-КОМПОНЕНТ ДЛЯ АВТОМАТИКИ</div>
+  <p class="sm" style="margin:0 0 6px">1. Маленькое iOS-приложение (в репозитории уже есть нативная версия LIFE OS с HealthKit — её можно сократить до моста) спрашивает разрешение HealthKit только на чтение: сон, шаги, пульс, тренировки.</p>
+  <p class="sm" style="margin:0 0 6px">2. Раз в день (фоновая доставка HealthKit) собирает дневные итоги — без сырых записей — и формирует строки «дата;сон;шаги;тренировки;пульс;покой».</p>
+  <p class="sm" style="margin:0 0 6px">3. Передача в веб-приложение без сервера: открыть LIFE OS со ссылкой, где данные лежат после «#» (такая часть адреса не отправляется на сервер), — приложение покажет их на проверку и сохранит с источником «приложение iOS (HealthKit)».</p>
+  <p class="sm" style="margin:0">Ограничение: значок на экране «Домой» и Safari хранят данные раздельно; ссылка из iOS-приложения открывается в Safari. Поэтому надёжнее перенос через буфер обмена: мост копирует строки, здесь — «Вставить из буфера».</p></div>
+  <div class="card"><div class="lab">БЕЗ ПРОГРАММИРОВАНИЯ — ЧЕРЕЗ «КОМАНДЫ»</div><p class="sm" style="margin:0">Команда «Найти образцы здоровья» за вчера → «Текст» в формате CSV → «Скопировать». Затем здесь: «Здоровье» → «Вставить из буфера». Это полуавтоматически: один запуск команды и одно нажатие.</p><button class="btn gh sm2" data-a="hClip">Вставить из буфера</button></div>`;
+
 function goalsDigest(dt) {
-  const gs = goals().filter(g => !g.archived && ((g.weekly || []).length || g.metric)); if (!gs.length) return '';
+  const gs = goals().filter(g => !g.archived && !g.funnel && ((g.weekly || []).length || g.metric)); if (!gs.length) return '';
   return `<div class="card" data-go="goals" style="cursor:pointer"><div class="row"><div class="lab grow">ЦЕЛИ · ЭТА НЕДЕЛЯ</div><span class="mu" style="font-size:20px">›</span></div>${gs.slice(0, 5).map(g => {
     const w = (g.weekly || [])[0], mt = g.metric;
     const line = mt && mt.target ? `${esc(mt.name)}: ${mt.current != null ? Math.round(mt.current).toLocaleString('ru-RU') : '—'} из ${Number(mt.target).toLocaleString('ru-RU')} ${esc(mt.unit || '')}` : w ? `${esc(w.title)}: ${weekProgress(g, w, dt).toLocaleString('ru-RU')} из ${Number(w.target).toLocaleString('ru-RU')}` : '';
@@ -692,7 +1508,7 @@ V.plan = () => {
   const sub = S.ui.planTab || 'day';
   let body = '';
   if (sub === 'day') {
-    const p = buildPlan(tt, mode, st.dayStart, st.dayEnd, st.lunch, S.ui.planNow ?? nowMin(), { factor: adj.factor, capMin: adj.avail, maxTasks: adj.maxTasks });
+    const p = buildPlan(tt.concat(eventTasks(dt)), mode, st.dayStart, st.dayEnd, st.lunch, S.ui.planNow ?? nowMin(), { factor: adj.factor, capMin: adj.avail, maxTasks: adj.maxTasks });
     const cons = memory().filter(x => x.category === 'CONSTRAINT'), log = (d.planLog || []).slice(-6).reverse();
     body = `<div class="card"><div class="lab" style="color:var(--se)">${(adj.minimum ? 'Посильный минимум' : MODES[mode].t).toUpperCase()}</div><p style="margin:4px 0">${adj.minimum ? 'Сегодня важнее восстановиться: три главных дела и короткие версии привычек.' : MODES[mode].h}</p><p class="mu sm" style="margin:0">Ёмкость дня: ${hmDur(p.cap)} · запланировано ${hmDur(p.work)}</p></div>
     <div class="card"><div class="lab">ПОЧЕМУ ПЛАН ТАКОЙ</div>${adj.reasons.map(r => `<p style="margin:6px 0">• ${esc(r)}</p>`).join('') || '<p class="mu" style="margin:0">Состояние в норме — обычный режим.</p>'}
@@ -742,10 +1558,13 @@ V.jnew = () => top('Новая запись') + `<textarea id="jt" style="min-he
 
 V.quick = () => {
   const p = S.ui.parsed;
-  return top('Быстрый ввод') + `<p class="mu">Нажмите микрофон на клавиатуре iPhone и скажите, например: «Сегодня плохо спал, настроение четыре из десяти, нужно отправить коммерческое предложение и позвонить клиенту».</p>
-  <textarea id="qt" placeholder="Говорите или пишите…">${esc(p ? p.raw : '')}</textarea><div id="qal">${p ? alertHtml(safetyText(p.raw)) : ''}</div>
-  ${p ? `<div class="card"><div class="lab">ПРОВЕРЬТЕ, ЧТО РАСПОЗНАНО</div>${[['sleepHours','Сон, ч'],['sleepQuality','Качество сна'],['mood','Настроение'],['energy','Энергия'],['stress','Стресс'],['focus','Фокус'],['craving','Тяга']].filter(([k]) => p[k] != null).map(([k, l]) => `<p style="margin:4px 0">• ${l}: ${f1(p[k])}</p>`).join('') || '<p class="mu">Показатели не найдены.</p>'}
-  <div class="lab" style="margin-top:10px">ЗАДАЧИ НА СЕГОДНЯ</div>${p.tasks.length ? p.tasks.map((t, i) => chk('qk' + i, esc(t), true)).join('') : '<p class="mu">Задачи не найдены (используйте «нужно», «надо»).</p>'}${chk('qj', 'Сохранить текст в дневник', true)}</div>
+  return top('Быстрый ввод') + `<p class="mu">Мысль, событие или задача. Нажмите микрофон на клавиатуре iPhone, чтобы надиктовать: «Плохо спал. Пришла заявка от Петренко. Отправил КП по заявке 24 на 180 тысяч. Срочно перезвонить поставщику».</p>
+  <textarea id="qt" placeholder="Говорите или пишите…">${esc(p ? p.raw : S.ui.qtext || '')}</textarea><div id="qal">${p ? alertHtml(safetyText(p.raw)) : ''}</div>
+  ${p ? `<div class="card"><div class="lab">ПРОВЕРЬТЕ, ЧТО РАСПОЗНАНО</div>${[['sleepHours','Сон, ч'],['sleepQuality','Качество сна'],['mood','Настроение'],['energy','Энергия'],['stress','Стресс'],['focus','Фокус'],['craving','Тяга']].filter(([k]) => p[k] != null).map(([k, l]) => `<p style="margin:4px 0">• ${l}: ${f1(p[k])}</p>`).join('')}
+  ${p.biz.length ? `<div class="lab" style="margin-top:10px">КУРС — СОБЫТИЯ</div>${p.biz.map((x, i) => chk('qb' + i, `${esc(FTYPE[x.type])}${x.lead != null ? ' · заявка №' + x.lead : x.type === 'lead' ? ' · новая' : ' · <span class="src">заявка не указана — спрошу</span>'}${x.amount != null ? ' · ' + money(x.amount, unitOf(bizGoal())) + ' <span class="src">— сумму подтвердите позже</span>' : ''}${x.client ? ' · ' + esc(x.client) : ''}`, true)).join('')}${bizGoal() ? '' : '<p class="src">Бизнес-цель не настроена — события сохранятся, расчёт появится после настройки «Курса».</p>'}` : ''}
+  ${p.urgent.length ? `<div class="lab" style="margin-top:10px">СРОЧНО — ПЛАН ПЕРЕСТРОИТСЯ</div>${p.urgent.map((t, i) => chk('qu' + i, esc(t), true)).join('')}` : ''}
+  ${p.work.length ? `<div class="lab" style="margin-top:10px">СДЕЛАНО ВНЕ ПЛАНА</div>${p.work.map((t, i) => chk('qw' + i, esc(t), true)).join('')}` : ''}
+  <div class="lab" style="margin-top:10px">ЗАДАЧИ НА СЕГОДНЯ</div>${p.tasks.length ? p.tasks.map((t, i) => chk('qk' + i, esc(t), true)).join('') : '<p class="mu">Задачи не найдены (используйте «нужно», «надо»).</p>'}${chk('qj', 'Сохранить текст в дневник', !p.biz.length)}</div>
   <button class="btn" data-a="applyQ">Подтвердить и сохранить</button><button class="btn gh sm2" data-a="resetQ">Исправить текст</button>` : '<button class="btn" data-a="parseQ">Разобрать</button>'}`;
 };
 
@@ -907,6 +1726,7 @@ V.settings = () => {
 };
 
 // ---------- отрисовка ----------
+const TABOF = { today: 'today', plan: 'today', morning: 'today', evening: 'today', task: 'today', asks: 'today', finance: 'finance', fop: 'finance', accounts: 'finance', planned: 'finance', server: 'sources', connect: 'sources', course: 'course', courseSetup: 'course', leads: 'course', fact: 'course', goals: 'course', goal: 'course', week: 'week', analytics: 'week', journal: 'week', jnew: 'week', state: 'week', sources: 'sources', facts: 'sources', health: 'sources', bridge: 'sources', settings: 'sources', memory: 'sources', mimport: 'sources', review: 'sources', recovery: 'sources', more: 'sources', quick: 'today' };
 function render() {
   const app = $('#app'), r = S.route;
   if (S.mode === 'loading' && !S.note) { app.innerHTML = '<p class="mu" style="margin-top:40vh;text-align:center">LIFE OS загружается…</p>'; return; }
@@ -915,10 +1735,11 @@ function render() {
     <input type="text" id="on" placeholder="Как к вам обращаться">${chk('oa', 'Понимаю: LIFE OS не является медицинским инструментом. При опасных симптомах, мыслях о самоповреждении или тяжёлой абстиненции нужно сразу обращаться за помощью (112).', false)}<button class="btn" data-a="onboard">Начать</button>${S.note ? `<div class="note">${esc(S.note)}</div>` : ''}`;
     $('#nav').hidden = true; return;
   }
+  if (S.ui.prevSeen === undefined && S.mode !== 'loading') { S.ui.prevSeen = settings().lastSeen || Date.now() - 864e5; setSettings({ lastSeen: Date.now() }); }
   app.innerHTML = (S.note ? `<div class="note">${esc(S.note)}</div>` : '') + (V[r] || V.today)();
-  const tabs = ['today', 'plan', 'journal', 'more'];
   $('#nav').hidden = false;
-  document.querySelectorAll('nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === r || (r === 'quick' && b.dataset.tab === 'quick')));
+  const tb = TABOF[r] || (S.stack[0] && TABOF[S.stack[0][0]]) || 'today';
+  document.querySelectorAll('nav [data-tab]').forEach(b => { b.classList.toggle('on', b.dataset.tab === tb); if (b.dataset.tab === tb) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   drawCharts();
 }
 
@@ -928,7 +1749,7 @@ function drawChart(f) {
   const c = (S.charts || {})[f.dataset.chart]; const s = f.querySelector('svg'); if (!c || !s) return;
   const W = f.clientWidth, H = f.clientHeight, pb = 22, ph = H - pb - 18, n = c.labels.length, x = i => n > 1 ? 6 + i * (W - 12) / (n - 1) : W / 2, y = v => 6 + ph - (Math.min(c.max, Math.max(c.min, v)) - c.min) / (c.max - c.min) * ph;
   let g = ''; for (let i = 0; i <= 4; i++) g += `<line x1="0" x2="${W}" y1="${6 + ph * i / 4}" y2="${6 + ph * i / 4}" stroke="var(--ln)"/>`;
-  c.series.forEach(([nm, col, vs]) => { let d = '', on = false; vs.forEach((v, i) => { if (v == null) { on = false; return; } d += (on ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); on = true; g += `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${col}"/>`; }); g += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`; });
+  c.series.forEach(([nm, col, vs], si) => { let d = '', on = false; vs.forEach((v, i) => { if (v == null) { on = false; return; } d += (on ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); on = true; if (n <= 40) g += `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${col}"/>`; }); g += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"${c.dash && c.dash[si] ? ' stroke-dasharray="6 5"' : ''}/>`; });
   const step = Math.max(1, Math.ceil(n / (W < 520 ? 4 : 7)));
   c.labels.forEach((l, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 4}" font-size="11" fill="var(--mu)" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${esc(l)}</text>`; });
   s.innerHTML = g;
@@ -991,15 +1812,19 @@ A.saveJ = () => {
 };
 function addJournal(text, mood, source) { const d = today(), id = 'journal-' + d.slice(0, 7), cur = (get(id) || {}).entries || []; put(id, { entries: cur.concat([{ id: newId(), createdAt: Date.now(), date: d, text, mood: mood ?? null, tags: '', source }]) }); }
 A.delJ = el => { const id = Number(el.dataset.id); if (S.ui.confirmJ !== id) { S.ui.confirmJ = id; render(); return; } const k = Object.keys(S.docs).find(k => k.startsWith('journal-') && (S.docs[k].entries || []).some(e => e.id === id)); if (k) put(k, { entries: S.docs[k].entries.filter(e => e.id !== id) }); S.ui.confirmJ = null; render(); };
-A.parseQ = () => { const t = val('qt').trim(); if (!t) return toast('Скажите или напишите что-нибудь'); S.ui.parsed = parseInput(t); render(); };
+A.parseQ = () => { const t = val('qt').trim(); if (!t) return toast('Скажите или напишите что-нибудь'); S.ui.parsed = parseAll(t); render(); };
 A.resetQ = () => { S.ui.parsed = null; render(); };
 A.applyQ = () => {
   const p = S.ui.parsed, d = today();
   if (p.has) { const c = Object.assign({}, day(d).checkin || {}); ['sleepHours','sleepQuality','mood','energy','stress','focus'].forEach(k => { if (p[k] != null) c[k] = p[k]; }); const patch = { checkin: c }; if (p.craving != null && settings().recoveryEnabled) patch.recovery = Object.assign({}, day(d).recovery || {}, { craving: p.craving }); setDay(d, patch); }
   const add = p.tasks.filter((t, i) => $('#qk' + i)?.checked).map(t => ({ id: newId() + Math.floor(Math.random() * 1000), title: t, notes: '', date: d, priority: 2, estimateMin: 30, energy: 2, startMin: null, done: false, goalId: null, createdAt: Date.now(), completedAt: null }));
-  if (add.length) setTasks(tasks().concat(add));
-  if ($('#qj').checked) addJournal(p.raw, p.mood, 'VOICE');
-  S.ui.parsed = null; toast('Сохранено. План обновлён.'); S.ui.planTab = 'day'; tab('plan');
+  const biz = (p.biz || []).filter((x, i) => $('#qb' + i)?.checked); if (biz.length) commitBiz(biz, p.raw);
+  const urg = (p.urgent || []).filter((t, i) => $('#qu' + i)?.checked).map((t, i) => ({ id: newId() + 500 + i, title: t, notes: '', date: d, priority: 3, urgent: true, estimateMin: 30, energy: 2, startMin: null, done: false, goalId: null, why: 'срочно — добавлено вами', createdAt: Date.now(), completedAt: null }));
+  const wrk = (p.work || []).filter((t, i) => $('#qw' + i)?.checked).map((t, i) => ({ id: newId() + 800 + i, title: t.replace(/^./, c => c.toUpperCase()), notes: '', date: d, priority: 1, estimateMin: 30, energy: 2, startMin: null, done: true, outOfPlan: true, goalId: null, why: 'сделано вне плана', createdAt: Date.now(), completedAt: Date.now() }));
+  if (add.length || urg.length || wrk.length) setTasks(tasks().concat(add, urg, wrk));
+  urg.forEach(t => logPlan(d, `Срочное: «${t.title}» — главное действие пересчитано.`));
+  if ($('#qj') && $('#qj').checked) addJournal(p.raw, p.mood, 'VOICE');
+  S.ui.parsed = null; S.ui.qtext = ''; toast('Сохранено' + (biz.length ? ': событий курса ' + biz.length : '') + (urg.length ? ', срочных ' + urg.length : '')); tab('today');
 };
 A.an = el => { S.ui.an = Number(el.dataset.k); render(); };
 A.recOn = () => { const n = Math.max(0, Number(val('rd')) || 0); setSettings({ recoveryEnabled: true, recoveryLabel: val('rl').trim() || 'Алкоголь', recoveryStart: addD(today(), -n) }); render(); };
@@ -1082,8 +1907,9 @@ A.hImport = async () => {
   const f = $('#hf').files[0]; if (!f) return toast('Выберите export.zip или export.xml');
   S.ui.hBusy = 'Читаю файл…'; render();
   try {
-    const since = addD(today(), -60), { rows, records } = await parseAppleHealthFile(f, since, n => { S.ui.hBusy = 'Прочитано ' + Math.round(n / 1e6) + ' млн символов…'; const b = $('[data-a="hImport"]'); if (b) b.textContent = S.ui.hBusy; });
+    const since = addD(today(), -60), { rows, records, names } = await parseAppleHealthFile(f, since, n => { S.ui.hBusy = 'Прочитано ' + Math.round(n / 1e6) + ' млн символов…'; const b = $('[data-a="hImport"]'); if (b) b.textContent = S.ui.hBusy; });
     const res = putHealth(rows, 'apple-export', `файл ${f.name}, записей ${records}`);
+    { const h = JSON.parse(JSON.stringify(health())); if (h.syncs && h.syncs[0] && h.syncs[0].source === 'apple-export') { h.syncs[0].names = names || {}; put('health', h); } }
     S.ui.hBusy = ''; render(); await afterHealthImport(res, 'Apple Health');
   } catch (e) { S.ui.hBusy = ''; render(); toast('Не удалось: ' + (e.message || 'ошибка чтения')); }
 };
@@ -1111,8 +1937,154 @@ A.rvApply = () => {
   toast(`Сохранено: целей ${ng}, записей в память ${nm}`); S.stack = []; S.route = 'goals'; render(); window.scrollTo(0, 0);
 };
 
+// ---------- действия: главное дело, факты, источники ----------
+const curMain = () => candidates(today())[0] || null;
+function asTask(c) {
+  if (c.taskId) return tasks().find(t => t.id === c.taskId);
+  const t = { id: newId(), title: c.title, notes: '', date: today(), priority: 3, estimateMin: c.est, energy: 2, startMin: null, done: false, goalId: c.goalId, ref: c.key, why: c.reasons[0], createdAt: Date.now(), completedAt: null };
+  setTasks(tasks().concat([t])); return t;
+}
+A.fStart = () => { const c = curMain(); if (!c) return; setDay(today(), { focus: { key: c.key, startedAt: Date.now() }, pin: c.key }); logFocus(today(), { key: c.key, title: c.title, state: 'started', main: true, goalId: c.goalId, kind: c.kind }); toast('Начато: ' + c.title); render(); };
+A.fDone = () => { const c = curMain(); if (!c) return; if (c.kind === 'funnel') { S.ui.doneFor = c.key; render(); return; } finishMain(c); };
+function finishMain(c, note) {
+  const t = asTask(c); setTasks(tasks().map(x => x.id === t.id ? Object.assign({}, x, { done: true, completedAt: Date.now() }) : x));
+  logFocus(today(), { key: c.key, title: c.title, state: 'done', main: true, goalId: c.goalId, kind: c.kind, note: note || '' });
+  setDay(today(), { focus: null, pin: null }); S.ui.doneFor = null;
+  const n = curMain(); toast('Сделано.' + (n ? ' Дальше: ' + n.title : '')); render();
+}
+A.fRes = el => {
+  const c = curMain(); if (!c) return; const k = el.dataset.k, a = num(val('fa'));
+  if (k === 'wait') { logPlan(today(), `«${c.title}»: клиент думает — напомню через 2 дня.`); put('snooze', { items: Object.assign({}, snoozed(), { [c.key]: addD(today(), 2) }) }); finishMain(c, 'думают'); return; }
+  addFact({ type: k, lead: c.lead, amount: a, source: 'action', status: 'confirmed', text: c.title });
+  finishMain(c, FTYPE[k]);
+};
+A.fCancel = () => { S.ui.doneFor = null; S.ui.blockFor = null; render(); };
+A.fBlock = () => { const c = curMain(); if (c) { S.ui.blockFor = c.key; render(); } };
+A.fBlockR = el => {
+  const c = curMain(); if (!c) return; const r = el.dataset.k, rl = REASONS.find(x => x[0] === r)[1];
+  logFocus(today(), { key: c.key, title: c.title, state: 'blocked', reason: r, main: true, goalId: c.goalId, kind: c.kind });
+  setDay(today(), { focus: null, pin: null }); S.ui.blockFor = null;
+  const n = curMain(); logPlan(today(), `«${c.title}» — помешало: ${rl.toLowerCase()}.${n ? ' Главное теперь: «' + n.title + '».' : ''}`);
+  toast(n ? 'Главное теперь: ' + n.title : 'Записал. Других действий на сегодня нет'); render();
+};
+A.fMove = () => {
+  const c = curMain(); if (!c) return; const tm = addD(today(), 1);
+  if (c.taskId) setTasks(tasks().map(t => t.id === c.taskId ? Object.assign({}, t, { date: tm, startMin: null, fixed: false, why: 'перенесено вами с ' + short(today()) }) : t));
+  else put('snooze', { items: Object.assign({}, snoozed(), { [c.key]: tm }) });
+  logFocus(today(), { key: c.key, title: c.title, state: 'moved', main: true, goalId: c.goalId, kind: c.kind });
+  setDay(today(), { focus: null, pin: null }); logPlan(today(), `«${c.title}» перенесено на завтра вами.`); toast('Перенесено на завтра'); render();
+};
+A.fPin = el => { setDay(today(), { pin: el.dataset.k, focus: null }); render(); window.scrollTo(0, 0); };
+A.quickGo = () => { const t = val('qt0').trim(); if (!t) return toast('Напишите или надиктуйте что-нибудь'); S.ui.parsed = parseAll(t); go('quick'); };
+
+const askBy = id => allAsks().find(a => a.id === Number(id));
+A.askYes = el => { const a = askBy(el.dataset.id); if (!a) return; if (a.kind === 'link') updateFact(a.factId, { lead: a.suggest, status: 'confirmed' }, 'привязано к заявке'); else updateFact(a.factId, { status: 'confirmed' }, 'сумма подтверждена'); dropAsks(null, a.id); render(); };
+A.askNo = el => { const a = askBy(el.dataset.id); if (!a) return; updateFact(a.factId, { ignored: true }, 'не учитывать'); dropAsks(null, a.id); toast('Не учитывается — факт остался в истории'); render(); };
+A.askOther = el => { S.ui.askOther = Number(el.dataset.id); render(); };
+A.askSet = el => { const a = askBy(el.dataset.id), v = num(val('ao')); if (!a || v == null) return toast('Введите число'); updateFact(a.factId, a.kind === 'link' ? { lead: Math.round(v), status: 'confirmed' } : { amount: v, status: 'confirmed' }, 'исправлено вами'); dropAsks(null, a.id); S.ui.askOther = null; render(); };
+A.askLater = el => { put('asks', { items: allAsks().map(a => a.id === Number(el.dataset.id) ? Object.assign({}, a, { later: addD(today(), 1) }) : a) }); render(); };
+
+A.saveCourse = () => {
+  const title = val('cs_t').trim(); if (!title) return toast('Введите название направления');
+  const old = bizGoal(), stages = STAGES_DEFAULT.filter(([k]) => $('#cs_on_' + k).checked).map(([k, t]) => ({ key: k, title: val('cs_n_' + k).trim() || t }));
+  if (stages.length < 2) return toast('Нужно хотя бы два этапа');
+  const projects = val('cs_p').split('\n').map(s => s.trim()).filter(Boolean).map((t, i) => (old && (old.projects || []).find(p => p.title === t)) || { id: newId() + i, title: t });
+  const target = num(val('cs_v')), metric = Object.assign({}, old && old.metric, { name: val('cs_m').trim() || 'Чистая прибыль за месяц', unit: val('cs_u').trim(), target });
+  const g = Object.assign({ id: newId(), createdAt: Date.now(), description: '', progress: 0, archived: false, weekly: [], daily: [], weekLog: {}, sensitive: false }, old || {}, { title, horizon: 'QUARTER', kind: 'business', targetDate: normDate(val('cs_d')), metric, funnel: { stages, costs: num(val('cs_c')) }, projects });
+  put('goals', { items: old ? goals().map(x => x.id === old.id ? g : x) : goals().concat([g]) });
+  toast('Цель сохранена'); S.stack = []; S.route = 'course'; render();
+};
+A.saveFact = () => {
+  const type = val('ft_t'), d = normDate(val('ft_d')) || today(); if (d > today()) return toast('Дата в будущем');
+  let lead = num(val('ft_l')); if (lead == null && type === 'lead' && !S.arg) lead = nextLeadNo();
+  const p = { type, lead: lead == null ? null : Math.round(lead), amount: num(val('ft_a')), date: d, client: val('ft_c').trim(), text: val('ft_x').trim(), status: 'confirmed', ignored: false };
+  if (S.arg) { const f = facts().find(x => x.id === S.arg); if (f && f.date !== d) p.at = Date.parse(d + 'T12:00:00'); updateFact(S.arg, p, 'исправлено вами'); dropAsks(S.arg); }
+  else addFact(Object.assign(p, { at: d === today() ? Date.now() : Date.parse(d + 'T12:00:00') }));
+  toast('Сохранено'); back();
+};
+A.factIgnore = () => { updateFact(S.arg, { ignored: true }, 'не учитывать'); dropAsks(S.arg); render(); };
+A.factUse = () => { updateFact(S.arg, { ignored: false }, 'снова учитывать'); render(); };
+A.delFact = () => { if (!S.ui.sure) { S.ui.sure = 1; toast('Нажмите ещё раз, чтобы удалить навсегда'); return; } S.ui.sure = 0; delFact(S.arg); back(); };
+A.srcTog = el => { const k = el.dataset.k, o = Object.assign({}, srcOff()); if (el.checked) delete o[k]; else o[k] = true; put('sources', { off: o }); toast(el.checked ? 'Источник учитывается' : 'Источник отключён — данные сохранены, но в расчёт не входят'); render(); };
+A.icsImport = async () => {
+  const f = ($('#icf') || {}).files && $('#icf').files[0]; if (!f) return toast('Выберите файл .ics');
+  try { const r = importICS(await f.text(), f.name); toast(r.total ? `Календарь: ${r.kept} событий, сегодня ${r.today}` : 'В файле нет событий'); render(); }
+  catch (e) { toast('Не удалось прочитать календарь'); }
+};
+A.exportJson = () => {
+  const blob = new Blob([JSON.stringify({ app: 'LIFE OS', exportedAt: new Date().toISOString(), docs: S.docs }, null, 1)], { type: 'application/json' }), name = 'lifeos-data-' + today() + '.json';
+  const file = new File([blob], name, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: 'LIFE OS — данные' }).catch(() => {});
+  else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+};
+A.hClip = async () => {
+  try { const t = await navigator.clipboard.readText(); const rows = parseHealthText(t), k = Object.keys(rows); if (!k.length) return toast('В буфере нет строк с датами');
+    if (k.some(d => d > today())) return toast('Есть даты в будущем — проверьте'); const res = putHealth(rows, 'csv', 'из буфера обмена'); render(); await afterHealthImport(res, 'Из буфера'); }
+  catch (e) { toast('Нет доступа к буферу — вставьте текст в «Здоровье» вручную'); }
+};
+A.wk = el => { S.ui.wk = Number(el.dataset.k); render(); };
+A.propYes = el => { const ws = el.dataset.k, R = weekReport(ws); put('reviews', { items: Object.assign({}, reviews(), { [ws]: { proposal: R.prop, accepted: Date.now() } }) }); toast('Принято: будет в брифе следующей недели'); render(); };
+A.propNo = el => { const ws = el.dataset.k, R = weekReport(ws); put('reviews', { items: Object.assign({}, reviews(), { [ws]: { proposal: R.prop, declined: Date.now() } }) }); render(); };
+
+// ---- действия: финансы ----
+const finErr = e => toast(e.status === 401 ? 'Сервер не принял ключ доступа' : (e.message || 'ошибка сервера'));
+async function finDo(fn, ok) { try { const r = await fn(); if (ok) toast(ok); await finLoad(true); return r; } catch (e) { finErr(e); render(); } }
+A.finTab = el => { S.ui.finTab = el.dataset.k; render(); };
+A.finHz = el => { S.ui.hz = Number(el.dataset.k); render(); };
+A.finSc = el => { S.ui.sc = el.dataset.k; render(); };
+A.finBase = el => { if (FIN.data) FIN.data.settings.base = el.dataset.k; render(); finDo(() => api('/settings', { method: 'PATCH', body: JSON.stringify({ base: el.dataset.k }) })); };
+const ovLocal = (id, p) => { const o = FIN.data.overrides = FIN.data.overrides || {}; o[id] = Object.assign({}, o[id], p); Object.keys(p).forEach(k => { if (p[k] === null) delete o[id][k]; }); };
+A.opCat = el => { const id = S.arg, rule = !!($('#op_rule') || {}).checked, c = el.dataset.k; ovLocal(id, { category: c }); if (rule) { const o = FIN.data.ops.find(x => x.id === id), key = opKey(o); FIN.data.rules = (FIN.data.rules || []).filter(r => r.key !== key).concat([{ key, category: c }]); } render(); finDo(() => api('/ops/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ category: c, rule }) }), rule ? 'Категория применена к похожим' : 'Категория исправлена'); };
+A.opTr = el => { const id = S.arg, v = el.dataset.k === '1'; ovLocal(id, { transfer: v }); render(); finDo(() => api('/ops/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ transfer: v }) }), v ? 'Отмечено: перевод между своими' : 'Отмечено: не перевод'); };
+A.opFlags = () => { const id = S.arg, p = { business: $('#op_biz').checked, ignore: $('#op_ign').checked }; ovLocal(id, p); render(); finDo(() => api('/ops/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify(p) }), 'Сохранено'); };
+A.accKind = el => { const a = FIN.data.accounts[el.dataset.id]; if (a) a.kind = el.dataset.k; render(); finDo(() => api('/accounts/' + encodeURIComponent(el.dataset.id), { method: 'PATCH', body: JSON.stringify({ kind: el.dataset.k }) })); };
+A.accBal = el => { const v = num(val('ab_' + el.dataset.id)); if (v == null) return toast('Введите остаток'); finDo(() => api('/accounts/' + encodeURIComponent(el.dataset.id), { method: 'PATCH', body: JSON.stringify({ balance: v }) }), 'Остаток сохранён'); };
+const plSave = items => { FIN.data.planned = items; render(); return finDo(() => api('/planned', { method: 'PUT', body: JSON.stringify({ items }) })); };
+A.plAdd = () => { const t = val('pl_t').trim(), a = num(val('pl_a')), d = normDate(val('pl_d')); if (!t || a == null || !d) return toast('Название, сумма и дата'); plSave((FIN.data.planned || []).concat([{ id: newId(), title: t, amount: a, currency: val('pl_c'), date: d, repeat: $('#pl_r').checked ? 'monthly' : null, status: $('#pl_s').checked ? 'guaranteed' : 'expected', kind: $('#pl_b').checked ? 'business' : 'personal', createdAt: Date.now() }])); };
+A.plSure = el => plSave(FIN.data.planned.map(p => p.id === Number(el.dataset.id) ? Object.assign({}, p, { status: 'guaranteed', confirmedAt: Date.now() }) : p));
+A.plDone = el => plSave(FIN.data.planned.map(p => p.id === Number(el.dataset.id) ? (p.repeat === 'monthly' ? Object.assign({}, p, { date: addD(p.date, 30) }) : Object.assign({}, p, { done: true })) : p));
+A.plDel = el => plSave(FIN.data.planned.filter(p => p.id !== Number(el.dataset.id)));
+A.srvSave = async () => {
+  const t = val('sv_t').trim(); if (t.length < 20) return toast('Ключ слишком короткий');
+  const old = apiToken(); localStorage.setItem(API_K, t);
+  try { await api('/status'); toast('Сервер подключён'); FIN.err = ''; await finLoad(true); back(); }
+  catch (e) { if (old) localStorage.setItem(API_K, old); else localStorage.removeItem(API_K); finErr(e); }
+};
+A.srvForget = () => { localStorage.removeItem(API_K); localStorage.removeItem(FIN_K); FIN.data = null; FIN.err = ''; toast('Ключ удалён с этого устройства'); back(); };
+A.srcSave = async el => {
+  const k = el.dataset.k, b = k === 'monobank' ? { token: val('cn_t').trim() } : k === 'binance' ? { apiKey: val('cn_k').trim(), apiSecret: val('cn_s').trim() } : { publicKey: val('cn_k').trim(), privateKey: val('cn_s').trim(), host: val('cn_h').trim() };
+  el.disabled = true; el.textContent = 'Проверяю…';
+  try { await api('/secrets/' + k, { method: 'PUT', body: JSON.stringify(b) }); document.querySelectorAll('#cn_t,#cn_k,#cn_s').forEach(i => i.value = ''); toast('Ключ проверен и сохранён на сервере. Загружаю данные…'); await finLoad(true); pollRunning(); }
+  catch (e) { finErr(e); el.disabled = false; el.textContent = 'Проверить и сохранить'; }
+};
+A.srcDel = el => { if (!S.ui.sure) { S.ui.sure = 1; toast('Нажмите ещё раз: ключ будет удалён с сервера, загруженные данные останутся'); return; } S.ui.sure = 0; finDo(() => api('/secrets/' + el.dataset.k, { method: 'DELETE' }), 'Источник отключён'); };
+A.srcSync = el => finDo(() => api('/sync/' + el.dataset.k, { method: 'POST' }), 'Запрошено обновление').then(pollRunning);
+A.bnSec = () => finDo(() => api('/settings', { method: 'PATCH', body: JSON.stringify({ binance: { earn: $('#bn_earn').checked, funding: $('#bn_fund').checked } }) }), 'Разделы сохранены');
+let pollT = null;
+function pollRunning() { clearTimeout(pollT); const so = ((FIN.data || {}).status || {}).sources || {}; if (Object.values(so).some(s => s && s.running)) pollT = setTimeout(() => finLoad(true).then(pollRunning), 15000); }
+async function readText(f) { const b = await f.arrayBuffer(); try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { try { return new TextDecoder('windows-1250').decode(b); } catch (e2) { return new TextDecoder().decode(b); } } }
+A.milPreview = async () => {
+  const f = ($('#mil_f') || {}).files && $('#mil_f').files[0]; if (!f) return toast('Выберите CSV-файл из Millenet'); if (f.size > 10e6) return toast('Файл больше 10 МБ — выберите период короче');
+  S.ui.milText = await readText(f); S.ui.milName = f.name; S.ui.milAcc = val('mil_a').trim();
+  try { S.ui.milPrev = await api('/import/millennium', { method: 'POST', body: JSON.stringify({ text: S.ui.milText, dry: true, account: S.ui.milAcc }) }); }
+  catch (e) { S.ui.milPrev = e.body && e.body.error ? e.body : { error: e.message }; }
+  render();
+};
+A.milImport = async () => {
+  try { const r = await api('/import/millennium', { method: 'POST', body: JSON.stringify({ text: S.ui.milText, account: S.ui.milAcc, file: S.ui.milName }) }); S.ui.milPrev = null; S.ui.milText = null; toast(`Загружено ${r.added}, повторов пропущено ${r.dup}`); await finLoad(true); }
+  catch (e) { finErr(e); }
+};
+function finTodayCard() {
+  if (!apiToken() || !FIN.data) return '';
+  const D = FIN.data, N = finNow(D), P = forecast30(D, 30), q = finOps(D).filter(o => o.transfer && o.transfer.st === 'assumed').length + (D.planned || []).filter(p => !p.done && p.status === 'expected').length;
+  const has = N.accounts.some(a => a.balance != null && a.kind !== 'business');
+  return `<button class="card fin-t" data-tab="finance"><div class="row"><span class="ti big">◫</span><span class="mu grow" style="text-align:left">Деньги · личные счета</span>${q ? `<span class="badge wa">подтвердить: ${q}</span>` : ''}</div>
+  <div class="grid2" style="text-align:left"><div><span class="src">Доступно сейчас</span><b class="mid">${has ? mny(N.personal, N.base) : '—'}</b>${N.stale.length ? `<span class="src" style="color:var(--wa)">есть устаревшие</span>` : ''}</div><div><span class="src">Через 30 дней, базовый</span><b class="mid">${P.ok ? mny(P.res.base.end, N.base) : '—'}</b>${P.ok ? (P.res.cautious.gap ? `<span class="src" style="color:var(--da)">риск разрыва ${short(P.res.cautious.gap)}</span>` : '<span class="src">без неподтверждённых</span>') : '<span class="src">мало данных</span>'}</div></div></button>`;
+}
+
 // ---------- перенос с Android: AES-GCM + PBKDF2, ZIP ----------
 const MAGIC = new TextEncoder().encode('LIFEOS1');
+const WEBDOC = k => /^facts-\d{4}-\d{2}$/.test(k) || ['asks', 'calendar', 'sources', 'reviews', 'snooze', 'health'].includes(k);
 async function deriveKey(pw, salt) { const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
 async function unzip(buf) {
   const v = new DataView(buf.buffer, buf.byteOffset, buf.byteLength); let e = buf.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
@@ -1142,6 +2114,7 @@ A.import = async () => {
     (j.recommendations || []).forEach(r => { const x = dd(r.date); (x.recs = x.recs || []).push({ text: r.text, source: r.source === 'LOCAL' ? 'LOCAL' : 'CLAUDE', reaction: r.reaction ?? null }); });
     nd.tasks = { items: j.tasks || [] }; nd.goals = { items: j.goals || [] }; nd.memory = { items: j.memories || [] }; nd.chat = { messages: (j.chat || []).slice(-80) };
     (j.journal || []).forEach(e => { const k = 'journal-' + e.date.slice(0, 7); (nd[k] = nd[k] || { entries: [] }).entries.push(e); });
+    if (j.web && typeof j.web === 'object') { Object.entries(j.web.docs || {}).forEach(([k, v]) => { if (WEBDOC(k)) nd[k] = v; }); Object.entries(j.web.days || {}).forEach(([k, v]) => Object.assign(dd(k), v)); }
     nd.profile = get('profile') || { settings: settings() };
     Object.keys(S.docs).filter(k => !(k in nd)).forEach(drop);
     for (const k of Object.keys(nd)) { put(k, nd[k]); await S.q[k]; }
@@ -1164,7 +2137,8 @@ A.export = async () => {
   const all = days('0000'), recs = [];
   all.forEach(d => (d.recs || []).forEach(r => recs.push({ id: newId() + recs.length, createdAt: Date.now(), date: d.date, text: r.text, source: r.source, reaction: r.reaction ?? null })));
   const j = { format: 1, exportedAt: Date.now(), checkins: all.filter(d => d.checkin).map(d => Object.assign({ date: d.date }, d.checkin)), tasks: tasks(), journal: journal(), goals: goals(),
-    recovery: all.filter(d => d.recovery).map(d => Object.assign({ date: d.date }, d.recovery, { symptoms: (d.recovery.symptoms || []).join(',') })), memories: memory(), recommendations: recs, summaries: [], health: [], chat: chat(), photos: [] };
+    recovery: all.filter(d => d.recovery).map(d => Object.assign({ date: d.date }, d.recovery, { symptoms: (d.recovery.symptoms || []).join(',') })), memories: memory(), recommendations: recs, summaries: [], health: [], chat: chat(), photos: [],
+    web: { docs: Object.fromEntries(Object.keys(S.docs).filter(WEBDOC).map(k => [k, S.docs[k]])), days: Object.fromEntries(all.filter(d => d.focusLog || d.planLog || d.pin).map(d => [d.date, { focusLog: d.focusLog || [], planLog: d.planLog || [] }])) } };
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await deriveKey(pw, salt), zipOne('data.json', new TextEncoder().encode(JSON.stringify(j)))));
   const out = new Uint8Array(35 + ct.length); out.set(MAGIC); out.set(salt, 7); out.set(iv, 23); out.set(ct, 35);
@@ -1182,7 +2156,7 @@ A.export = async () => {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-a],[data-go],[data-tab]'); if (!t) return;
   if (t.dataset.tab) { if (t.dataset.tab === 'quick') { S.ui.parsed = null; go('quick'); } else tab(t.dataset.tab); return; }
-  if (t.dataset.go) { if (t.dataset.go === 'task' || t.dataset.go === 'goal') { S.ui.form = null; S.ui.gf = null; S.ui.sure = 0; } if (t.dataset.k === 'tomorrow') { S.ui.planTab = 'all'; S.ui.taskFilter = 'tom'; } else if (t.dataset.go === 'plan') S.ui.planTab = 'day'; if (t.dataset.go === 'health') S.ui.hEdit = null; go(t.dataset.go, t.dataset.id ? Number(t.dataset.id) : null); return; }
+  if (t.dataset.go) { if (t.dataset.go === 'task' || t.dataset.go === 'goal') { S.ui.form = null; S.ui.gf = null; S.ui.sure = 0; } if (t.dataset.k === 'tomorrow') { S.ui.planTab = 'all'; S.ui.taskFilter = 'tom'; } else if (t.dataset.go === 'plan') S.ui.planTab = 'day'; if (t.dataset.go === 'health') S.ui.hEdit = null; go(t.dataset.go, t.dataset.id ? (/^\d+$/.test(t.dataset.id) ? Number(t.dataset.id) : t.dataset.id) : null); return; }
   const fn = A[t.dataset.a]; if (fn) { if (t.dataset.a !== 'delTask' && t.dataset.a !== 'delGoal' && t.dataset.a !== 'recOff') S.ui.sure = 0; fn(t); }
 });
 document.addEventListener('input', e => {
@@ -1194,12 +2168,13 @@ document.addEventListener('input', e => {
   if (t.id === 'rlp' || t.id.startsWith('sy_')) { const sy = SYMPTOMS.map(s => s[0]).filter(k => $('#sy_' + k).checked); $('#ral').innerHTML = alertHtml(safetySym(sy)); }
 });
 document.addEventListener('change', e => { const t = e.target;
+  if (t.dataset && t.dataset.fo) { S.ui.fo = Object.assign({ src: '', acc: '', per: 30, q: '' }, S.ui.fo, { [t.dataset.fo]: t.dataset.fo === 'per' ? Number(t.value) : t.value }); render(); return; }
   if (t.dataset && t.dataset.rv) { const id = Number(t.dataset.id); rvSet(id, { [t.dataset.rv]: t.type === 'checkbox' ? t.checked : t.value }); if (t.type === 'checkbox') { const b = $('[data-a="rvApply"]'); if (b) b.textContent = 'Сохранить отмеченные (' + get('review').items.filter(x => x.accept).length + ')'; } return; }
   if (t.id === 'tdate' && S.ui.form) { S.ui.form.date = t.value; document.querySelectorAll('[data-n="date"]').forEach(c => c.classList.toggle('on', c.dataset.v === t.value)); } if (t.id && t.id.startsWith('sy_')) { const sy = SYMPTOMS.map(s => s[0]).filter(k => $('#sy_' + k).checked); $('#ral').innerHTML = alertHtml(safetySym(sy)); } });
 
-window.__lifeos = { parseInput, buildPlan, readiness, safetyText, zipOne, unzip, CRC, deriveKey, parseHealthText, parseAppleHealthFile, hkScan, hkAcc, hkFinish, extractMemory, adjustFor, weekProgress, directionProposals, S };
+window.__lifeos = { FIN, finLoad, finNow, finOps, forecast30, portfolio, transfers, recurring, categorize, conv, history, go, tab, back, render, A, V, parseAll, parseBiz, parseExtra, parseICS, importICS, candidates, funnel, bizSummary, forecast, bottleneck, weekReport, brief, facts, addFact, updateFact, commitBiz, leads, asks, bizGoal, eventTasks, parseInput, buildPlan, readiness, safetyText, zipOne, unzip, CRC, deriveKey, parseHealthText, parseAppleHealthFile, hkScan, hkAcc, hkFinish, extractMemory, adjustFor, weekProgress, directionProposals, S };
 if ('serviceWorker' in navigator && !hasClaude() && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-boot();
+boot().then(() => { if (apiToken()) finLoad(true); });
 }
 </script>
 </body>

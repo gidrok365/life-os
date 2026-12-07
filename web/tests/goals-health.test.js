@@ -69,11 +69,11 @@ const TODAY = ds(new Date()), Y = ds(new Date(Date.now() - 864e5));
   // --- онбординг ---
   d.getElementById('on').value = 'Тест'; d.getElementById('oa').checked = true; clickText('Начать');
   assert(text().includes('Цикл') || d.querySelector('.cycle'), 'cycle on today');
-  assert(text().includes('Данных за сегодня нет'), 'нет выдуманных данных здоровья');
+  assert(text().includes('нет данных') && !/\d+ ч \d+ мин/.test(text()), 'нет выдуманных данных здоровья');
 
   // --- направления → проверка → цели ---
-  click('[data-tab="more"]'); click('[data-go="goals"]'); clickText('Предложить по направлениям');
-  assert(text().includes('Проверка') && text().includes('Доход от 20 000 € в месяц') && text().includes('Без каннабиса'), 'proposals shown');
+  w.__lifeos.tab('more'); click('[data-go="goals"]'); clickText('Предложить по направлениям');
+  assert(text().includes('Проверка') && text().includes('Личный доход в месяц') && !/GIDROK|каннабис|20 000/i.test(text()), 'generic proposals shown');
   assert(!/шахмат/i.test(text()), 'no chess');
   assert.strictEqual(Object.keys(store()).includes('goals'), false, 'ничего не сохранено до подтверждения');
   // правим текст и снимаем один пункт
@@ -82,30 +82,35 @@ const TODAY = ds(new Date()), Y = ds(new Date(Date.now() - 864e5));
   const rid = ta.dataset.id; const cb = d.querySelector(`input[data-rv="accept"][data-id="${rid}"]`); cb.checked = false; fire(cb, 'change');
   clickText('Сохранить отмеченные');
   let G = store().goals.items;
-  assert.strictEqual(G.length, 4, 'сохранены 4 из 5');
+  assert.strictEqual(G.length, 2, 'сохранены 2 из 3');
   assert(!G.some(g => g.title.startsWith('Устойчивый')), 'снятый пункт не сохранён');
-  const sales = G.find(g => g.title.startsWith('GIDROK'));
-  assert(sales.weekly.length === 3 && sales.daily.length === 2, 'weekly/daily');
-  assert(store().profile.settings.recoveryEnabled && store().profile.settings.recoveryLabel === 'Каннабис', 'трекер каннабиса включён');
-  assert(text().includes('НА ЭТОЙ НЕДЕЛЕ') && text().includes('Касаний с потенциальными клиентами'), 'goals screen');
+  const sales = G.find(g => g.title.startsWith('Личный доход'));
+  assert(sales.weekly.length === 1 && sales.metric.target === null, 'шаблон без чужих чисел');
+  assert(!store().profile.settings.recoveryEnabled, 'трекер не включается шаблоном');
+  assert(text().includes('НА ЭТОЙ НЕДЕЛЕ') && text().includes('Обновить доход за неделю'), 'goals screen');
 
   // ручная недельная отметка
-  [...d.querySelectorAll('[data-a="wkInc"]')].find(b => b.closest('.card').textContent.includes('GIDROK')).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-  assert(text().includes('1 / 20'), 'manual weekly +1');
+  [...d.querySelectorAll('[data-a="wkInc"]')].find(b => b.closest('.card').textContent.includes('Личный доход')).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+  assert(text().includes('1 / 1'), 'manual weekly +1');
 
   // редактор цели: меняем число и добавляем действие
-  [...d.querySelectorAll('[data-go="goal"]')].find(b => b.closest('.card') && b.closest('.card').textContent.includes('GIDROK')).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-  set('wt0', '25'); clickText('+ Ежедневное действие'); set('dt2', 'Пост о GIDROK'); set('de2', '20');
+  [...d.querySelectorAll('[data-go="goal"]')].find(b => b.closest('.card') && b.closest('.card').textContent.includes('Личный доход')).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+  set('wt0', '25'); clickText('+ Ежедневное действие'); set('dt0', 'Пост о продукте'); set('de0', '20');
   clickText('Сохранить');
-  G = store().goals.items; const s2 = G.find(g => g.title.startsWith('GIDROK'));
-  assert.strictEqual(s2.weekly[0].target, 25); assert.strictEqual(s2.daily[2].title, 'Пост о GIDROK');
+  G = store().goals.items; const s2 = G.find(g => g.title.startsWith('Личный доход'));
+  assert.strictEqual(s2.weekly[0].target, 25); assert.strictEqual(s2.daily[0].title, 'Пост о продукте');
 
   // --- вчера: 1 из 4 задач ---
+  // цели пользователя — это данные профиля (тестовые), а не шаблоны приложения
+  { const st0 = store(); st0.goals.items.push(
+    { id: 9001, title: 'Продажи', horizon: 'QUARTER', archived: false, metric: null, weekly: [], weekLog: {}, daily: [{ id: 1, title: '4 касания с потенциальными клиентами', min: '1 касание с клиентом', est: 60, main: true }, { id: 2, title: 'Обновить воронку', min: '', est: 10 }] },
+    { id: 9002, title: 'Доход от продаж', horizon: 'YEAR', archived: false, metric: { name: 'Доход в этом месяце', unit: '€', target: 20000, current: null }, weekly: [], weekLog: {}, daily: [], progress: 0 });
+    w.localStorage.setItem('lifeos', JSON.stringify(st0)); L.S.docs = st0; }
   const st = store(); st.tasks = { items: [1, 2, 3, 4].map(i => ({ id: i, title: 'Вчера ' + i, date: Y, priority: 2, energy: 2, estimateMin: 30, done: i === 1 })).concat([5, 6, 7, 8].map(i => ({ id: i, title: 'Работа ' + i, date: TODAY, priority: 2, energy: 2, estimateMin: 30, done: false }))) };
   w.localStorage.setItem('lifeos', JSON.stringify(st)); L.S.docs = st;
 
   // --- здоровье: ручной ввод плохого сна и высокого пульса покоя ---
-  click('[data-tab="more"]'); click('[data-go="health"]');
+  w.__lifeos.tab('more'); click('[data-go="health"]');
   assert(text().includes('не может сама читать Apple Health'), 'honest note');
   const base = {}; for (let i = 1; i <= 7; i++) base[ds(new Date(Date.now() - i * 864e5))] = { restingHr: 55 };
   set('hc', Object.entries(base).map(([k, v]) => k + ';;;;;' + v.restingHr).join('\n')); clickText('Импортировать текст');
@@ -129,7 +134,7 @@ const TODAY = ds(new Date()), Y = ds(new Date(Date.now() - 864e5));
   const touch = todayT.find(t => t.title === '1 касание с клиентом'); assert(touch && touch.actionMin && /короткий вариант/.test(touch.why), 'min variant with reason');
 
   // --- план: причины и минимум ---
-  click('[data-tab="plan"]');
+  w.__lifeos.tab('plan');
   assert(text().includes('ПОСИЛЬНЫЙ МИНИМУМ') && text().includes('ПОЧЕМУ ПЛАН ТАКОЙ') && text().includes('Пульс в покое 63'), 'plan reasons');
   assert(text().includes('НЕ ПОМЕЩАЕТСЯ В ДЕНЬ') && text().includes('посильный минимум: сегодня только 3'), 'overflow reason');
   assert(text().includes('ИЗМЕНЕНИЯ ЗА ДЕНЬ') && text().includes('→ «1 касание с клиентом»: короткий вариант'), 'change log');
@@ -137,12 +142,12 @@ const TODAY = ds(new Date()), Y = ds(new Date(Date.now() - 864e5));
   assert(store().tasks.items.some(t => t.date === ds(new Date(Date.now() + 864e5)) && /перенесено с/.test(t.why)), 'moved with reason');
 
   // хороший сон → полный вариант, с причиной в журнале
-  click('[data-tab="more"]'); click('[data-go="health"]'); set('hd', TODAY); set('h_sleepHours', '7.8'); set('h_restingHr', '55'); clickText('Сохранить');
+  w.__lifeos.tab('more'); click('[data-go="health"]'); set('hd', TODAY); set('h_sleepHours', '7.8'); set('h_restingHr', '55'); clickText('Сохранить');
   const full = store().tasks.items.find(t => t.date === TODAY && t.action && t.title === '4 касания с потенциальными клиентами');
   assert(full && !full.actionMin, 'back to full variant');
 
   // --- выполнение и вечерняя отметка ---
-  click('[data-tab="today"]'); click('input[data-a="toggle"]');
+  Object.assign(w.__lifeos.S.ui, { planTab: 'all', taskFilter: 'today' }); w.__lifeos.tab('plan'); click('input[data-a="toggle"]'); w.__lifeos.S.ui.planTab = 'day'; click('[data-tab="today"]');
   click('.cycle button:nth-child(3)'); assert(text().includes('Вечерняя отметка') && text().includes('СДЕЛАНО СЕГОДНЯ ПО ЦЕЛЯМ'), 'evening');
   const inc = [...d.querySelectorAll('input[id^="wk_"]')][0]; inc.value = '3';
   const gm = [...d.querySelectorAll('input[id^="gm_"]')].find(i => i.closest('label').textContent.includes('Доход')); gm.value = '6200';
@@ -153,17 +158,17 @@ const TODAY = ds(new Date()), Y = ds(new Date(Date.now() - 864e5));
   if (!(text().includes('ЦЕЛИ · ЭТА НЕДЕЛЯ') && /6\s200 из 20\s000/.test(text()))) { console.log(text().slice(0, 1500)); assert.fail('today digest'); }
 
   // --- импорт памяти через экран ---
-  click('[data-tab="more"]'); click('[data-go="mimport"]');
+  w.__lifeos.tab('more'); click('[data-go="mimport"]');
   set('mx', 'Ложусь спать около 1 ночи.\nНе пью кофе после 15:00.\nШахматы — люблю блиц.'); clickText('Извлечь и показать');
   assert(text().includes('Пропущено про шахматы: 1'), 'chess skipped note');
   const ks = d.querySelector('select[data-rv="kind"]'); ks.value = 'constraint'; fire(ks, 'change');
   clickText('Сохранить отмеченные');
   const M = store().memory.items; assert(M.some(m => m.category === 'CONSTRAINT' && m.content.includes('Ложусь')), 'kind changed by user');
-  click('[data-tab="plan"]'); assert(text().includes('ВАШИ ОГРАНИЧЕНИЯ') && text().includes('Не пью кофе'), 'constraints in plan');
+  w.__lifeos.tab('plan'); assert(text().includes('ВАШИ ОГРАНИЧЕНИЯ') && text().includes('Не пью кофе'), 'constraints in plan');
 
   // локальный ассистент знает про цели
-  click('[data-tab="more"]'); click('[data-go="assistant"]'); clickText('Цели'); await tick();
-  assert(text().includes('GIDROK'), 'assistant goals');
+  w.__lifeos.tab('more'); click('[data-go="assistant"]'); clickText('Цели'); await tick();
+  assert(text().includes('Личный доход'), 'assistant goals');
 
   assert.deepStrictEqual(errors, [], 'runtime errors: ' + errors);
   console.log('GOALS/HEALTH TESTS PASSED');

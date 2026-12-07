@@ -1,5 +1,6 @@
 # Запуск: LIFEOS_DOMAIN=life.example.com docker compose up -d --build
-# Если на VPS уже работает свой Caddy — этот файл не нужен, см. README («Уже есть Caddy»).
+# Секреты API — в файле .env.secret рядом (chmod 600), см. README: LIFEOS_API_TOKEN и LIFEOS_MASTER_KEY.
+# Если на VPS уже работает свой Caddy — см. README («Уже есть Caddy»).
 services:
   lifeos:
     build: .
@@ -13,6 +14,14 @@ services:
     volumes:
       - caddy_data:/data
       - caddy_config:/config
+    depends_on: [api]
+  api:
+    build: ./api
+    restart: unless-stopped
+    env_file: .env.secret
+    volumes:
+      - api_data:/data
 volumes:
   caddy_data:
   caddy_config:
+  api_data:

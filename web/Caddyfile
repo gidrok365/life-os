@@ -9,7 +9,7 @@
 		X-Frame-Options "DENY"
 		Referrer-Policy "no-referrer"
 		Permissions-Policy "camera=(), geolocation=(), payment=()"
-		# Приложение ни к кому, кроме своего сервера, не обращается.
+		# Приложение обращается только к своему серверу (страница и /api).
 		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 		-Server
 	}
@@ -24,6 +24,12 @@
 	# basic_auth {
 	# 	me <хэш>
 	# }
+
+	# финансы: отдельный контейнер API (ключи банков и бирж хранятся только там, зашифрованными)
+	@api path /api/*
+	handle @api {
+		reverse_proxy {$LIFEOS_API:api:8787}
+	}
 
 	file_server
 }
