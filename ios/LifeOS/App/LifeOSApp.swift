@@ -123,6 +123,7 @@ struct RootView: View {
             case "voice": model.pending = .voice
             case "note": model.pending = .quickNote
             case "plan": model.tab = .plan
+            case "course", "finance": model.tab = .course
             default: model.tab = .today
             }
         }
@@ -174,6 +175,7 @@ struct MainTabs: View {
             ZStack {
                 page(.today) { TodayView() }
                 page(.plan) { PlanScreen() }
+                page(.course) { CourseScreen() }
                 page(.journal) { JournalView() }
                 page(.more) { MoreView() }
             }
@@ -245,6 +247,7 @@ struct TabBar: View {
             .frame(maxWidth: .infinity)
             .accessibilityLabel("Голосовой ввод")
             .accessibilityIdentifier("micButton")
+            item(.course, "Курс", "chart.line.uptrend.xyaxis")
             item(.journal, "Дневник", "book.closed")
             item(.more, "Ещё", "square.grid.2x2")
         }

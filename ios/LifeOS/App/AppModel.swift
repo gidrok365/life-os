@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 import LifeOSCore
 
-enum Tab: Hashable { case today, plan, journal, more }
+enum Tab: Hashable { case today, plan, course, journal, more }
 
 /// Действия, которые приходят извне: App Intents (Siri, «Команды»), уведомления.
 enum PendingAction: Equatable {

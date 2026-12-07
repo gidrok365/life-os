@@ -155,6 +155,7 @@ h1.big1{font-size:clamp(36px,10vw,52px);line-height:1;margin:2px 0 14px;font-wei
 .chip.sm{min-height:30px;padding:4px 10px;font-size:13px;cursor:default}
 details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
 .fin-t{display:block;width:100%;text-align:left;cursor:pointer;color:inherit}.mid{display:block;font-size:22px;letter-spacing:-.02em}
+.embed nav{display:none!important}.embed #app{padding:12px 18px 40px}.embed .hdr .brand{visibility:hidden}
 nav .brandN{display:none}
 @media (min-width:900px){
   #app{max-width:1120px;padding:32px 40px 60px 280px}
@@ -231,6 +232,21 @@ function setDay(d, patch) { const cur = day(d); put('day-' + d, Object.assign({}
 function setTasks(items) { put('tasks', { items }); }
 function setSettings(p) { put('profile', { settings: Object.assign(settings(), p) }); }
 
+// ---------- встроено в iOS-приложение (?app=ios): вкладки и «Здоровье» приходят из нативной части
+const EMBED = /[?&]app=ios(?:&|$)/.test(location.search) ? { last: null } : null;
+if (EMBED) {
+  document.documentElement.classList.add('embed');
+  window.lifeosNative = {
+    tab(r) { if (S.mode === 'loading') { EMBED.want = r; return; } tab(r); },
+    // rows: { 'YYYY-MM-DD': { sleepHours, steps, workoutMin, hrAvg, restingHr } } — данные HealthKit, прочитанные приложением iOS
+    health(rows, names) {
+      if (!rows || typeof rows !== 'object' || !Object.keys(rows).length) return 0;
+      const res = putHealth(rows, 'native', 'HealthKit через приложение iOS');
+      const h = JSON.parse(JSON.stringify(health())); if (h.syncs && h.syncs[0] && h.syncs[0].source === 'native') { h.syncs[0].names = names || {}; put('health', h); }
+      render(); return res.n;
+    },
+  };
+}
 async function boot() {
   render();
   const timer = setTimeout(() => { if (S.mode === 'loading') { S.note = 'Хранилище пока не отвечает. Проверьте интернет и вход в claude.ai.'; render(); } }, 10000);
@@ -250,6 +266,8 @@ async function boot() {
     try { S.docs = JSON.parse(localStorage.getItem('lifeos') || '{}'); } catch (e) { S.docs = {}; }
     S.note = hasClaude() ? 'Вы не вошли в claude.ai: данные сохраняются только в этом браузере.' : '';
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    // в приложении iOS знакомство и предупреждение уже пройдены в нативной части
+    if (EMBED) { if (!settings().onboarded) setSettings({ onboarded: true }); S.route = EMBED.want || (TABOF[S.route] === 'today' ? 'course' : S.route); }
     render();
   }
 }
@@ -1739,6 +1757,7 @@ function render() {
   app.innerHTML = (S.note ? `<div class="note">${esc(S.note)}</div>` : '') + (V[r] || V.today)();
   $('#nav').hidden = false;
   const tb = TABOF[r] || (S.stack[0] && TABOF[S.stack[0][0]]) || 'today';
+  if (EMBED && tb !== EMBED.last) { EMBED.last = tb; try { window.webkit.messageHandlers.lifeos.postMessage({ tab: tb }); } catch (e) {} }
   document.querySelectorAll('nav [data-tab]').forEach(b => { b.classList.toggle('on', b.dataset.tab === tb); if (b.dataset.tab === tb) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   drawCharts();
 }
