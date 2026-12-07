@@ -77,12 +77,18 @@ public struct CheckIn: DictCodable, Equatable, Hashable {
     public var tomorrowFocus: String = ""
     public var eveningDone: Bool = false
     public var updatedAt: Int64 = nowMillis()
+    /// Сколько минут реально свободно для задач (утренний опрос). nil — рабочий день из настроек.
+    public var availableMin: Int? = nil
+    /// Итог дня из вечерней отметки: сколько задач было и сколько выполнено. Завтрашний план учитывает его.
+    public var resultPlanned: Int? = nil
+    public var resultDone: Int? = nil
 
     public init(date: String, sleepHours: Double? = nil, sleepQuality: Int? = nil, energy: Int? = nil, mood: Int? = nil,
                 stress: Int? = nil, focus: Int? = nil, morningIntention: String = "", morningDone: Bool = false,
                 eveningMood: Int? = nil, eveningEnergy: Int? = nil, dayRating: Int? = nil, wins: String = "",
                 lessons: String = "", gratitude: String = "", tomorrowFocus: String = "", eveningDone: Bool = false,
-                updatedAt: Int64 = nowMillis()) {
+                updatedAt: Int64 = nowMillis(), availableMin: Int? = nil, resultPlanned: Int? = nil, resultDone: Int? = nil) {
+        self.availableMin = availableMin; self.resultPlanned = resultPlanned; self.resultDone = resultDone
         self.date = date; self.sleepHours = sleepHours; self.sleepQuality = sleepQuality; self.energy = energy
         self.mood = mood; self.stress = stress; self.focus = focus; self.morningIntention = morningIntention
         self.morningDone = morningDone; self.eveningMood = eveningMood; self.eveningEnergy = eveningEnergy
@@ -97,7 +103,8 @@ public struct CheckIn: DictCodable, Equatable, Hashable {
                   eveningMood: o.intOrNil("eveningMood"), eveningEnergy: o.intOrNil("eveningEnergy"),
                   dayRating: o.intOrNil("dayRating"), wins: o.str("wins"), lessons: o.str("lessons"),
                   gratitude: o.str("gratitude"), tomorrowFocus: o.str("tomorrowFocus"), eveningDone: o.bool("eveningDone"),
-                  updatedAt: o.int64("updatedAt"))
+                  updatedAt: o.int64("updatedAt"), availableMin: o.intOrNil("availableMin"),
+                  resultPlanned: o.intOrNil("resultPlanned"), resultDone: o.intOrNil("resultDone"))
     }
 
     public var dict: JSONDict {
@@ -105,7 +112,8 @@ public struct CheckIn: DictCodable, Equatable, Hashable {
          "mood": orNull(mood), "stress": orNull(stress), "focus": orNull(focus), "morningIntention": morningIntention,
          "morningDone": morningDone, "eveningMood": orNull(eveningMood), "eveningEnergy": orNull(eveningEnergy),
          "dayRating": orNull(dayRating), "wins": wins, "lessons": lessons, "gratitude": gratitude,
-         "tomorrowFocus": tomorrowFocus, "eveningDone": eveningDone, "updatedAt": updatedAt]
+         "tomorrowFocus": tomorrowFocus, "eveningDone": eveningDone, "updatedAt": updatedAt,
+         "availableMin": orNull(availableMin), "resultPlanned": orNull(resultPlanned), "resultDone": orNull(resultDone)]
     }
 }
 
@@ -128,10 +136,18 @@ public struct TaskItem: DictCodable, Equatable, Hashable, Identifiable {
     public var goalId: Int64? = nil
     public var createdAt: Int64 = nowMillis()
     public var completedAt: Int64? = nil
+    /// Задача создана из ежедневного действия цели: «goalId:actionId».
+    public var action: String? = nil
+    /// Взят короткий вариант действия (после плохого сна и т. п.).
+    public var actionMin: Bool = false
+    /// Почему задача в плане именно такая (короткий вариант, перенос и т. д.).
+    public var why: String = ""
 
     public init(id: Int64 = 0, title: String, notes: String = "", date: String? = nil, priority: Int = 2, estimateMin: Int = 30,
                 energy: Int = 2, startMin: Int? = nil, fixed: Bool = false, done: Bool = false, goalId: Int64? = nil,
-                createdAt: Int64 = nowMillis(), completedAt: Int64? = nil) {
+                createdAt: Int64 = nowMillis(), completedAt: Int64? = nil, action: String? = nil, actionMin: Bool = false,
+                why: String = "") {
+        self.action = action; self.actionMin = actionMin; self.why = why
         self.id = id; self.title = title; self.notes = notes; self.date = date; self.priority = priority
         self.estimateMin = estimateMin; self.energy = energy; self.startMin = startMin; self.fixed = fixed
         self.done = done; self.goalId = goalId; self.createdAt = createdAt; self.completedAt = completedAt
@@ -141,13 +157,14 @@ public struct TaskItem: DictCodable, Equatable, Hashable, Identifiable {
         self.init(id: o.int64("id"), title: try o.req("title"), notes: o.str("notes"), date: o.strOrNil("date"),
                   priority: o.int("priority", 2), estimateMin: o.int("estimateMin", 30), energy: o.int("energy", 2),
                   startMin: o.intOrNil("startMin"), fixed: o.bool("fixed"), done: o.bool("done"),
-                  goalId: o.int64OrNil("goalId"), createdAt: o.int64("createdAt"), completedAt: o.int64OrNil("completedAt"))
+                  goalId: o.int64OrNil("goalId"), createdAt: o.int64("createdAt"), completedAt: o.int64OrNil("completedAt"),
+                  action: o.strOrNil("action"), actionMin: o.bool("actionMin"), why: o.str("why"))
     }
 
     public var dict: JSONDict {
         ["id": id, "title": title, "notes": notes, "date": orNull(date), "priority": priority, "estimateMin": estimateMin,
          "energy": energy, "startMin": orNull(startMin), "fixed": fixed, "done": done, "goalId": orNull(goalId),
-         "createdAt": createdAt, "completedAt": orNull(completedAt)]
+         "createdAt": createdAt, "completedAt": orNull(completedAt), "action": orNull(action), "actionMin": actionMin, "why": why]
     }
 }
 
@@ -175,6 +192,86 @@ public struct JournalEntry: DictCodable, Equatable, Hashable, Identifiable {
     }
 }
 
+/// Измеримый показатель цели, например «Доход в этом месяце, €, цель 20 000».
+public struct GoalMetric: Equatable, Hashable, Sendable {
+    public var name: String
+    public var unit: String = ""
+    public var target: Double? = nil
+    public var current: Double? = nil
+    public var updatedAt: Int64? = nil
+    public init(name: String, unit: String = "", target: Double? = nil, current: Double? = nil, updatedAt: Int64? = nil) {
+        self.name = name; self.unit = unit; self.target = target; self.current = current; self.updatedAt = updatedAt
+    }
+    init?(dict o: JSONDict?) {
+        guard let o, !o.str("name").isEmpty else { return nil }
+        self.init(name: o.str("name"), unit: o.str("unit"), target: o.num("target"), current: o.num("current"), updatedAt: o.int64OrNil("updatedAt"))
+    }
+    var dict: JSONDict { ["name": name, "unit": unit, "target": orNull(target), "current": orNull(current), "updatedAt": orNull(updatedAt)] }
+}
+
+/// Как считается недельная цель.
+public enum WeeklyAuto: String, CaseIterable, Sendable {
+    case manual, tasks, sleep7, workouts, steps, clean, morning, evening
+    public var title: String {
+        switch self {
+        case .manual: "вручную"
+        case .tasks: "выполненные задачи цели"
+        case .sleep7: "ночи со сном ≥ 7 ч"
+        case .workouts: "дни с тренировкой"
+        case .steps: "средние шаги в день"
+        case .clean: "дни без срыва"
+        case .morning: "утренние опросы"
+        case .evening: "вечерние отметки"
+        }
+    }
+}
+
+/// Недельная цель: «Касаний с клиентами — 20 в неделю».
+public struct WeeklyTarget: Equatable, Hashable, Sendable, Identifiable {
+    public var id: Int64
+    public var title: String
+    public var target: Double
+    public var auto: WeeklyAuto = .manual
+    public init(id: Int64 = newLocalId(), title: String, target: Double = 1, auto: WeeklyAuto = .manual) {
+        self.id = id; self.title = title; self.target = target; self.auto = auto
+    }
+    init(dict o: JSONDict) {
+        self.init(id: o.int64("id"), title: o.str("title"), target: o.num("target") ?? 1, auto: WeeklyAuto(rawValue: o.str("auto", "manual")) ?? .manual)
+    }
+    var dict: JSONDict { ["id": id, "title": title, "target": target, "auto": auto.rawValue] }
+}
+
+/// Ежедневное действие цели: полный и короткий вариант. Попадает в план дня задачей.
+public struct DailyAction: Equatable, Hashable, Sendable, Identifiable {
+    public var id: Int64
+    public var title: String
+    /// Короткий вариант для дней после плохого сна; пусто — действие не сокращается.
+    public var min: String = ""
+    public var est: Int = 30
+    public var minEst: Int? = nil
+    public var main: Bool = false
+    public var energy: Int = 2
+    public init(id: Int64 = newLocalId(), title: String, min: String = "", est: Int = 30, minEst: Int? = nil, main: Bool = false, energy: Int = 2) {
+        self.id = id; self.title = title; self.min = min; self.est = est; self.minEst = minEst; self.main = main; self.energy = energy
+    }
+    init(dict o: JSONDict) {
+        self.init(id: o.int64("id"), title: o.str("title"), min: o.str("min"), est: o.int("est", 30), minEst: o.intOrNil("minEst"),
+                  main: o.bool("main"), energy: o.int("energy", 2))
+    }
+    var dict: JSONDict { ["id": id, "title": title, "min": min, "est": est, "minEst": orNull(minEst), "main": main, "energy": energy] }
+    /// Длительность короткого варианта.
+    public var shortEst: Int { minEst ?? max(5, Int((Double(est) / 15).rounded()) * 5) }
+}
+
+private let localIdLock = NSLock()
+nonisolated(unsafe) private var lastLocalId: Int64 = 0
+/// Уникальный id для вложенных элементов цели (недельные цели, действия).
+public func newLocalId() -> Int64 {
+    localIdLock.lock(); defer { localIdLock.unlock() }
+    lastLocalId = max(lastLocalId + 1, nowMillis())
+    return lastLocalId
+}
+
 public struct Goal: DictCodable, Equatable, Hashable, Identifiable {
     public var id: Int64 = 0
     public var title: String
@@ -185,20 +282,41 @@ public struct Goal: DictCodable, Equatable, Hashable, Identifiable {
     public var targetDate: String? = nil
     public var archived: Bool = false
     public var createdAt: Int64 = nowMillis()
+    public var metric: GoalMetric? = nil
+    public var weekly: [WeeklyTarget] = []
+    public var daily: [DailyAction] = []
+    /// Ручные отметки недельных целей: начало недели → id недельной цели → сколько сделано.
+    public var weekLog: [String: [String: Double]] = [:]
+    /// Личное: не отправлять облачному ИИ без разрешения.
+    public var sensitive: Bool = false
 
     public init(id: Int64 = 0, title: String, description: String = "", horizon: String = "MONTH", progress: Int = 0,
-                targetDate: String? = nil, archived: Bool = false, createdAt: Int64 = nowMillis()) {
+                targetDate: String? = nil, archived: Bool = false, createdAt: Int64 = nowMillis(), metric: GoalMetric? = nil,
+                weekly: [WeeklyTarget] = [], daily: [DailyAction] = [], weekLog: [String: [String: Double]] = [:], sensitive: Bool = false) {
         self.id = id; self.title = title; self.description = description; self.horizon = horizon
         self.progress = progress; self.targetDate = targetDate; self.archived = archived; self.createdAt = createdAt
+        self.metric = metric; self.weekly = weekly; self.daily = daily; self.weekLog = weekLog; self.sensitive = sensitive
     }
     public init(dict o: JSONDict) throws {
+        var log: [String: [String: Double]] = [:]
+        if let wl = o["weekLog"] as? JSONDict {
+            for (week, v) in wl {
+                guard let m = v as? JSONDict else { continue }
+                var x: [String: Double] = [:]
+                for (k, n) in m { if let d = (n as? NSNumber)?.doubleValue { x[k] = d } }
+                log[week] = x
+            }
+        }
         self.init(id: o.int64("id"), title: try o.req("title"), description: o.str("description"),
                   horizon: o.str("horizon", "MONTH"), progress: o.int("progress"), targetDate: o.strOrNil("targetDate"),
-                  archived: o.bool("archived"), createdAt: o.int64("createdAt"))
+                  archived: o.bool("archived"), createdAt: o.int64("createdAt"), metric: GoalMetric(dict: o["metric"] as? JSONDict),
+                  weekly: (o["weekly"] as? [JSONDict] ?? []).map(WeeklyTarget.init(dict:)),
+                  daily: (o["daily"] as? [JSONDict] ?? []).map(DailyAction.init(dict:)), weekLog: log, sensitive: o.bool("sensitive"))
     }
     public var dict: JSONDict {
         ["id": id, "title": title, "description": description, "horizon": horizon, "progress": progress,
-         "targetDate": orNull(targetDate), "archived": archived, "createdAt": createdAt]
+         "targetDate": orNull(targetDate), "archived": archived, "createdAt": createdAt,
+         "metric": orNull(metric?.dict), "weekly": weekly.map(\.dict), "daily": daily.map(\.dict), "weekLog": weekLog, "sensitive": sensitive]
     }
 
     public static let horizons: [(code: String, title: String)] = [
@@ -238,29 +356,32 @@ public struct RecoveryLog: DictCodable, Equatable, Hashable {
 
 public struct MemoryItem: DictCodable, Equatable, Hashable, Identifiable {
     public var id: Int64 = 0
-    /// FACT, PREFERENCE, PATTERN, GOAL, PERSON, HEALTH, LESSON
+    /// FACT, PREFERENCE, PATTERN, GOAL, PERSON, HEALTH, LESSON, HABIT, CONSTRAINT
     public var category: String = "FACT"
     public var content: String
-    /// USER, EVENING, AI, LOCAL
+    /// USER, EVENING, AI, LOCAL, IMPORT
     public var source: String = "USER"
     public var sensitive: Bool = false
     public var pinned: Bool = false
     public var createdAt: Int64 = nowMillis()
     public var updatedAt: Int64 = nowMillis()
+    /// К какой дате относится факт (из импорта памяти), yyyy-MM-dd.
+    public var date: String? = nil
 
     public init(id: Int64 = 0, category: String = "FACT", content: String, source: String = "USER", sensitive: Bool = false,
-                pinned: Bool = false, createdAt: Int64 = nowMillis(), updatedAt: Int64 = nowMillis()) {
+                pinned: Bool = false, createdAt: Int64 = nowMillis(), updatedAt: Int64 = nowMillis(), date: String? = nil) {
+        self.date = date
         self.id = id; self.category = category; self.content = content; self.source = source
         self.sensitive = sensitive; self.pinned = pinned; self.createdAt = createdAt; self.updatedAt = updatedAt
     }
     public init(dict o: JSONDict) throws {
         self.init(id: o.int64("id"), category: o.str("category", "FACT"), content: try o.req("content"),
                   source: o.str("source", "USER"), sensitive: o.bool("sensitive"), pinned: o.bool("pinned"),
-                  createdAt: o.int64("createdAt"), updatedAt: o.int64("updatedAt"))
+                  createdAt: o.int64("createdAt"), updatedAt: o.int64("updatedAt"), date: o.strOrNil("date"))
     }
     public var dict: JSONDict {
         ["id": id, "category": category, "content": content, "source": source, "sensitive": sensitive,
-         "pinned": pinned, "createdAt": createdAt, "updatedAt": updatedAt]
+         "pinned": pinned, "createdAt": createdAt, "updatedAt": updatedAt, "date": orNull(date)]
     }
 }
 
@@ -332,7 +453,7 @@ public struct HealthMetric: DictCodable, Equatable, Hashable {
     /// STEPS, SLEEP_HOURS, HR_AVG, HR_REST, HRV, WEIGHT, EXERCISE_MIN, ACTIVE_KCAL, TOTAL_KCAL
     public var type: String
     public var value: Double
-    /// MANUAL, HEALTH_CONNECT (Android) или HEALTHKIT (iOS)
+    /// MANUAL, HEALTH_CONNECT (Android), HEALTHKIT (iOS), APPLE_EXPORT (файл экспорта «Здоровья»), CSV
     public var source: String = "MANUAL"
     public var updatedAt: Int64 = nowMillis()
 

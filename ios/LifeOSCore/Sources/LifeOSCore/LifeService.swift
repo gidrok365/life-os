@@ -11,13 +11,50 @@ public extension LifeStore {
     }
 
     /// Перенос задач на дату (или в «без даты»). Принятое время сбрасывается, закреплённое — тоже.
-    func move(_ tasks: [TaskItem], to date: String?) throws {
+    /// `why` — причина для каждой задачи (id → текст), видна в плане.
+    func move(_ tasks: [TaskItem], to date: String?, why: [Int64: String] = [:]) throws {
         for var t in tasks {
             t.date = date
             t.startMin = nil
             t.fixed = false
+            if let w = why[t.id] { t.why = w }
             try save(t)
         }
+    }
+
+    /// Записывает изменения плана с причиной; хранится 30 дней.
+    func logPlan(_ texts: [String], date: String) throws {
+        for t in texts { try save(PlanLogEntry(date: date, text: t)) }
+        let cutoff = Days.add(date, days: -30)
+        let old: [PlanLogEntry] = try load().planLog.filter { $0.date < cutoff }
+        for e in old { try delete(.planlog, key: String(e.id)) }
+    }
+
+    /// Создаёт или ужимает задачи из ежедневных действий целей по состоянию дня. Возвращает изменения.
+    @discardableResult
+    func syncGoalActions(date: String, current: LifeData, recoveryEnabled: Bool) throws -> [String] {
+        let r = DayCycle.syncGoalActions(current, recoveryEnabled: recoveryEnabled, date: date)
+        for t in r.save { try save(t) }
+        if !r.changes.isEmpty { try logPlan(r.changes, date: date) }
+        return r.changes
+    }
+
+    /// Импорт строк здоровья (экспорт Apple Health, CSV, HealthKit). Ручные значения не перезаписываются.
+    @discardableResult
+    func importHealth(_ rows: [String: HealthRow], source: String, note: String = "", current: LifeData) throws -> (values: Int, kept: Int) {
+        let (list, kept) = HealthImport.metrics(rows, source: source, existing: current.health)
+        try save(health: list)
+        try save(HealthSync(source: source, days: rows.count, values: list.count, kept: kept, note: note))
+        return (list.count, kept)
+    }
+
+    /// Сохраняет отмеченные пункты проверки: цели — в «Цели», остальное — в «Память». Очередь очищается.
+    func applyReview(_ items: [ReviewItem]) throws -> MemoryImport.Applied {
+        let a = MemoryImport.apply(items)
+        for g in a.goals { try save(g) }
+        for m in a.memories { try save(m) }
+        try save(ReviewBatch())
+        return a
     }
 
     /// «Принять план»: время начала из плана записывается в задачи (кроме закреплённых).
@@ -41,21 +78,52 @@ public extension LifeStore {
         public var moveUnfinishedIds: Set<Int64>
         public var focusAsTask: Bool
         public var lessonsToMemory: Bool
-        public init(moveUnfinishedIds: Set<Int64>, focusAsTask: Bool, lessonsToMemory: Bool) {
+        /// Сделано сегодня по недельным целям: id цели → id недельной цели → сколько.
+        public var weeklyAdds: [Int64: [Int64: Double]]
+        /// Новые значения показателей целей: id цели → значение.
+        public var metricValues: [Int64: Double]
+        public init(moveUnfinishedIds: Set<Int64>, focusAsTask: Bool, lessonsToMemory: Bool,
+                    weeklyAdds: [Int64: [Int64: Double]] = [:], metricValues: [Int64: Double] = [:]) {
             self.moveUnfinishedIds = moveUnfinishedIds; self.focusAsTask = focusAsTask; self.lessonsToMemory = lessonsToMemory
+            self.weeklyAdds = weeklyAdds; self.metricValues = metricValues
         }
     }
 
-    /// Вечерний отчёт: сохранить, перенести невыполненное, фокус завтра → главная задача, уроки → память.
-    func saveEvening(_ c: CheckIn, options o: EveningOptions, tasks: [TaskItem]) throws {
+    /// Вечерний отчёт: итог дня, отметки по целям, перенос невыполненного с причиной,
+    /// фокус завтра → главная задача, уроки → память. Завтрашний план учитывает итог.
+    func saveEvening(_ c: CheckIn, options o: EveningOptions, tasks: [TaskItem], goals: [Goal] = []) throws {
         var c = c
         c.eveningDone = true
+        let today = tasks.filter { $0.date == c.date }
+        c.resultPlanned = today.count
+        c.resultDone = today.filter(\.done).count
         try save(c)
         let tomorrow = Days.add(c.date, days: 1)
-        try move(tasks.filter { o.moveUnfinishedIds.contains($0.id) && !$0.done }, to: tomorrow)
+        let ws = Days.weekStart(c.date)
+        for var g in goals {
+            var changed = false
+            for (wid, v) in o.weeklyAdds[g.id] ?? [:] where v > 0 {
+                g.weekLog[ws, default: [:]][String(wid), default: 0] += v
+                changed = true
+            }
+            if let v = o.metricValues[g.id], var m = g.metric, m.current != v {
+                m.current = v
+                m.updatedAt = nowMillis()
+                g.metric = m
+                if let t = m.target, t > 0 { g.progress = min(100, Int((v / t * 100).rounded())) }
+                changed = true
+            }
+            if changed { try save(g) }
+        }
+        let moved = tasks.filter { o.moveUnfinishedIds.contains($0.id) && !$0.done }
+        let why = "перенесено с \(Days.short(c.date)) — не выполнено"
+        try move(moved, to: tomorrow, why: Dictionary(uniqueKeysWithValues: moved.map { ($0.id, why) }))
+        if !moved.isEmpty {
+            try logPlan(["Перенесено с вечера \(Days.short(c.date)): " + moved.map(\.title).joined(separator: ", ") + " — не выполнено."], date: tomorrow)
+        }
         if o.focusAsTask && !c.tomorrowFocus.isBlank {
             try save(TaskItem(title: c.tomorrowFocus.trimmingCharacters(in: .whitespacesAndNewlines), date: tomorrow,
-                              priority: 3, estimateMin: 60, energy: 2))
+                              priority: 3, estimateMin: 60, energy: 2, why: "главный фокус из вечерней отметки"))
         }
         if o.lessonsToMemory && !c.lessons.isBlank {
             try save(MemoryItem(category: "LESSON", content: c.lessons.trimmingCharacters(in: .whitespacesAndNewlines), source: "EVENING"))

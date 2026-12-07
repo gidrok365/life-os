@@ -21,6 +21,18 @@ public struct PlanResult: Sendable, Equatable {
     public let capacityMin: Int
     public let plannedMin: Int
     public let mode: DayMode
+    /// Почему задача не попала в план (id → причина).
+    public var why: [Int64: String] = [:]
+}
+
+/// Поправки дня (из `DayCycle.adjust`): множитель ёмкости, свободное время, посильный минимум.
+public struct PlanOptions: Sendable, Equatable {
+    public var factor: Double
+    public var capMin: Int?
+    public var maxTasks: Int?
+    public init(factor: Double = 1, capMin: Int? = nil, maxTasks: Int? = nil) {
+        self.factor = factor; self.capMin = capMin; self.maxTasks = maxTasks
+    }
 }
 
 /// Адаптивный план дня (порт Android `PlanBuilder.kt` + закреплённое время из веб-версии).
@@ -40,7 +52,10 @@ public enum PlanBuilder {
         return t.priority * 10 + e
     }
 
-    public static func build(tasks: [TaskItem], mode: DayMode, dayStart: Int, dayEnd: Int, lunch: Int, nowMin: Int) -> PlanResult {
+    static func dur(_ m: Int) -> String { DayCycle.hmDur(m) }
+
+    public static func build(tasks: [TaskItem], mode: DayMode, dayStart: Int, dayEnd: Int, lunch: Int, nowMin: Int,
+                             options: PlanOptions = PlanOptions()) -> PlanResult {
         let pinnedTasks = tasks.filter { !$0.done && $0.fixed && $0.startMin != nil }
         let pinned = pinnedTasks
             .map { PlanBlock(start: $0.startMin!, end: $0.startMin! + max(5, $0.estimateMin), kind: .pinned, title: $0.title, taskId: $0.id) }
@@ -59,7 +74,9 @@ public enum PlanBuilder {
         let end = max(dayEnd, cursor)
         var lunchPlaced = cursor > lunch + 60 || lunch < dayStart || lunch > dayEnd
         let fixedLunch = lunchPlaced ? 0 : 60
-        let capacity = Int(Double(max((end - cursor) - fixedLunch, 0)) * mode.factor)
+        var capacity = Int(Double(max((end - cursor) - fixedLunch, 0)) * mode.factor * options.factor)
+        if let c = options.capMin, c < capacity { capacity = c }
+        var why: [Int64: String] = [:]
 
         /// Первая минута ≥ c, с которой отрезок длиной len не пересекает закреплённые блоки.
         func free(_ c: Int, _ len: Int) -> Int {
@@ -77,6 +94,20 @@ public enum PlanBuilder {
 
         var blocks = pinned
         var overflow: [TaskItem] = []
+        // Посильный минимум: ограничиваются обычные задачи; ежедневные действия уже ужаты до короткого варианта.
+        if let maxTasks = options.maxTasks {
+            var n = 0
+            ordered = ordered.filter { t in
+                if t.action != nil && (t.actionMin || t.estimateMin <= 10) { return true }
+                n += 1
+                if n > maxTasks {
+                    overflow.append(t)
+                    why[t.id] = "посильный минимум: сегодня только \(maxTasks) главные задачи"
+                    return false
+                }
+                return true
+            }
+        }
         // Закреплённые задачи, которые ещё впереди, занимают часть ёмкости дня.
         var work = pinned.reduce(0) { $0 + max(0, $1.end - max($1.start, cursor)) }
         var focus = 0
@@ -110,6 +141,7 @@ public enum PlanBuilder {
             if nc != cursor { cursor = nc; focus = 0 }
             if work + e > capacity || cursor + e > end {
                 overflow.append(task)
+                why[task.id] = cursor + e > end ? "не успевается до конца дня (\(Days.hm(end)))" : "не помещается в ёмкость дня — \(dur(capacity))"
                 continue
             }
             if focus > 0 && focus + e > maxFocus && free(cursor, breakLen) == cursor {
@@ -117,7 +149,7 @@ public enum PlanBuilder {
                 cursor += breakLen
                 focus = 0
                 cursor = free(cursor, e)
-                if cursor + e > end { overflow.append(task); continue }
+                if cursor + e > end { overflow.append(task); why[task.id] = "не успевается до конца дня (\(Days.hm(end)))"; continue }
             }
             blocks.append(PlanBlock(start: cursor, end: cursor + e, kind: .task, title: task.title, taskId: task.id))
             cursor += e
@@ -125,6 +157,6 @@ public enum PlanBuilder {
             focus += e
         }
         blocks.sort { $0.start < $1.start || ($0.start == $1.start && $0.end < $1.end) }
-        return PlanResult(blocks: blocks, overflow: overflow, capacityMin: capacity, plannedMin: work, mode: mode)
+        return PlanResult(blocks: blocks, overflow: overflow, capacityMin: capacity, plannedMin: work, mode: mode, why: why)
     }
 }

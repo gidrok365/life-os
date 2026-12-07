@@ -15,7 +15,16 @@ public struct LifeData: Sendable, Equatable {
     public var health: [HealthMetric] = []
     public var photos: [PhotoEntry] = []       // новые сверху
     public var chat: [ChatMessage] = []        // по времени ↑
+    /// «Изменения за день» в плане (по времени ↑). Не входят в резервную копию.
+    public var planLog: [PlanLogEntry] = []
+    /// История синхронизаций и импорта здоровья (новые сверху).
+    public var healthSyncs: [HealthSync] = []
+    /// Пункты, ждущие проверки (импорт памяти, направления).
+    public var review = ReviewBatch()
     public init() {}
+
+    public func planLog(_ date: String) -> [PlanLogEntry] { planLog.filter { $0.date == date } }
+    public func healthMetrics(for date: String) -> [HealthMetric] { health.filter { $0.date == date } }
 
     public func checkIn(_ date: String) -> CheckIn? { checkIns.last { $0.date == date } }
     public func recoveryLog(_ date: String) -> RecoveryLog? { recovery.last { $0.date == date } }
@@ -28,6 +37,7 @@ public struct LifeData: Sendable, Equatable {
 
 public enum RecordKind: String, CaseIterable, Sendable {
     case checkin, task, journal, goal, recovery, memory, recommendation, summary, health, photo, chat, settings
+    case planlog, healthsync, review
 }
 
 /// Хранилище LIFE OS: SQLite (GRDB), каждая запись — AES-256-GCM-шифрованный JSON
@@ -128,6 +138,9 @@ public final class LifeStore: Sendable {
             d.health = try items(db, .health).sorted { ($0.date, $0.type) < ($1.date, $1.type) }
             d.photos = try items(db, .photo).sorted { $0.createdAt > $1.createdAt }
             d.chat = try items(db, .chat).sorted { $0.id < $1.id }
+            d.planLog = try items(db, .planlog).sorted { ($0.at, $0.id) < ($1.at, $1.id) }
+            d.healthSyncs = try items(db, .healthsync).sorted { $0.at > $1.at }
+            d.review = (try items(db, .review) as [ReviewBatch]).first ?? ReviewBatch()
             return d
         }
     }
@@ -181,6 +194,24 @@ public final class LifeStore: Sendable {
     }
     public func save(_ h: HealthMetric) throws {
         try dbQueue.write { try put($0, .health, h.dict) }
+    }
+    /// Несколько значений здоровья одной транзакцией (импорт за 60 дней).
+    public func save(health list: [HealthMetric]) throws {
+        try dbQueue.write { db in for h in list { try put(db, .health, h.dict) } }
+    }
+    @discardableResult
+    public func save(_ e: PlanLogEntry) throws -> PlanLogEntry { try saveWithId(e, .planlog) { $0.id = $1 } }
+    @discardableResult
+    public func save(_ e: HealthSync) throws -> HealthSync {
+        let saved = try saveWithId(e, .healthsync) { $0.id = $1 }
+        // Храним последние 20 синхронизаций.
+        let all: [HealthSync] = try dbQueue.read { try items($0, .healthsync) }
+        for old in all.sorted(by: { $0.at > $1.at }).dropFirst(20) { try delete(.healthsync, key: String(old.id)) }
+        return saved
+    }
+    public func save(_ r: ReviewBatch) throws {
+        if r.items.isEmpty { try clear(.review); return }
+        try dbQueue.write { try put($0, .review, r.dict) }
     }
 
     private func saveWithId<T: DictCodable>(_ v: T, _ kind: RecordKind, _ setId: (inout T, Int64) -> Void) throws -> T {
