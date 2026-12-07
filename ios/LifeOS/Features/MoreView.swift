@@ -15,10 +15,12 @@ struct MoreView: View {
                 group("Направление", [
                     row("Цели", "flag", Palette.now, "\(model.data.goals.filter { !$0.archived }.count) активных") { GoalsView() },
                     row("Память", "brain", Palette.rest, "Факты, которые учитывает ассистент") { MemoryView() },
+                    row("Импорт памяти", "square.and.arrow.down", Palette.rest,
+                        model.data.review.items.isEmpty ? "Из ChatGPT, Claude или заметок — с проверкой" : "На проверке: \(model.data.review.items.count)") { ImportHub() },
                 ])
                 group("Забота", [
                     row("Восстановление", "leaf", Palette.rest, model.settings.recoveryEnabled ? "Включено" : "Выключено") { RecoveryView() },
-                    row("Здоровье", "heart", Palette.danger, model.settings.healthKitEnabled ? "Apple Health и ручной ввод" : "Ручной ввод") { HealthView() },
+                    row("Здоровье", "heart", Palette.danger, model.settings.healthKitEnabled ? "Apple Health, Mi Band, ручной ввод" : "Ручной ввод, импорт, Mi Band") { HealthView() },
                 ])
                 group("Приложение", [
                     row("Настройки", "gearshape", Palette.text2, "Профиль, тема, уведомления, ИИ") { SettingsView() },
@@ -76,5 +78,21 @@ struct MoreView: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("more-\(title)")
         ))
+    }
+}
+
+/// Импорт памяти и очередь проверки в одном месте.
+struct ImportHub: View {
+    @Environment(AppModel.self) private var model
+    @State private var showReview = false
+
+    var body: some View {
+        MemoryImportView(closeAfter: false) { showReview = true }
+            .toolbar {
+                if !model.data.review.items.isEmpty {
+                    ToolbarItem(placement: .primaryAction) { Button("Проверка (\(model.data.review.items.count))") { showReview = true } }
+                }
+            }
+            .sheet(isPresented: $showReview) { NavigationStack { ReviewView() } }
     }
 }

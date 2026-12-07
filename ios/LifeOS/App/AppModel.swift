@@ -127,12 +127,16 @@ final class AppModel {
     var checkInToday: CheckIn? { data.checkIn(today) }
     var healthToday: [String: Double] { data.health(for: today) }
     var readiness: Int? { LocalEngine.readiness(checkInToday, health: healthToday) }
-    var mode: DayMode { LocalEngine.mode(readiness) }
+    /// Поправка дня: сон, пульс в покое, вчерашний итог, свободное время — с причинами.
+    var dayAdjust: DayAdjust { DayCycle.adjust(data, recoveryEnabled: settings.recoveryEnabled, date: today) }
+    var mode: DayMode { dayAdjust.mode }
     var tasksToday: [TaskItem] { data.tasks(for: today) }
 
     var plan: PlanResult {
-        PlanBuilder.build(tasks: tasksToday, mode: mode, dayStart: settings.dayStartMin, dayEnd: settings.dayEndMin,
-                          lunch: settings.lunchMin, nowMin: planFromMin)
+        let a = dayAdjust
+        return PlanBuilder.build(tasks: tasksToday, mode: a.mode, dayStart: settings.dayStartMin, dayEnd: settings.dayEndMin,
+                                 lunch: settings.lunchMin, nowMin: planFromMin,
+                                 options: PlanOptions(factor: a.factor, capMin: a.availableMin, maxTasks: a.maxTasks))
     }
 
     /// Главные задачи на сегодня: сначала по времени, затем по приоритету.
@@ -174,9 +178,30 @@ final class AppModel {
     }
 
     func moveOverflowToTomorrow() {
-        let overflow = plan.overflow
-        guard !overflow.isEmpty else { return }
-        write("Перенесено на завтра: \(overflow.count)") { try $0.move(overflow, to: Days.add(today, days: 1)) }
+        let p = plan
+        guard !p.overflow.isEmpty else { return }
+        let d = today
+        var why: [Int64: String] = [:]
+        for t in p.overflow { why[t.id] = "перенесено с \(Days.short(d)): " + (p.why[t.id] ?? "не поместилось") }
+        write("Перенесено на завтра: \(p.overflow.count)") { s in
+            try s.move(p.overflow, to: Days.add(d, days: 1), why: why)
+            try s.logPlan(p.overflow.map { "«\($0.title)» перенесено на завтра — \(p.why[$0.id] ?? "не поместилось")." }, date: d)
+        }
+    }
+
+    /// «Пересчитать день»: ежедневные действия целей по состоянию (полный или короткий вариант).
+    @discardableResult
+    func syncDay(announce: Bool = true) -> [String] {
+        guard let store else { return [] }
+        var changes: [String] = []
+        do {
+            changes = try store.syncGoalActions(date: today, current: data, recoveryEnabled: settings.recoveryEnabled)
+            reload()
+        } catch { show("Не удалось пересчитать план") }
+        if announce {
+            show(changes.isEmpty ? "План уже соответствует состоянию и целям" : "Изменений: \(changes.count) — причины в «Почему план такой»")
+        }
+        return changes
     }
 
     func acceptPlan() {
@@ -191,12 +216,13 @@ final class AppModel {
         var c = c
         c.morningDone = true
         write("Утренний опрос сохранён") { try $0.save(c) }
+        syncDay(announce: false)
         planFromMin = Clock.nowMin()
         Task { await generateRecommendations() }
     }
 
     func saveEvening(_ c: CheckIn, options: LifeStore.EveningOptions) {
-        write("Вечерний отчёт сохранён") { try $0.saveEvening(c, options: options, tasks: data.tasks) }
+        write("День сохранён. Хорошего отдыха.") { try $0.saveEvening(c, options: options, tasks: data.tasks, goals: data.goals) }
     }
 
     func addJournal(_ text: String, mood: Int? = nil, source: String = "TEXT") {
@@ -238,16 +264,105 @@ final class AppModel {
 
     // MARK: - Здоровье
 
+    /// Чтение Apple Health (сюда же попадают данные браслета через его приложение, например Mi Fitness).
+    /// Первый раз — за 14 дней (нужна норма пульса в покое), дальше — за 3 последних дня.
     func syncHealth() async {
         guard settings.healthKitEnabled else { return }
-        var days: [String] = []
-        for i in 0..<3 { days.append(Days.add(today, days: -i)) }
+        let from = Days.add(today, days: -14)
+        let hasRecent = data.health.contains { $0.source == HealthSource.healthKit && $0.date >= from }
+        let n = hasRecent ? 3 : 14
         var metrics: [HealthMetric] = []
-        for d in days { metrics += await HealthService.metrics(for: d) }
-        let manual = Set(data.health.filter { $0.source == "MANUAL" }.map { $0.date + $0.type })
-        let toSave = metrics.filter { !manual.contains($0.date + $0.type) }
+        var sources = Set<String>()
+        for i in 0..<n {
+            let r = await HealthService.metrics(for: Days.add(today, days: -i))
+            metrics += r.metrics
+            sources.formUnion(r.sources)
+        }
+        let manual = Set(data.health.filter { $0.source == HealthSource.manual }.map { $0.date + "|" + $0.type })
+        let kept = metrics.filter { manual.contains($0.date + "|" + $0.type) }.count
+        let current = Dictionary(data.health.map { ($0.date + "|" + $0.type, $0.value) }, uniquingKeysWith: { _, b in b })
+        let toSave = metrics.filter { !manual.contains($0.date + "|" + $0.type) }
+        let changed = toSave.filter { current[$0.date + "|" + $0.type] != $0.value }
         guard !toSave.isEmpty else { return }
-        write { s in for m in toSave { try s.save(m) } }
+        let note = sources.isEmpty ? "" : "источники: " + sources.sorted().joined(separator: ", ")
+        write { s in
+            try s.save(health: toSave)
+            if !changed.isEmpty {
+                try s.save(HealthSync(source: HealthSource.healthKit, days: n, values: changed.count, kept: kept, note: note))
+            }
+        }
+        if changed.contains(where: { $0.date == today }) { syncDay(announce: false) }
+    }
+
+    /// Импорт файла экспорта «Здоровья» или текста CSV. Ручные значения сохраняются.
+    func importHealth(_ rows: [String: HealthRow], source: String, note: String, label: String) {
+        guard let store else { return }
+        do {
+            let r = try store.importHealth(rows, source: source, note: note, current: data)
+            reload()
+            if r.values > 0 {
+                let ch = syncDay(announce: false)
+                show("\(label): \(r.values) значений" + (r.kept > 0 ? ", ручные сохранены" : "") + (ch.isEmpty ? "" : ". План поправлен"))
+            } else {
+                show("\(label): подходящих данных не найдено")
+            }
+        } catch { show("Не удалось сохранить импорт") }
+    }
+
+    func saveManualHealth(date: String, values: [HealthType: Double]) {
+        let list = values.map { HealthMetric(date: date, type: $0.key.rawValue, value: $0.value, source: HealthSource.manual) }
+        write("Сохранено вручную: \(Days.short(date))") { s in
+            try s.save(health: list)
+            try s.save(HealthSync(source: HealthSource.manual, days: 1, values: list.count))
+        }
+        if date == today { syncDay(announce: false) }
+    }
+
+    // MARK: - Цели и проверка
+
+    /// +1 к недельной цели, которая считается вручную.
+    func weekIncrement(_ g: Goal, _ w: WeeklyTarget, by v: Double = 1) {
+        var g = g
+        g.weekLog[Days.weekStart(today), default: [:]][String(w.id), default: 0] += v
+        write { try $0.save(g) }
+    }
+
+    func saveGoal(_ g: Goal) {
+        write("Цель сохранена") { try $0.save(g) }
+        syncDay(announce: false)
+    }
+
+    /// Добавляет пункты в очередь проверки (импорт памяти или направления).
+    func addToReview(_ batch: ReviewBatch) {
+        var r = data.review
+        let have = Set(r.items.map { $0.text.lowercased() } + data.goals.map { $0.title.lowercased() })
+        r.items += batch.items.filter { !have.contains($0.text.lowercased()) }
+        r.chess += batch.chess
+        write { try $0.save(r) }
+    }
+
+    func updateReview(_ r: ReviewBatch) { write { try $0.save(r) } }
+
+    func applyReview() -> (goals: Int, memories: Int) {
+        guard let store else { return (0, 0) }
+        let sel = data.review.items.filter { $0.accept && !$0.text.isEmpty }
+        do {
+            let a = try store.applyReview(sel)
+            reload()
+            if let label = a.recoveryLabel {
+                updateSettings { s in
+                    s.recoveryEnabled = true
+                    s.recoveryLabel = label
+                    if s.recoveryStart.isEmpty { s.recoveryStart = today }
+                }
+            }
+            syncDay(announce: false)
+            show("Сохранено: целей \(a.goals.count), записей в память \(a.memories.count)")
+            return (a.goals.count, a.memories.count)
+        } catch {
+            show("Не удалось сохранить")
+            return (0, 0)
+        }
     }
 
     // MARK: - ИИ и рекомендации

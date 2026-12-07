@@ -564,6 +564,9 @@ public final class AppleHealthScanner {
         return rows
     }
 
+    /// Суммарная длина объединения интервалов (секунды) — для сна из HealthKit.
+    public static func unionSeconds(_ iv: [(Double, Double)]) -> Double { union(iv) }
+
     /// Суммарная длина объединения интервалов (секунды).
     static func union(_ iv: [(Double, Double)]) -> Double {
         let s = iv.sorted { $0.0 < $1.0 }

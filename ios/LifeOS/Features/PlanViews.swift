@@ -40,14 +40,16 @@ struct PlanDayView: View {
 
     var body: some View {
         let plan = model.plan
+        let adj = model.dayAdjust
         ScrollView {
             VStack(alignment: .leading, spacing: Space.l) {
                 if let alert = model.safetyAlert { SafetyBanner(alert: alert) }
 
                 Card {
                     VStack(alignment: .leading, spacing: Space.s) {
-                        Text(plan.mode.title).font(Typo.headline).foregroundStyle(Palette.text)
-                        Text(plan.mode.hint).font(Typo.body).foregroundStyle(Palette.text2).fixedSize(horizontal: false, vertical: true)
+                        Text(adj.minimum ? "Посильный минимум" : plan.mode.title).font(Typo.headline).foregroundStyle(Palette.text)
+                        Text(adj.minimum ? "Сегодня важнее восстановиться: три главных дела и короткие версии привычек." : plan.mode.hint)
+                            .font(Typo.body).foregroundStyle(Palette.text2).fixedSize(horizontal: false, vertical: true)
                         HStack(spacing: Space.s) {
                             MetricTile(value: hours(plan.plannedMin), label: "запланировано", color: Palette.focus)
                             MetricTile(value: hours(plan.capacityMin), label: "ёмкость дня")
@@ -56,6 +58,8 @@ struct PlanDayView: View {
                             .font(Typo.caption).foregroundStyle(Palette.text2)
                     }
                 }
+
+                WhyPlanCard(adjust: adj)
 
                 if plan.blocks.isEmpty {
                     EmptyState(systemImage: "calendar.badge.plus", title: "План пуст",
@@ -71,7 +75,12 @@ struct PlanDayView: View {
                         VStack(alignment: .leading, spacing: Space.s) {
                             Text("Не помещается сегодня: \(plan.overflow.count)").font(Typo.headline).foregroundStyle(Palette.text)
                             ForEach(plan.overflow) { t in
-                                Text("• \(t.title) (\(t.estimateMin) мин)").font(Typo.body).foregroundStyle(Palette.text)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("• \(t.title) (\(t.estimateMin) мин)").font(Typo.body).foregroundStyle(Palette.text)
+                                    if let why = plan.why[t.id] {
+                                        Text(why).font(Typo.caption).foregroundStyle(Palette.text2).padding(.leading, Space.s)
+                                    }
+                                }
                             }
                             Button("Перенести на завтра") { model.moveOverflowToTomorrow() }
                                 .buttonStyle(SecondaryButtonStyle(color: Palette.now))
@@ -98,6 +107,49 @@ struct PlanDayView: View {
     }
 
     func hours(_ m: Int) -> String { m >= 60 ? "\(m / 60) ч \(m % 60) мин" : "\(m) мин" }
+}
+
+/// «Почему план такой»: причины поправки, изменения за день, ограничения из памяти и пересчёт.
+struct WhyPlanCard: View {
+    @Environment(AppModel.self) private var model
+    let adjust: DayAdjust
+
+    var body: some View {
+        let log = Array(model.data.planLog(model.today).suffix(6).reversed())
+        let constraints = model.data.memories.filter { $0.category == "CONSTRAINT" }
+        Card {
+            VStack(alignment: .leading, spacing: Space.s) {
+                Text("Почему план такой").font(Typo.headline).foregroundStyle(Palette.text).accessibilityAddTraits(.isHeader)
+                if adjust.reasons.isEmpty {
+                    Text("Состояние в норме — обычный режим.").font(Typo.body).foregroundStyle(Palette.text2)
+                }
+                ForEach(adjust.reasons, id: \.self) { r in
+                    Text("• " + r).font(Typo.body).foregroundStyle(Palette.text).fixedSize(horizontal: false, vertical: true)
+                }
+                if !log.isEmpty {
+                    Text("Изменения за день").font(Typo.caption.weight(.semibold)).foregroundStyle(Palette.text2).padding(.top, Space.xxs)
+                    ForEach(log) { e in
+                        Text("\(Self.time(e.at))  \(e.text)").font(Typo.caption).foregroundStyle(Palette.text).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                if !constraints.isEmpty {
+                    Text("Ваши ограничения").font(Typo.caption.weight(.semibold)).foregroundStyle(Palette.text2).padding(.top, Space.xxs)
+                    ForEach(constraints) { m in
+                        Text("• " + m.content).font(Typo.caption).foregroundStyle(Palette.text).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                Button { model.syncDay() } label: { Label("Пересчитать день по состоянию и целям", systemImage: "arrow.triangle.2.circlepath") }
+                    .buttonStyle(.secondary)
+                    .accessibilityIdentifier("syncDay")
+            }
+        }
+        .accessibilityIdentifier("whyPlan")
+    }
+
+    static func time(_ ms: Int64) -> String {
+        let d = Date(timeIntervalSince1970: TimeInterval(ms) / 1000)
+        return Days.hm(Days.nowMin(d))
+    }
 }
 
 struct TasksListView: View {

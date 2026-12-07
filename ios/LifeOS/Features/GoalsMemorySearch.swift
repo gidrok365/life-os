@@ -7,14 +7,32 @@ struct GoalsView: View {
     @Environment(AppModel.self) private var model
     @State private var editing: Goal?
     @State private var showArchived = false
+    @State private var showReview = false
+    @State private var showImport = false
 
     var body: some View {
         let goals = model.data.goals.filter { $0.archived == showArchived }
+        let pending = model.data.review.items.count
         ScrollView {
             VStack(alignment: .leading, spacing: Space.m) {
                 HStack(spacing: Space.xs) {
                     Chip(title: "Активные", selected: !showArchived) { showArchived = false }
                     Chip(title: "Архив", selected: showArchived) { showArchived = true }
+                }
+                if !showArchived {
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        if pending > 0 {
+                            Button { showReview = true } label: { Label("На проверке: \(pending)", systemImage: "checklist") }
+                                .buttonStyle(.primary).accessibilityIdentifier("openReview")
+                        }
+                        Button {
+                            model.addToReview(ReviewBatch(items: DayCycle.directionProposals()))
+                            showReview = true
+                        } label: { Label("Предложить по направлениям", systemImage: "sparkles") }
+                            .buttonStyle(.secondary).accessibilityIdentifier("proposeDirections")
+                        Button { showImport = true } label: { Label("Импорт из файла памяти", systemImage: "square.and.arrow.down") }
+                            .buttonStyle(.secondary).accessibilityIdentifier("importMemory")
+                    }
                 }
                 if goals.isEmpty {
                     EmptyState(systemImage: "flag", title: showArchived ? "Архив пуст" : "Целей пока нет",
@@ -22,23 +40,7 @@ struct GoalsView: View {
                                actionTitle: showArchived ? nil : "Поставить цель") { editing = Goal(title: "") }
                 }
                 ForEach(goals) { g in
-                    Button { editing = g } label: {
-                        Card {
-                            VStack(alignment: .leading, spacing: Space.xs) {
-                                HStack(alignment: .firstTextBaseline) {
-                                    Text(g.title).font(Typo.headline).foregroundStyle(Palette.text).multilineTextAlignment(.leading)
-                                    Spacer()
-                                    Text("\(g.progress)%").font(Typo.body.monospacedDigit().weight(.semibold)).foregroundStyle(Palette.now)
-                                }
-                                ProgressBar(value: Double(g.progress) / 100, color: Palette.now)
-                                let linked = model.data.tasks.filter { $0.goalId == g.id }
-                                Text([g.horizonTitle, g.targetDate.map { "до \(Days.short($0))" }, linked.isEmpty ? nil : "задач: \(linked.filter(\.done).count)/\(linked.count)"]
-                                    .compactMap { $0 }.joined(separator: ", "))
-                                    .font(Typo.caption).foregroundStyle(Palette.text2)
-                            }
-                        }
-                    }
-                    .buttonStyle(.plain)
+                    GoalCard(goal: g) { editing = g }
                 }
             }
             .padding(.horizontal, Space.screen)
@@ -48,6 +50,73 @@ struct GoalsView: View {
         .navigationTitle("Цели")
         .toolbar { ToolbarItem(placement: .primaryAction) { Button { editing = Goal(title: "") } label: { Image(systemName: "plus") }.accessibilityLabel("Новая цель") } }
         .sheet(item: $editing) { g in NavigationStack { GoalEditor(goal: g) } }
+        .sheet(isPresented: $showReview) { NavigationStack { ReviewView() } }
+        .sheet(isPresented: $showImport) { NavigationStack { MemoryImportView { showReview = true } } }
+    }
+}
+
+/// Карточка цели: показатель, недельные цели с прогрессом и ежедневные действия.
+struct GoalCard: View {
+    @Environment(AppModel.self) private var model
+    let goal: Goal
+    let open: () -> Void
+
+    var body: some View {
+        let g = goal
+        Card {
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Button(action: open) {
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(g.title).font(Typo.headline).foregroundStyle(Palette.text).multilineTextAlignment(.leading)
+                            Spacer()
+                            Text("\(g.progress)%").font(Typo.body.monospacedDigit().weight(.semibold)).foregroundStyle(Palette.now)
+                        }
+                        ProgressBar(value: Double(g.progress) / 100, color: Palette.now)
+                        let linked = model.data.tasks.filter { $0.goalId == g.id }
+                        Text([g.horizonTitle, g.targetDate.map { "до \(Days.short($0))" }, linked.isEmpty ? nil : "задач: \(linked.filter(\.done).count)/\(linked.count)"]
+                            .compactMap { $0 }.joined(separator: ", "))
+                            .font(Typo.caption).foregroundStyle(Palette.text2)
+                        if let m = g.metric {
+                            Text("\(m.name): \(Self.num(m.current)) из \(Self.num(m.target)) \(m.unit)")
+                                .font(Typo.caption.weight(.medium)).foregroundStyle(Palette.text)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                if !g.weekly.isEmpty {
+                    Text("На этой неделе").font(Typo.caption.weight(.semibold)).foregroundStyle(Palette.text2).padding(.top, Space.xxs)
+                    ForEach(g.weekly) { w in
+                        let v = DayCycle.weekProgress(g, w, date: model.today, data: model.data)
+                        HStack(spacing: Space.xs) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("\(w.title): \(Self.num(v)) / \(Self.num(w.target))").font(Typo.caption).foregroundStyle(Palette.text)
+                                ProgressBar(value: w.target > 0 ? min(1, v / w.target) : 0, color: v >= w.target ? Palette.rest : Palette.focus)
+                            }
+                            if w.auto == .manual {
+                                Button { model.weekIncrement(g, w) } label: { Image(systemName: "plus.circle") }
+                                    .accessibilityLabel("Отметить: \(w.title)")
+                                    .frame(minWidth: Space.touch, minHeight: Space.touch)
+                            } else {
+                                Text("авто").font(Typo.caption).foregroundStyle(Palette.text2)
+                            }
+                        }
+                    }
+                }
+                if !g.daily.isEmpty {
+                    Text("Каждый день").font(Typo.caption.weight(.semibold)).foregroundStyle(Palette.text2).padding(.top, Space.xxs)
+                    ForEach(g.daily) { a in
+                        Text("• \(a.title) — \(a.est) мин" + (a.min.isEmpty ? "" : "; минимум: \(a.min)") + (a.main ? " ★" : ""))
+                            .font(Typo.caption).foregroundStyle(Palette.text).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+        }
+    }
+
+    static func num(_ v: Double?) -> String {
+        guard let v else { return "—" }
+        return v == v.rounded() ? String(Int(v)) : String(format: "%.1f", v)
     }
 }
 
@@ -74,6 +143,49 @@ struct GoalEditor: View {
                 Slider(value: Binding(get: { Double(goal.progress) }, set: { goal.progress = Int($0) }), in: 0...100, step: 5)
                     .accessibilityValue("\(goal.progress) процентов")
             }.formRow()
+            Section("Измеримый показатель") {
+                Toggle("Есть показатель", isOn: Binding(get: { goal.metric != nil },
+                                                         set: { goal.metric = $0 ? (goal.metric ?? GoalMetric(name: "")) : nil }))
+                if goal.metric != nil {
+                    TextField("Что меряем (например, вес)", text: Binding(get: { goal.metric?.name ?? "" }, set: { goal.metric?.name = $0 }))
+                    TextField("Единица (кг, раз, ₽)", text: Binding(get: { goal.metric?.unit ?? "" }, set: { goal.metric?.unit = $0 }))
+                    numField("Сейчас", Binding(get: { goal.metric?.current }, set: { goal.metric?.current = $0 }))
+                    numField("Цель", Binding(get: { goal.metric?.target }, set: { goal.metric?.target = $0 }))
+                }
+            }.formRow()
+            Section {
+                ForEach($goal.weekly) { $w in
+                    VStack(alignment: .leading, spacing: Space.xxs) {
+                        TextField("Недельная цель", text: $w.title)
+                        HStack {
+                            Text("За неделю")
+                            TextField("3", value: $w.target, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                        }
+                        Picker("Считать", selection: $w.auto) {
+                            ForEach(WeeklyAuto.allCases, id: \.self) { Text($0.title).tag($0) }
+                        }
+                    }
+                }
+                .onDelete { goal.weekly.remove(atOffsets: $0) }
+                Button("Добавить недельную цель") { goal.weekly.append(WeeklyTarget(id: newLocalId(), title: "", target: 3)) }
+            } header: { Text("Недельные цели") } footer: { Text("«Вручную» — отмечаете плюсом или вечером. Остальное считается само.") }
+            .formRow()
+            Section {
+                ForEach($goal.daily) { $a in
+                    VStack(alignment: .leading, spacing: Space.xxs) {
+                        TextField("Действие каждый день", text: $a.title)
+                        Stepper("\(a.est) мин", value: $a.est, in: 5...240, step: 5)
+                        TextField("Минимум в тяжёлый день (например, 10 минут)", text: $a.min)
+                        Toggle("Главное действие", isOn: $a.main)
+                    }
+                }
+                .onDelete { goal.daily.remove(atOffsets: $0) }
+                Button("Добавить действие") { goal.daily.append(DailyAction(title: "")) }
+            } header: { Text("Ежедневные действия") } footer: { Text("Каждый день попадают в план. В режиме минимума — короткая версия.") }
+            .formRow()
+            Section {
+                Toggle("Личное (не отправлять ИИ)", isOn: $goal.sensitive)
+            }.formRow()
             Section {
                 Toggle("Срок", isOn: $hasTarget)
                 if hasTarget { DatePicker("Дата", selection: $target, displayedComponents: .date).environment(\.locale, Days.ru) }
@@ -94,7 +206,13 @@ struct GoalEditor: View {
                 Button("Сохранить") {
                     var g = goal
                     g.targetDate = hasTarget ? Days.string(target) : nil
-                    model.write("Цель сохранена") { try $0.save(g) }
+                    g.weekly = g.weekly.filter { !$0.title.trimmingCharacters(in: .whitespaces).isEmpty }
+                    g.daily = g.daily.filter { !$0.title.trimmingCharacters(in: .whitespaces).isEmpty }
+                    if let m = g.metric, m.name.trimmingCharacters(in: .whitespaces).isEmpty { g.metric = nil }
+                    if var m = g.metric, m.current != nil, m.updatedAt == nil || model.data.goals.first(where: { $0.id == g.id })?.metric?.current != m.current {
+                        m.updatedAt = nowMillis(); g.metric = m
+                    }
+                    model.saveGoal(g)
                     dismiss()
                 }
                 .disabled(goal.title.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -113,6 +231,13 @@ struct GoalEditor: View {
         .onAppear {
             hasTarget = goal.targetDate != nil
             target = goal.targetDate.flatMap(Days.parse) ?? Date()
+        }
+    }
+
+    func numField(_ title: String, _ value: Binding<Double?>) -> some View {
+        HStack {
+            Text(title)
+            TextField("—", value: value, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
         }
     }
 }

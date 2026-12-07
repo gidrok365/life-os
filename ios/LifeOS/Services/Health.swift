@@ -54,18 +54,32 @@ enum HealthService {
     }
 
     /// Сон прошедшей ночи: с 18:00 предыдущего дня до 12:00 этого дня, только фазы сна.
-    private static func sleepHours(day: Date) async -> Double? {
+    /// Если сон пишут несколько источников (iPhone, часы, браслет через Mi Fitness), они не складываются:
+    /// у каждого перекрытия объединяются, берётся источник с наибольшим временем.
+    private static func sleepHours(day: Date) async -> (hours: Double?, sources: Set<String>) {
         let cal = Days.calendar
         let start = cal.date(byAdding: .hour, value: -6, to: day)!
         let end = cal.date(byAdding: .hour, value: 12, to: day)!
         let pred = HKQuery.predicateForSamples(withStart: start, end: end)
         let d = HKSampleQueryDescriptor(predicates: [.categorySample(type: HKCategoryType(.sleepAnalysis), predicate: pred)],
                                         sortDescriptors: [SortDescriptor(\.startDate)])
-        guard let samples = try? await d.result(for: store) else { return nil }
+        guard let samples = try? await d.result(for: store) else { return (nil, []) }
         let asleep: Set<Int> = [HKCategoryValueSleepAnalysis.asleepCore.rawValue, HKCategoryValueSleepAnalysis.asleepDeep.rawValue,
                                 HKCategoryValueSleepAnalysis.asleepREM.rawValue, HKCategoryValueSleepAnalysis.asleepUnspecified.rawValue]
-        let secs = samples.filter { asleep.contains($0.value) }.reduce(0.0) { $0 + $1.endDate.timeIntervalSince($1.startDate) }
-        return secs > 0 ? secs / 3600 : nil
+        var bySource: [String: [(Double, Double)]] = [:]
+        for x in samples where asleep.contains(x.value) {
+            bySource[x.sourceRevision.source.name, default: []].append((x.startDate.timeIntervalSince1970, x.endDate.timeIntervalSince1970))
+        }
+        let secs = bySource.values.map { AppleHealthScanner.unionSeconds($0) }.max() ?? 0
+        return (secs > 0 ? secs / 3600 : nil, Set(bySource.keys))
+    }
+
+    /// Какие приложения и устройства записали шаги и пульс за день (для подписи источника).
+    private static func sourceNames(_ id: HKQuantityTypeIdentifier, from: Date, to: Date) async -> Set<String> {
+        let pred = HKQuery.predicateForSamples(withStart: from, end: to)
+        let d = HKSampleQueryDescriptor(predicates: [.quantitySample(type: HKQuantityType(id), predicate: pred)], sortDescriptors: [], limit: 200)
+        guard let s = try? await d.result(for: store) else { return [] }
+        return Set(s.map { $0.sourceRevision.source.name })
     }
 
     private static func workoutMinutes(from: Date, to: Date) async -> Double? {
@@ -75,9 +89,10 @@ enum HealthService {
         return w.reduce(0.0) { $0 + $1.duration } / 60
     }
 
-    /// Реальные показатели за день из Apple Health. Пустые значения не создаются.
-    static func metrics(for day: String) async -> [HealthMetric] {
-        guard isAvailable, let start = Days.parse(day) else { return [] }
+    /// Реальные показатели за день из Apple Health и названия источников. Пустые значения не создаются.
+    /// Шаги считает сама Apple Health (HKStatistics): записи iPhone и браслета за одно время не задваиваются.
+    static func metrics(for day: String) async -> (metrics: [HealthMetric], sources: Set<String>) {
+        guard isAvailable, let start = Days.parse(day) else { return ([], []) }
         let dayStart = Days.calendar.startOfDay(for: start)
         let end = min(Days.calendar.date(byAdding: .day, value: 1, to: dayStart)!, Date())
         let bpm = HKUnit.count().unitDivided(by: .minute())
@@ -86,7 +101,11 @@ enum HealthService {
             if let v, v > 0 { out.append(HealthMetric(date: day, type: t.rawValue, value: (v * 10).rounded() / 10, source: "HEALTHKIT")) }
         }
         add(.steps, await sum(.stepCount, unit: .count(), from: dayStart, to: end))
-        add(.sleepHours, await sleepHours(day: dayStart))
+        let sleep = await sleepHours(day: dayStart)
+        add(.sleepHours, sleep.hours)
+        var sources = sleep.sources
+        sources.formUnion(await sourceNames(.stepCount, from: dayStart, to: end))
+        sources.formUnion(await sourceNames(.heartRate, from: dayStart, to: end))
         add(.hrAvg, await average(.heartRate, unit: bpm, from: dayStart, to: end))
         add(.hrRest, await average(.restingHeartRate, unit: bpm, from: dayStart, to: end))
         add(.hrv, await average(.heartRateVariabilitySDNN, unit: .secondUnit(with: .milli), from: dayStart, to: end))
@@ -97,6 +116,6 @@ enum HealthService {
         if let basal = await sum(.basalEnergyBurned, unit: .kilocalorie(), from: dayStart, to: end) {
             add(.totalKcal, basal + (active ?? 0))
         }
-        return out
+        return (out, sources)
     }
 }

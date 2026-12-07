@@ -95,6 +95,11 @@ struct TodayView: View {
                         Text(model.mode.hint).font(Typo.body).foregroundStyle(Palette.text2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
+                    if model.dayAdjust.minimum, let r = model.dayAdjust.reasons.first {
+                        Text("Посильный минимум: " + r).font(Typo.caption).foregroundStyle(Palette.now)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("minimumReason")
+                    }
                     if let next = nextBlock {
                         Label { Text("Дальше: \(next.title) в \(Days.hm(next.start))") } icon: {
                             Image(systemName: "arrow.turn.down.right")

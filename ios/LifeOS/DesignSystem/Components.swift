@@ -454,6 +454,9 @@ struct TaskRow: View {
                                 .multilineTextAlignment(.leading)
                         }
                         Text(meta).font(Typo.caption).foregroundStyle(Palette.text2).multilineTextAlignment(.leading)
+                        if !task.done && !task.why.isEmpty {
+                            Text(task.why).font(Typo.caption).italic().foregroundStyle(Palette.text2).multilineTextAlignment(.leading)
+                        }
                     }
                     Spacer(minLength: 0)
                     if onOpen != nil {
