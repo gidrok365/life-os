@@ -56,6 +56,15 @@ const CSV = `"Numer rachunku/karty";"Data transakcji";"Data rozliczenia";"Rodzaj
   F = (await call('/finance')).j; assert.strictEqual(F.overrides[id].category, 'Жильё'); assert.strictEqual(F.ops.find(o => o.id === id).desc.includes('Najem'), true); assert.strictEqual(F.rules[0].category, 'Жильё');
   assert.strictEqual((await call('/accounts/' + encodeURIComponent(accs[0].id), { method: 'PATCH', body: JSON.stringify({ kind: 'business' }) })).s, 200);
   assert.strictEqual((await call('/planned', { method: 'PUT', body: JSON.stringify({ items: [{ id: 1, title: 'Оплата заказа', amount: 24000, currency: 'UAH', date: '2026-12-16', status: 'expected' }] }) })).s, 200);
+  // счёт ФОП — бизнес по умолчанию; ваш выбор сохраняется при перезагрузке
+  S._db().accounts['mono:F'] = { id: 'mono:F', src: 'monobank', type: 'fop', name: 'monobank fop', currency: 'UAH', balance: 1, kind: 'personal' };
+  S.load && (await new Promise(ok => setTimeout(ok, 300)));
+  { const fs2 = require('fs'); const st = JSON.parse(fs2.readFileSync(path.join(DATA, 'store.json'), 'utf8')); st.accounts['mono:F'] = S._db().accounts['mono:F']; fs2.writeFileSync(path.join(DATA, 'store.json'), JSON.stringify(st)); S.load(); }
+  assert.strictEqual(S._db().accounts['mono:F'].kind, 'business', 'ФОП → бизнес');
+  await call('/accounts/mono%3AF', { method: 'PATCH', body: JSON.stringify({ kind: 'personal' }) }); await new Promise(ok => setTimeout(ok, 300)); S.load();
+  assert.strictEqual(S._db().accounts['mono:F'].kind, 'personal', 'выбор пользователя важнее');
+  assert.strictEqual((await call('/settings', { method: 'PATCH', body: JSON.stringify({ fop: { taxRate: 0.05, group: '3' } }) })).j.settings.fop.taxRate, 0.05);
+  assert.strictEqual((await call('/settings', { method: 'PATCH', body: JSON.stringify({ fop: { taxRate: 2 } }) })).s, 400);
   // ключи: без проверки не сохраняются; на диске — только шифротекст
   const bad = await call('/secrets/binance', { method: 'PUT', body: JSON.stringify({ apiKey: '' }) }); assert.strictEqual(bad.s, 400);
   S.writeSecrets({ binance: { apiKey: 'AKEY-public-123456', apiSecret: 'SUPERSECRET-987654' } });

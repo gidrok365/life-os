@@ -19,7 +19,13 @@ const DAY = 864e5;
 const STORE_F = path.join(DATA, 'store.json'), SECRET_F = path.join(DATA, 'secrets.enc');
 const EMPTY = () => ({ accounts: {}, ops: {}, overrides: {}, rules: [], planned: [], status: {}, invest: {}, rates: null, settings: { base: 'PLN', sections: { binance: { spot: true, funding: false, earn: false } } } });
 let db = EMPTY();
-function load() { try { db = Object.assign(EMPTY(), JSON.parse(fs.readFileSync(STORE_F, 'utf8'))); } catch (e) { if (e.code !== 'ENOENT') console.error('store read failed'); } }
+// счёт ФОП в monobank — деньги бизнеса, пока вы сами не выбрали иначе
+const autoKind = a => a.kindSet ? a.kind : a.type === 'fop' ? 'business' : (a.kind || 'personal');
+function load() {
+  try { db = Object.assign(EMPTY(), JSON.parse(fs.readFileSync(STORE_F, 'utf8'))); } catch (e) { if (e.code !== 'ENOENT') console.error('store read failed'); }
+  Object.values(db.accounts).forEach(a => { a.kind = autoKind(a); });
+  db.settings.fop = Object.assign({ taxRate: null, group: null }, db.settings.fop);
+}
 let saveT = null;
 function save() { clearTimeout(saveT); saveT = setTimeout(saveNow, 200); }
 function saveNow() { const tmp = STORE_F + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(db)); fs.renameSync(tmp, STORE_F); }
@@ -81,7 +87,7 @@ async function syncMono(opt = {}) {
     setStatus('monobank', { running: true, error: null, progress: 'счета' });
     try {
       const info = await monoCall(S.token, '/personal/client-info'), accs = monoAccounts(info);
-      Object.values(accs).forEach(a => { db.accounts[a.id] = Object.assign({ kind: 'personal' }, db.accounts[a.id], a, { kind: (db.accounts[a.id] || {}).kind || 'personal' }); });
+      Object.values(accs).forEach(a => { const old = db.accounts[a.id] || {}; db.accounts[a.id] = Object.assign({ kind: 'personal' }, old, a, { kind: autoKind(Object.assign({}, old, a)) }); });
       save();
       const st = db.status.monobank || {}, cursor = Object.assign({}, st.cursor), now = Math.floor(Date.now() / 1000), days = opt.days || 90;
       let added = 0, dup = 0, n = 0; const list = Object.values(accs);
@@ -293,11 +299,13 @@ async function route(req, res, u) {
   }
   if ((m = /^\/accounts\/([^/]+)$/.exec(p)) && M === 'PATCH') {
     const id = decodeURIComponent(m[1]); if (!db.accounts[id]) return send(res, 404, { error: 'нет счёта' });
-    const b = await readBody(req, 1e4); ['kind', 'label', 'hidden'].forEach(k => { if (k in b) db.accounts[id][k] = b[k]; }); if (b.balance !== undefined && db.accounts[id].src === 'millennium') Object.assign(db.accounts[id], { balance: b.balance, balanceDate: new Date().toISOString().slice(0, 10), balanceManual: true });
+    const b = await readBody(req, 1e4); ['kind', 'label', 'hidden'].forEach(k => { if (k in b) db.accounts[id][k] = b[k]; }); if ('kind' in b) db.accounts[id].kindSet = true; if (b.balance !== undefined && db.accounts[id].src === 'millennium') Object.assign(db.accounts[id], { balance: b.balance, balanceDate: new Date().toISOString().slice(0, 10), balanceManual: true });
     save(); return send(res, 200, { ok: true });
   }
   if (p === '/planned' && M === 'PUT') { const b = await readBody(req, 2e5); if (!Array.isArray(b.items)) return send(res, 400, { error: 'items' }); db.planned = b.items.slice(0, 500); save(); return send(res, 200, { ok: true }); }
-  if (p === '/settings' && M === 'PATCH') { const b = await readBody(req, 1e4); if (b.base && /^[A-Z]{3}$/.test(b.base)) db.settings.base = b.base; if (b.binance) Object.assign(db.settings.sections.binance, { earn: !!b.binance.earn, funding: !!b.binance.funding }); save(); return send(res, 200, { ok: true, settings: db.settings }); }
+  if (p === '/settings' && M === 'PATCH') { const b = await readBody(req, 1e4); if (b.base && /^[A-Z]{3}$/.test(b.base)) db.settings.base = b.base; if (b.binance) Object.assign(db.settings.sections.binance, { earn: !!b.binance.earn, funding: !!b.binance.funding });
+    if (b.fop) { const r = b.fop.taxRate == null || b.fop.taxRate === '' ? null : Number(b.fop.taxRate); if (r != null && !(r >= 0 && r <= 0.5)) return send(res, 400, { error: 'ставка налога — от 0 до 50%' }); db.settings.fop = { taxRate: r, group: b.fop.group == null ? null : String(b.fop.group).slice(0, 20) }; }
+    save(); return send(res, 200, { ok: true, settings: db.settings }); }
   if (p === '/export' && M === 'GET') { const { status, ...rest } = db; return send(res, 200, Object.assign({ exportedAt: new Date().toISOString(), note: 'ключи доступа не экспортируются' }, rest)); }
   return send(res, 404, { error: 'нет такого метода' });
 }

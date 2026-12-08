@@ -56,6 +56,13 @@ const tick = () => new Promise(r => setTimeout(r, 30));
   assert(text().includes('Доступно сейчас') && text().includes('Деньги бизнеса') && text().includes('Осторожный') && text().includes('Ожидаемые, не подтверждены'));
   assert(text().includes('Перевод между своими?'), 'confirm block'); assert(d.querySelector('[data-chart="cash"]'), 'chart');
   assert(!/Синхронизировано/.test(text()));
+  // аналитика: личное без ФОП, ФОП отдельно, налог — только по указанной ставке
+  click('[data-a="finTab"][data-k="analytics"]'); assert(text().includes('Личные счета') && text().includes('КАТЕГОРИИ РАСХОДОВ') && !text().includes('Klient GIDROK'), 'personal analytics');
+  click('[data-a="faScope"][data-k="fop"]'); assert(text().includes('Поступления на счета ФОП') && text().includes('Klient GIDROK') && text().includes('это оборот, не прибыль'), 'fop analytics');
+  assert(text().includes('Укажите ставку единого налога'), 'без ставки — без оценки');
+  d.getElementById('fop_rate').value = '5'; click('[data-a="fopTax"]');
+  assert(text().includes('Оценка налога: 5% от поступлений'), 'tax estimate'); await tick(); assert(calls.some(c => c[1] === 'PATCH' && c[0].endsWith('/settings') && JSON.parse(c[2]).fop.taxRate === 0.05));
+  click('[data-a="faScope"][data-k="all"]'); assert(text().includes('Личное и ФОП вместе'));
   // инвестиции отдельно, средняя цена Binance не выдумывается
   click('[data-a="finTab"][data-k="invest"]');
   assert(text().includes('Стоимость портфеля') && text().includes('AAPL.US') && text().includes('средняя цена неизвестна') && text().includes('Реализованный результат, USD'));
