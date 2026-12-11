@@ -231,12 +231,12 @@ struct PendingSheet: Identifiable {
 
 struct TabBar: View {
     @Environment(AppModel.self) private var model
-    @ScaledMetric(relativeTo: .body) private var micSize: CGFloat = 60
+    @ScaledMetric(relativeTo: .body) private var micSize: CGFloat = 50
 
     var body: some View {
         HStack(alignment: .center, spacing: 0) {
-            item(.today, "Сегодня", "circle.circle")
-            item(.plan, "План", "calendar.day.timeline.left")
+            item(.today, "Сегодня", "sun.max.fill")
+            item(.plan, "План", "calendar")
             Button { model.showVoice = true } label: {
                 Image(systemName: "mic.fill")
                     .font(.title2.weight(.semibold))
@@ -254,11 +254,15 @@ struct TabBar: View {
             item(.more, "Ещё", "square.grid.2x2")
         }
         .padding(.horizontal, Space.xs)
-        .padding(.top, Space.xs)
+        .padding(.vertical, 6)
         // Как у системной панели вкладок: размер ограничен, иначе на SE подписи обрезаются.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
-        .background(Palette.surface.ignoresSafeArea(edges: .bottom))
-        .overlay(alignment: .top) { Rectangle().fill(Palette.hairline).frame(height: 1) }
+        .background(.regularMaterial, in: Capsule())
+        .overlay(Capsule().strokeBorder(Palette.hairline.opacity(0.5), lineWidth: 0.6))
+        .shadow(color: .black.opacity(0.07), radius: 14, y: 4)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 4)
+        .sensoryFeedback(.selection, trigger: model.tab)
     }
 
     func item(_ tab: Tab, _ title: String, _ icon: String) -> some View {

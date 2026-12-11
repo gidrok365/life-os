@@ -31,6 +31,7 @@ final class AppModel {
     var planFromMin = Clock.nowMin()
 
     var tab: Tab = .today
+    var courseSection = "course"
     var toast: String?
     var pending: PendingAction?
     var showVoice = false
@@ -215,7 +216,7 @@ final class AppModel {
     func saveMorning(_ c: CheckIn) {
         var c = c
         c.morningDone = true
-        write("Утренний опрос сохранён") { try $0.save(c) }
+        write("Состояние сохранено") { try $0.save(c) }
         syncDay(announce: false)
         planFromMin = Clock.nowMin()
         Task { await generateRecommendations() }

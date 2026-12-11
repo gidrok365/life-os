@@ -7,7 +7,7 @@ struct TodayView: View {
     @State private var showMorning = false
     @State private var showEvening = false
     @State private var editing: TaskItem?
-    @ScaledMetric(relativeTo: .body) private var dialBase: CGFloat = 232
+    @State private var showDial = false
 
     var greeting: String {
         let g = Days.greeting(model.nowMin)
@@ -26,13 +26,22 @@ struct TodayView: View {
                 // Медицинская помощь важнее продуктивности: баннер поверх всего планирования.
                 if let alert = model.safetyAlert { SafetyBanner(alert: alert) }
 
-                hero
+                LifeWheel(editing: $editing)
+                QuickEnergy(showMorning: $showMorning)
 
-                nextAction
-
-                sleepCard
-
+                if model.nextStep == .evening || model.nextStep == .done { nextAction }
                 topTasksSection
+                HStack(spacing: Space.s) {
+                    Button { model.courseSection = "finance"; model.tab = .course } label: {
+                        Label("Финансы", systemImage: "wallet.pass.fill")
+                    }.buttonStyle(.secondary)
+                    Button { showEvening = true } label: {
+                        Label("Итоги", systemImage: "moon.stars.fill")
+                    }.buttonStyle(.secondary)
+                }
+                sleepCard
+                DisclosureGroup("Ритм дня", isExpanded: $showDial) { hero }
+                    .font(Typo.headline)
 
                 recommendationsSection
 
@@ -88,7 +97,7 @@ struct TodayView: View {
         Card(level: .hero, padding: Space.l) {
             VStack(alignment: .center, spacing: Space.m) {
                 DayDial(readiness: model.readiness, mode: model.mode, blocks: model.plan.blocks, nowMin: model.nowMin,
-                        size: min(dialBase, 300))
+                        size: 232)
                     .frame(maxWidth: .infinity)
                 VStack(alignment: .leading, spacing: Space.xxs) {
                     Text(model.readiness == nil ? LocalEngine.readinessLabel(nil) : model.mode.title)
@@ -159,7 +168,7 @@ struct TodayView: View {
             }
         case .done:
             Card(level: .row, tint: Palette.restSoft) {
-                Label("День закрыт. Завтра начните с утреннего опроса.", systemImage: "checkmark.seal")
+                Label("День закрыт. Хорошего отдыха!", systemImage: "checkmark.seal")
                     .font(Typo.body).foregroundStyle(Palette.text)
             }
         }

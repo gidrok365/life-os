@@ -19,14 +19,14 @@ extension Color {
 
 /// Цвет несёт смысл: мята — фокус и готовность, барвинок — отдых, янтарь — «сейчас» и закреплённое время.
 enum Palette {
-    static let background = Color(light: 0xEEF1F5, dark: 0x0A0E17)
-    static let surface = Color(light: 0xFFFFFF, dark: 0x141A26)
+    static let background = Color(light: 0xF5F6F9, dark: 0x0C0D12)
+    static let surface = Color(light: 0xFFFFFF, dark: 0x191B23)
     static let surface2 = Color(light: 0xE4E8EF, dark: 0x1C2333)
     static let hairline = Color(light: 0xD5DBE5, dark: 0x262F42)
     static let text = Color(light: 0x10151F, dark: 0xF5F7FA)
     static let text2 = Color(light: 0x4A5466, dark: 0xA3ACBD)
-    static let focus = Color(light: 0x127A50, dark: 0x79E5AE)
-    static let focusSoft = Color(light: 0xD6F2E4, dark: 0x173A2C)
+    static let focus = Color(light: 0x176E64, dark: 0x79DFCB)
+    static let focusSoft = Color(light: 0xDBF4EA, dark: 0x173A2C)
     static let rest = Color(light: 0x4453C9, dark: 0x8B9CF8)
     static let restSoft = Color(light: 0xE1E5FB, dark: 0x232B4D)
     static let now = Color(light: 0x9A5B00, dark: 0xF4B860)

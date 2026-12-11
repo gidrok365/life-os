@@ -2,7 +2,7 @@ import SwiftUI
 import LifeOSCore
 
 struct PlanScreen: View {
-    enum Segment: String, CaseIterable { case plan = "План дня", tasks = "Задачи" }
+    enum Segment: String, CaseIterable { case plan = "План дня", tasks = "Задачи", month = "Календарь" }
     @Environment(AppModel.self) private var model
     @State private var segment: Segment = .plan
     @State private var editing: TaskItem?
@@ -19,15 +19,18 @@ struct PlanScreen: View {
             switch segment {
             case .plan: PlanDayView(editing: $editing)
             case .tasks: TasksListView(editing: $editing)
+            case .month: MonthAgenda(editing: $editing)
             }
         }
         .screenBackground()
-        .navigationTitle(segment == .plan ? "План" : "Задачи")
+        .navigationTitle(segment == .plan ? "План" : segment.rawValue)
         .toolbar {
+            if segment != .month {
             ToolbarItem(placement: .primaryAction) {
                 Button { editing = TaskItem(title: "", date: model.today) } label: { Image(systemName: "plus") }
                     .accessibilityLabel("Новая задача")
                     .accessibilityIdentifier("addTask")
+            }
             }
         }
         .sheet(item: $editing) { t in NavigationStack { TaskEditor(task: t) } }
@@ -229,6 +232,7 @@ struct TasksListView: View {
 struct TaskEditor: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("wheel.custom") private var custom = ""
     @State var task: TaskItem
     @State private var hasDate = true
     @State private var date = Date()
@@ -246,6 +250,29 @@ struct TaskEditor: View {
                     .font(Typo.headline)
                     .accessibilityIdentifier("taskTitle")
                 TextField("Заметка", text: $task.notes, axis: .vertical).lineLimit(1...4)
+                Picker("Сфера", selection: $task.lifeArea) {
+                    Text("Авто").tag(nil as Int?)
+                    ForEach(LifeArea.allCases) { a in
+                        Text(a == .home && !custom.isEmpty ? custom : a.title).tag(Optional(a.id))
+                    }
+                }
+                if isNew && task.title.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack {
+                            ForEach(LifeArea.allCases) { a in
+                                Button {
+                                    task.lifeArea = a.id
+                                    task.title = a == .home && !custom.isEmpty ? custom : a.sample
+                                    task.estimateMin = a.minutes
+                                } label: {
+                                    Label(a == .home && !custom.isEmpty ? custom : a.sample, systemImage: a.symbol)
+                                        .font(.footnote.weight(.medium))
+                                        .padding(10).background(a.tint.opacity(0.13), in: Capsule())
+                                }.buttonStyle(.plain)
+                            }
+                        }
+                    }
+                }
             }
             .formRow()
 

@@ -366,7 +366,7 @@ struct DayDial: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
-        .accessibilityIdentifier("dayDial")
+        .accessibilityIdentifier("rhythmDial")
     }
 
     var accessibilityText: String {

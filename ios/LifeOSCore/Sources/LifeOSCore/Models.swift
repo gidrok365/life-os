@@ -118,6 +118,8 @@ public struct CheckIn: DictCodable, Equatable, Hashable {
 }
 
 public struct TaskItem: DictCodable, Equatable, Hashable, Identifiable {
+    /// Stable index of the selected wheel sector. Older tasks use automatic classification.
+    public var lifeArea: Int? = nil
     public var id: Int64 = 0
     public var title: String
     public var notes: String = ""
@@ -159,12 +161,13 @@ public struct TaskItem: DictCodable, Equatable, Hashable, Identifiable {
                   startMin: o.intOrNil("startMin"), fixed: o.bool("fixed"), done: o.bool("done"),
                   goalId: o.int64OrNil("goalId"), createdAt: o.int64("createdAt"), completedAt: o.int64OrNil("completedAt"),
                   action: o.strOrNil("action"), actionMin: o.bool("actionMin"), why: o.str("why"))
+        lifeArea = o.intOrNil("lifeArea")
     }
 
     public var dict: JSONDict {
         ["id": id, "title": title, "notes": notes, "date": orNull(date), "priority": priority, "estimateMin": estimateMin,
          "energy": energy, "startMin": orNull(startMin), "fixed": fixed, "done": done, "goalId": orNull(goalId),
-         "createdAt": createdAt, "completedAt": orNull(completedAt), "action": orNull(action), "actionMin": actionMin, "why": why]
+         "createdAt": createdAt, "completedAt": orNull(completedAt), "action": orNull(action), "actionMin": actionMin, "why": why, "lifeArea": orNull(lifeArea)]
     }
 }
 

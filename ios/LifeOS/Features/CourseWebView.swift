@@ -13,12 +13,12 @@ enum CourseWeb {
 
 struct CourseScreen: View {
     @Environment(AppModel.self) private var model
-    @State private var section = "course"
     @State private var state = WebState()
 
     var body: some View {
+        @Bindable var model = model
         VStack(spacing: 0) {
-            Picker("Раздел", selection: $section) {
+            Picker("Раздел", selection: $model.courseSection) {
                 ForEach(CourseWeb.sections, id: \.id) { Text($0.title).tag($0.id) }
             }
             .pickerStyle(.segmented)
@@ -27,7 +27,7 @@ struct CourseScreen: View {
             .accessibilityIdentifier("courseSection")
 
             ZStack {
-                CourseWebShell(section: $section, health: healthPayload(), state: state)
+                CourseWebShell(section: $model.courseSection, health: healthPayload(), state: state)
                 if let err = state.error {
                     VStack(spacing: Space.m) {
                         Image(systemName: "wifi.exclamationmark").font(.largeTitle).foregroundStyle(Palette.text2)
@@ -186,7 +186,7 @@ struct CourseWebShell: UIViewRepresentable {
         // Внутри — только свой сервер. Остальные ссылки (api.monobank.ua и т. п.) открываются в Safari.
         func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
             guard let url = navigationAction.request.url else { return .cancel }
-            if url.host == CourseWeb.url.host || url.scheme == "about" || url.scheme == "blob" || url.scheme == "data" { return .allow }
+            if (url.host == CourseWeb.url.host && url.scheme == "https" && url.port == CourseWeb.url.port) || url.absoluteString == "about:blank" { return .allow }
             if url.scheme == "https" || url.scheme == "http" || url.scheme == "mailto" || url.scheme == "tel" {
                 _ = await UIApplication.shared.open(url)
             }
