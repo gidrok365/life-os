@@ -1,0 +1,22 @@
+name: iOS
+
+on:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-tests:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: LifeOSCore unit tests
+        run: swift test --package-path ios/LifeOSCore 2>&1 | tee core-tests.log
+        shell: bash -o pipefail {0}
