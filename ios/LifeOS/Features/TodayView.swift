@@ -3,6 +3,7 @@ import LifeOSCore
 
 struct TodayView: View {
     @Environment(AppModel.self) private var model
+    @Environment(SleepModel.self) private var sleep
     @State private var showMorning = false
     @State private var showEvening = false
     @State private var editing: TaskItem?
@@ -28,6 +29,8 @@ struct TodayView: View {
                 hero
 
                 nextAction
+
+                sleepCard
 
                 topTasksSection
 
@@ -163,6 +166,43 @@ struct TodayView: View {
     }
 
     // MARK: Главное
+
+    /// Прошлая ночь из раздела «Сон» — кольцо и отбой/подъём; ведёт в раздел.
+    var sleepCard: some View {
+        let night = sleep.nights.first.flatMap { $0.id == sleep.todayId ? $0 : nil }
+        return NavigationLink { SleepView() } label: {
+            Card {
+                HStack(spacing: Space.m) {
+                    if let n = night {
+                        let secs = n.inBedOnly ? n.timeInBed : n.asleep
+                        NightRing(progress: secs / SleepView.goal, tint: n.inBedOnly ? Palette.rest : Palette.focus, lineWidth: 7) {
+                            Image(systemName: "moon.fill").font(.footnote).foregroundStyle(Palette.rest)
+                        }
+                        .frame(width: 48, height: 48)
+                        .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: Space.xxs) {
+                            Text(SleepFormat.duration(secs)).font(Typo.metric).foregroundStyle(Palette.text)
+                            Text("\(n.inBedOnly ? "в постели" : "сон") · \(SleepFormat.time(n.bedtime)) – \(SleepFormat.time(n.wake))")
+                                .font(Typo.caption).foregroundStyle(Palette.text2)
+                        }
+                    } else {
+                        Image(systemName: "moon.stars").font(.title3).foregroundStyle(Palette.rest).accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: Space.xxs) {
+                            Text("Сон").font(Typo.headline).foregroundStyle(Palette.text)
+                            Text("Прошлой ночи нет — подключите Apple Health или введите вручную")
+                                .font(Typo.caption).foregroundStyle(Palette.text2)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    Spacer(minLength: Space.xs)
+                    Image(systemName: "chevron.right").foregroundStyle(Palette.text2).accessibilityHidden(true)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("sleepCard")
+        .task { await sleep.reload(healthEnabled: model.settings.healthKitEnabled) }
+    }
 
     var topTasksSection: some View {
         VStack(alignment: .leading, spacing: Space.s) {
