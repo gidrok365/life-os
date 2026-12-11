@@ -18,5 +18,98 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: LifeOSCore unit tests
-        run: swift test --package-path ios/LifeOSCore 2>&1 | tee core-tests.log
         shell: bash -o pipefail {0}
+        run: swift test --package-path ios/LifeOSCore 2>&1 | tee core-tests.log
+
+  ipa:
+    needs: core-tests
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen --spec ios/project.yml
+      - name: Build (Release, device, unsigned)
+        shell: bash -o pipefail {0}
+        run: |
+          xcodebuild build \
+            -project ios/LifeOS.xcodeproj -scheme LifeOS \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build-ios \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            | tee build.log | grep -E "error:|warning: .*LifeOS|BUILD (SUCCEEDED|FAILED)" || true
+          test -d "build-ios/Build/Products/Release-iphoneos/LIFEOS.app"
+      - name: Ad-hoc sign with entitlements (so SideStore keeps HealthKit)
+        run: |
+          APP="build-ios/Build/Products/Release-iphoneos/LIFEOS.app"
+          codesign --force --sign - --entitlements ios/LifeOS/LifeOS.entitlements --timestamp=none "$APP"
+          codesign -d --entitlements - --xml "$APP" > entitlements.xml
+          cat entitlements.xml
+          grep -q "com.apple.developer.healthkit" entitlements.xml
+      - name: Package .ipa
+        run: |
+          mkdir -p dist/Payload
+          cp -R "build-ios/Build/Products/Release-iphoneos/LIFEOS.app" dist/Payload/
+          cd dist && zip -qry LIFE-OS-ios.ipa Payload && ls -la LIFE-OS-ios.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LIFE-OS-ios-ipa
+          path: dist/LIFE-OS-ios.ipa
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: build.log
+
+  ui-tests:
+    needs: core-tests
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ["iPhone 16", "iPhone SE (3rd generation)"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen --spec ios/project.yml
+      - name: Pick simulator
+        id: sim
+        run: |
+          xcrun simctl list devices available
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          ids=[x['udid'] for rt,xs in sorted(d.items(), reverse=True) if 'iOS' in rt for x in xs if x['name']=='${{ matrix.device }}']
+          print(ids[0] if ids else '')")
+          test -n "$ID"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+      - name: UI tests + screenshots
+        shell: bash -o pipefail {0}
+        run: |
+          xcodebuild test \
+            -project ios/LifeOS.xcodeproj -scheme LifeOS \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath build-ios -resultBundlePath ui.xcresult \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" \
+            | tee uitest.log | grep -E "error:|Test Case .*(passed|failed)|TEST (SUCCEEDED|FAILED)|\*\* " || true
+          grep -q "TEST SUCCEEDED" uitest.log
+      - name: Export screenshots
+        if: always()
+        run: |
+          mkdir -p shots
+          xcrun xcresulttool export attachments --path ui.xcresult --output-path shots || true
+          ls shots | head -50
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-${{ matrix.device }}
+          path: |
+            shots
+            uitest.log
+          retention-days: 14

@@ -11,3 +11,6 @@ build/
 *.keystore
 *.b64
 signing-info*.txt
+ios/*.xcodeproj/
+ios/LifeOS/Info.plist
+build-ios/
