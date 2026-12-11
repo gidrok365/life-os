@@ -6,6 +6,7 @@ import LifeOSCore
 struct LifeOSApp: App {
     @State private var model = AppModel()
     @State private var lock = LockManager()
+    @State private var sleep = SleepModel.live()
     @Environment(\.scenePhase) private var phase
 
     private var colorScheme: ColorScheme? {
@@ -21,6 +22,7 @@ struct LifeOSApp: App {
             RootView()
                 .environment(model)
                 .environment(lock)
+                .environment(sleep)
                 .preferredColorScheme(colorScheme)
                 .tint(Palette.focus)
                 .onAppear {

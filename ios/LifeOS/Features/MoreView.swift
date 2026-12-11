@@ -19,6 +19,7 @@ struct MoreView: View {
                         model.data.review.items.isEmpty ? "Из ChatGPT, Claude или заметок — с проверкой" : "На проверке: \(model.data.review.items.count)") { ImportHub() },
                 ])
                 group("Забота", [
+                    row("Сон", "moon.stars", Palette.rest, sleepSubtitle) { SleepView() },
                     row("Восстановление", "leaf", Palette.rest, model.settings.recoveryEnabled ? "Включено" : "Выключено") { RecoveryView() },
                     row("Здоровье", "heart", Palette.danger, model.settings.healthKitEnabled ? "Apple Health, Mi Band, ручной ввод" : "Ручной ввод, импорт, Mi Band") { HealthView() },
                 ])
@@ -34,6 +35,13 @@ struct MoreView: View {
         }
         .screenBackground()
         .navigationTitle("Ещё")
+    }
+
+    @Environment(SleepModel.self) private var sleep
+
+    private var sleepSubtitle: String {
+        guard let n = sleep.nights.first else { return "Ночи, фазы, тренды" }
+        return "Последняя ночь: " + (n.inBedOnly ? "в постели \(SleepFormat.duration(n.timeInBed))" : SleepFormat.duration(n.asleep))
     }
 
     struct Row: Identifiable {

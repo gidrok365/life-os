@@ -80,11 +80,15 @@ final class ScreenshotGalleryTests: XCTestCase {
         app.tab("Дневник"); shot(app, p, "07-journal")
         app.tab("Ещё"); shot(app, p, "08-more")
 
-        for (i, item) in ["Аналитика", "Ассистент", "Восстановление", "Цели", "Память", "Здоровье", "Настройки", "Данные и резервная копия"].enumerated() {
+        for (i, item) in ["Аналитика", "Ассистент", "Восстановление", "Цели", "Память", "Здоровье", "Настройки", "Данные и резервная копия", "Сон"].enumerated() {
             app.more(item)
             shot(app, p, String(format: "%02d-", 10 + i) + item.replacingOccurrences(of: " ", with: "_"))
             app.back()
         }
+
+        app.more("Сон")
+        app.swipeUp(); shot(app, p, "19-Сон-scrolled")
+        app.back()
 
         app.el("micButton").tapIfExists()
         if app.el("parseVoice").waitForExistence(timeout: 3) {
